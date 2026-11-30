@@ -9,14 +9,14 @@
 # Pinning:
 #
 #   +  agda-algebras is a flake input, pinned in its URL and by flake.lock at
-#      commit b4d0ab6c of its master branch.
+#      commit 66c324f8 of its master branch.
 #   +  The Agda is the one agda-algebras exports (`packages.<system>.default`):
-#      a pre-release Agda 2.9.0 built from agda/agda by Agda's own flake, with
-#      the standard library 2.3 patched to check under it.  Neither comes from
-#      nixpkgs; agda-algebras' flake pins both, so the pin above fixes the
-#      library, the compiler and the standard library together.  Building that
-#      Agda from source takes about an hour; the public Cachix cache
-#      `formalverification` holds it (see the README).
+#      the released Agda 2.9.0, built from agda/agda at the tag v2.9.0 by
+#      Agda's own flake, with the released standard library 2.4.1.  Neither
+#      comes from nixpkgs; agda-algebras' flake pins both, so the pin above
+#      fixes the library, the compiler and the standard library together.
+#      Building that Agda from source takes about an hour; the public Cachix
+#      cache `formalverification` holds it (see the README).
 #   +  nixpkgs follows agda-algebras' own pin and supplies the rest of the
 #      shell: make, git, and the Python of the documentation site (MkDocs,
 #      Material at a stated version, and the plugins; see below).
@@ -43,7 +43,7 @@
   description = "agda-lattices: lattice theory in Agda, on top of the Agda Universal Algebra Library";
 
   inputs = {
-    agda-algebras.url = "github:ualib/agda-algebras/b4d0ab6cd9a6e32f28857bd5014bbacaa284bb35";
+    agda-algebras.url = "github:ualib/agda-algebras/66c324f89de176c2d5b4d3513d76034e4ffff2dd";
     nixpkgs.follows = "agda-algebras/nixpkgs";
   };
 
@@ -61,7 +61,7 @@
           f { inherit system; pkgs = import nixpkgs { inherit system; }; });
 
       # The Agda environment agda-algebras exports: Agda 2.9.0 with the
-      # patched standard library 2.3 registered in its own library file.
+      # standard library 2.4.1 registered in its own library file.
       mkAgdaEnv = system: agda-algebras.packages.${system}.default;
 
       # The documentation site's Python: MkDocs, Material and the plugins the

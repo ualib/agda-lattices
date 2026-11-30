@@ -323,12 +323,12 @@ def measure(src: Path = SRC) -> Result[Corpus, PipelineError]:
 # =============================================================================
 
 # The README's badges, by their alt text:
-#   [![Agda 2.9.0, pre-release](…)](…)
-#   [![stdlib 2.3, patched for Agda 2.9.0](…)](…)
+#   [![Agda 2.9.0](…)](…)
+#   [![stdlib 2.4, release 2.4.1](…)](…)
 _BADGE_AGDA = re.compile(r"^\[!\[Agda ([0-9][0-9.]*[0-9])\b", re.MULTILINE)
 _BADGE_STDLIB = re.compile(r"^\[!\[stdlib ([0-9][0-9.]*[0-9])\b", re.MULTILINE)
 
-# agda-lattices.agda-lib's `depend: standard-library-2.3 agda-algebras`.  Agda
+# agda-lattices.agda-lib's `depend: standard-library-2.4 agda-algebras`.  Agda
 # resolves an exact-version dependency exactly, so this is the pin that binds.
 _DEPEND_STDLIB = re.compile(r"^depend:.*\bstandard-library-([0-9][0-9.]*[0-9])",
                             re.MULTILINE)

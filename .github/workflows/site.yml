@@ -29,7 +29,7 @@
 #  adopting a domain needs no change here: set it under Settings, Pages,
 #  and the next deploy uses it.
 #
-#  The Agda is a pre-release 2.9.0 that agda-algebras' flake builds from
+#  The Agda is the released 2.9.0, which agda-algebras' flake builds from
 #  source; as in check.yml, the job reads the public Cachix cache
 #  `formalverification` (never writing) and caches this library's
 #  interfaces and the agda-algebras copy.
@@ -71,7 +71,7 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@v31
 
-      - name: Read the formalverification cache (the pre-release Agda)
+      - name: Read the formalverification cache (Agda 2.9.0)
         uses: cachix/cachix-action@v17
         with:
           name: formalverification
