@@ -5,8 +5,8 @@
 [![check](https://github.com/ualib/agda-lattices/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/ualib/agda-lattices/actions/workflows/check.yml)
 [![site](https://github.com/ualib/agda-lattices/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/ualib/agda-lattices/actions/workflows/site.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
-[![Agda 2.9.0, pre-release](https://img.shields.io/badge/Agda-2.9.0_pre--release-purple.svg)](https://github.com/agda/agda/commit/da66a8c75f11d10699a6b38b261efdf244b66f2a)
-[![stdlib 2.3, patched for Agda 2.9.0](https://img.shields.io/badge/stdlib-2.3_patched-orange.svg)](https://github.com/formalverification/agda-stdlib/releases/tag/v2.3-agda-2.9.0)
+[![Agda 2.9.0](https://img.shields.io/badge/Agda-2.9.0-purple.svg)](https://github.com/agda/agda/releases/tag/v2.9.0)
+[![stdlib 2.4, release 2.4.1](https://img.shields.io/badge/stdlib-2.4.1-orange.svg)](https://github.com/agda/agda-stdlib/releases/tag/v2.4.1)
 [![DOI](https://zenodo.org/badge/1430556127.svg)](https://doi.org/10.5281/zenodo.23815018)
 
 Lattice theory in [Agda][], on top of the [Agda Universal Algebra
@@ -58,8 +58,8 @@ type-checks it with a heap limit of 6 GiB (`+RTS -M6G -A128M`).  It exits 0
 when every module checks.  There is no separate test step: type-checking is
 the test.
 
-The Agda is a pre-release of Agda 2.9.0, which Nix builds from source in about
-an hour unless it can fetch it from the public binary cache
+The Agda is the released Agda 2.9.0, which Nix builds from source in about an
+hour unless it can fetch it from the public binary cache
 `formalverification` on [Cachix][], where the Agda Universal Algebra Library's
 CI puts it.  To fetch it, run `cachix use formalverification` once, or add the
 following lines to your Nix configuration (`/etc/nix/nix.conf`, or the
@@ -78,11 +78,11 @@ Library that this library imports, and keeps their interface files under
 `flake.lock` pins every input, as follows:
 
 +  the [Agda Universal Algebra Library][agda-algebras] at commit
-   [`b4d0ab6c`][algebras-pin] of its master branch, pinned in `flake.nix`
+   [`66c324f8`][algebras-pin] of its master branch, pinned in `flake.nix`
    itself as well;
-+  Agda 2.9.0, a pre-release built from [agda/agda][] at commit
-   [`da66a8c7`][agda-pin], and the [Agda standard library][agda-stdlib] 2.3
-   patched to check under it, both taken from that library's flake, so the
++  the released Agda 2.9.0, built from [agda/agda][] at its tag `v2.9.0`
+   (commit [`da046d69`][agda-pin]), and the released [Agda standard
+   library][agda-stdlib] 2.4.1, both taken from that library's flake, so the
    one pin moves the library, the compiler and the standard library together;
 +  nixpkgs, which follows that library's own pin.
 
@@ -265,9 +265,9 @@ statement and proof.
 [Agda]: https://wiki.portal.chalmers.se/agda/
 [agda-algebras]: https://github.com/ualib/agda-algebras
 [algebras-site]: https://agda-algebras.universalalgebra.org/
-[algebras-pin]: https://github.com/ualib/agda-algebras/tree/b4d0ab6cd9a6e32f28857bd5014bbacaa284bb35
+[algebras-pin]: https://github.com/ualib/agda-algebras/tree/66c324f89de176c2d5b4d3513d76034e4ffff2dd
 [agda/agda]: https://github.com/agda/agda
-[agda-pin]: https://github.com/agda/agda/tree/da66a8c75f11d10699a6b38b261efdf244b66f2a
+[agda-pin]: https://github.com/agda/agda/tree/da046d6903b7f587f5add669650e52f378f57834
 [agda-stdlib]: https://github.com/agda/agda-stdlib
 [Cachix]: https://www.cachix.org/
 [doi]: https://doi.org/10.5281/zenodo.23815018

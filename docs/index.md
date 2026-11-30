@@ -31,7 +31,7 @@ and type-checked on every commit under `--without-K --exact-split --safe`.
   <div class="ualib-stat"><span class="ualib-stat__num"><!-- ualib:stat:modules -->91<!-- /ualib:stat:modules --></span><span class="ualib-stat__label">literate modules</span></div>
   <div class="ualib-stat"><span class="ualib-stat__num"><!-- ualib:stat:loc -->24k<!-- /ualib:stat:loc --></span><span class="ualib-stat__label">lines of Agda</span></div>
   <div class="ualib-stat"><span class="ualib-stat__num"><!-- ualib:stat:checked -->100%<!-- /ualib:stat:checked --></span><span class="ualib-stat__label">machine-checked</span></div>
-  <div class="ualib-stat"><span class="ualib-stat__num"><!-- ualib:stat:agda -->2.9.0<!-- /ualib:stat:agda --></span><span class="ualib-stat__label">Agda · stdlib <!-- ualib:stat:stdlib -->2.3<!-- /ualib:stat:stdlib --></span></div>
+  <div class="ualib-stat"><span class="ualib-stat__num"><!-- ualib:stat:agda -->2.9.0<!-- /ualib:stat:agda --></span><span class="ualib-stat__label">Agda · stdlib <!-- ualib:stat:stdlib -->2.4<!-- /ualib:stat:stdlib --></span></div>
 </div>
 
 ## What it is
@@ -282,9 +282,9 @@ nix develop --command make check
 
 `make check` checks every module's pragma, then type-checks every module
 under `src/`.  It exits 0 when every module checks; there is no separate
-test step, since type-checking is the test.  The Agda is a pre-release of
-Agda 2.9.0, which Nix builds from source in about an hour unless it can fetch
-it from the public binary cache `formalverification` on [Cachix][]; the
+test step, since type-checking is the test.  The Agda is the released Agda
+2.9.0, which Nix builds from source in about an hour unless it can fetch it
+from the public binary cache `formalverification` on [Cachix][]; the
 [README][repository] says how to use it, and which commits of Agda, the
 standard library and the Agda Universal Algebra Library the flake pins.
 
