@@ -22,7 +22,8 @@ Adapted from the generator of the Agda Universal Algebra Library's site
       Agda Universal Algebra Library's are on that library's site; and
 
   3.  emits ``SUMMARY.md``, the literate-nav file that becomes the
-      navigation: the module tree under ``Lattices``.
+      navigation: the module tree under ``Lattices``, whose root barrel's
+      page, when there is one, is the section's page (``summary``).
 
 Where a link goes (``agda_href``).  A link to one of this library's modules
 goes to its page here; a link to a module of the Agda Universal Algebra
@@ -209,6 +210,32 @@ def ordered(names: list[str]) -> list[str]:
             + [n for n in LAST if n in names])
 
 
+def summary(root: Node, sibling: str) -> list[str]:
+    """The lines of ``SUMMARY.md``: Home, then the library under
+    ``ROOT_NAMESPACE``, its groups in ``ordered`` order, then the sibling
+    library when ``mkdocs.yml`` names one (``sibling`` is ``"/"`` when it
+    does not).
+
+    The library's entry is the page of the root barrel (the module named
+    ``ROOT_NAMESPACE`` itself, ``src/Lattices.lagda.md``) when there is one,
+    so that ``navigation.indexes`` makes it the section's page, as a barrel
+    is for its own section below.  Without the link the page would be in no
+    navigation entry, which ``mkdocs build --strict`` refuses.
+    """
+    top = root.children.get(ROOT_NAMESPACE, Node(ROOT_NAMESPACE))
+    library = f"- [The Library]({top.page})" if top.page else "- The Library"
+    nav: list[str] = ["- [Home](index.md)", library]
+    for name in ordered(list(top.children)):
+        group = Node("")
+        group.children[name] = top.children[name]
+        emit_node(group, nav, 1)
+    # The sibling library, from mkdocs.yml's extra.agda_algebras, which the
+    # footer and the landing page's card point at too.
+    if sibling != "/":
+        nav.append(f"    - [agda-algebras ↗]({sibling})")
+    return nav
+
+
 def emit_node(node: Node, lines: list[str], depth: int) -> None:
     indent = "    " * depth
     for name in sorted(node.children):
@@ -304,18 +331,8 @@ def main() -> None:
         log.info("/classic/: skipped (run `make html` to write the standard library's pages)")
 
     # ---- SUMMARY.md -------------------------------------------------------
-    nav: list[str] = ["- [Home](index.md)", "- The Library"]
-    top = root.children.get(ROOT_NAMESPACE, Node(ROOT_NAMESPACE))
-    for name in ordered(list(top.children)):
-        group = Node("")
-        group.children[name] = top.children[name]
-        emit_node(group, nav, 1)
-    # The sibling library, from mkdocs.yml's extra.agda_algebras, which the
-    # footer and the landing page's card point at too.
-    if sibling != "/":
-        nav.append(f"    - [agda-algebras ↗]({sibling})")
     with mkdocs_gen_files.open("SUMMARY.md", "w") as fh:
-        fh.write("\n".join(nav) + "\n")
+        fh.write("\n".join(summary(root, sibling)) + "\n")
 
 
 # /classic/Agda.css.  Agda's own stylesheet colors tokens with Emacs'

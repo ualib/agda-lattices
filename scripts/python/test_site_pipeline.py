@@ -81,6 +81,31 @@ def test_navigation_order() -> None:
         == ["Free", "Breadth", "Dual", "Examples"]
 
 
+def tree(*modules: str) -> "gen.Node":
+    """The navigation tree that main() builds for these modules."""
+    root = gen.Node("")
+    for dotted in modules:
+        node = root
+        for part in dotted.split("."):
+            node = node.child(part)
+        node.page = dotted.replace(".", "/") + ".md"
+    return root
+
+
+def test_the_root_barrel_is_the_page_of_the_library() -> None:
+    nav = gen.summary(tree("Lattices", "Lattices.Free", "Lattices.Free.Term", "Lattices.Dual"), "/")
+    assert nav == ["- [Home](index.md)", "- [The Library](Lattices.md)",
+                   "    - [Free](Lattices/Free.md)", "        - [Term](Lattices/Free/Term.md)",
+                   "    - [Dual](Lattices/Dual.md)"]
+
+
+def test_without_a_root_barrel_the_library_is_a_bare_section() -> None:
+    nav = gen.summary(tree("Lattices.Free", "Lattices.Dual"), "https://example.org/")
+    assert nav == ["- [Home](index.md)", "- The Library",
+                   "    - [Free](Lattices/Free.md)", "    - [Dual](Lattices/Dual.md)",
+                   "    - [agda-algebras ↗](https://example.org/)"]
+
+
 # --------------------------------------------------------------------------- #
 # The hook's prose links.
 # --------------------------------------------------------------------------- #
