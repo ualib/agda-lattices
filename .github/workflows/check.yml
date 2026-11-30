@@ -9,11 +9,11 @@
 #
 #  Design notes.
 #
-#    + The Agda is a pre-release 2.9.0 that agda-algebras' flake builds from
+#    + The Agda is the released 2.9.0, which agda-algebras' flake builds from
 #      source (about an hour on a runner).  The public Cachix cache
 #      `formalverification`, which agda-algebras' own CI fills, holds it, so
 #      the job reads that cache (`skipPush`: it never writes) and fetches the
-#      compiler and the patched standard library instead of building them.
+#      compiler and the standard library 2.4.1 instead of building them.
 #    + The actions/cache entry holds _build/ (this library's interfaces) and
 #      .deps/ (the copy of the pinned agda-algebras sources, with their
 #      interfaces and the .source stamp the dev shell compares against the
@@ -52,7 +52,7 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@v31
 
-      - name: Read the formalverification cache (the pre-release Agda)
+      - name: Read the formalverification cache (Agda 2.9.0)
         uses: cachix/cachix-action@v17
         with:
           name: formalverification

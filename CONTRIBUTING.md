@@ -30,16 +30,16 @@ library holds and how it is released; read it first.
 
 The toolchain is the repository's [Nix][] flake, and nothing else is needed:
 Nix 2.28 or later, with flakes enabled.  The README's section "Checking it"
-says how to fetch the pre-release Agda from the public binary cache instead
-of building it.
+says how to fetch the released Agda 2.9.0 from the public binary cache
+instead of building it.
 
     git clone https://github.com/ualib/agda-lattices.git
     cd agda-lattices
     nix develop
 
-`nix develop` pins Agda 2.9.0 (a pre-release), the standard library 2.3
-patched for it, and the Agda Universal Algebra Library at the commit
-`flake.lock` names.  It writes a project-local Agda configuration under
+`nix develop` pins the released Agda 2.9.0, the released standard library
+2.4.1, and the Agda Universal Algebra Library at the commit `flake.lock`
+names.  It writes a project-local Agda configuration under
 `.agda/` and a wrapper, `.agda/bin/agda`, that runs the pinned Agda with that
 configuration, so nothing in your own Agda configuration takes part.  To
 check files from an editor, launch the editor from inside `nix develop`, or
