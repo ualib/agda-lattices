@@ -226,14 +226,17 @@ the barrels.
    the sets `D_k(L)`), [Bounded.Preimage][Lattices.Bounded.Preimage] (FJN
    Theorem 2.6 and Lemma 2.7), [Bounded.Sublattice][Lattices.Bounded.Sublattice]
    (FJN Corollaries 2.15 and 2.16), [Bounded.Finite][Lattices.Bounded.Finite]
-   (the D relation and lower boundedness of a finite lattice, FJN Corollary
-   2.39), [Bounded.Epimorphism][Lattices.Bounded.Epimorphism] (an epimorphism
-   from a finite lattice onto a lattice with a decided order is bounded, FJN
-   p. 35), [Bounded.Semidistributive][Lattices.Bounded.Semidistributive] (FJN
+   (the D relation, and lower boundedness of a finite lattice as the absence
+   of a D-cycle, the right-hand side of FJN Corollary 2.39, of which one half
+   is proved), [Bounded.Epimorphism][Lattices.Bounded.Epimorphism] (an
+   epimorphism from a finite lattice onto a lattice with a decided order is
+   bounded, FJN p. 35),
+   [Bounded.Semidistributive][Lattices.Bounded.Semidistributive] (FJN
    Theorem 2.20: a lower bounded lattice is join semidistributive) and
-   [Bounded.Day][Lattices.Bounded.Day] (Day's theorem, FJN Theorem 2.64: a
-   finite lower bounded lattice is bounded if and only if it is meet
-   semidistributive).  [Projective][Lattices.Projective] (projective
+   [Bounded.Day][Lattices.Bounded.Day] (Day's theorem, FJN Theorem 2.64, on
+   table lattices with the boundedness of Bounded.Finite: a finite lower
+   bounded lattice is bounded if and only if it is meet semidistributive).
+   [Projective][Lattices.Projective] (projective
    lattices, FJN Theorem 5.1), [Kostinsky][Lattices.Kostinsky] with
    [Kostinsky.Basic][Lattices.Kostinsky.Basic] (Kostinsky's theorem: for a
    finitely generated lattice, projective, sublattice of a free lattice, and
@@ -248,9 +251,10 @@ the barrels.
    1.9; [Nation.Theorem][Lattices.Nation.Theorem] proves the hard direction
    and inhabits the record, with Theorem 5.55 as one statement (`FJN-5·55`);
    [Nation.Order][Lattices.Nation.Order],
-   [Nation.Kappa][Lattices.Nation.Kappa] (with FJN Theorem 2.56: a finite
-   lattice is meet semidistributive if and only if `κ(a)` exists for every
-   join irreducible `a`), [Nation.Cycle][Lattices.Nation.Cycle],
+   [Nation.Kappa][Lattices.Nation.Kappa] (with FJN Theorem 2.56 on table
+   lattices: a finite lattice is meet semidistributive if and only if `κ(a)`
+   exists for every join irreducible `a`),
+   [Nation.Cycle][Lattices.Nation.Cycle],
    [Nation.Bounded][Lattices.Nation.Bounded],
    [Nation.Configurations][Lattices.Nation.Configurations],
    [Nation.BType][Lattices.Nation.BType],

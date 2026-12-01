@@ -25,12 +25,17 @@ direction of Theorem 5.55 of Freese, Ježek and Nation's *Free Lattices*
 is a sublattice of a free lattice (of `FL(3)`), and so inhabits the record
 `NationsTheorem`, which earlier versions took as a hypothesis; it reaches the
 heavy lemmas of Nation's argument, so no barrel imports it.  It adds Theorem
-2.20 (a lower bounded lattice is join semidistributive), Theorem 2.56 (a
-finite lattice is meet semidistributive if and only if `κ(a)` exists for
-every join irreducible `a`) and Day's Theorem 2.64 (a finite lower bounded
-lattice is bounded if and only if it is meet semidistributive).  These four
-theorems are one statement each, `FJN-2·20`, `FJN-2·56`, `FJN-2·64` and
-`FJN-5·55`, in the modules that prove them.  It also proves that an
+2.20 (a lower bounded lattice is join semidistributive) and, for lattices
+given by their operation tables, Theorem 2.56 (a finite lattice is meet
+semidistributive if and only if `κ(a)` exists for every join irreducible
+`a`) and Day's Theorem 2.64 (a finite lower bounded lattice is bounded if and
+only if it is meet semidistributive).  In Theorem 2.64 a finite lattice is
+lower bounded when it has no D-cycle, and bounded when it has no D-cycle and
+no dual one: the right-hand side of FJN Corollary 2.39.  The library proves
+the half of that corollary which Nation's theorem uses, that a lattice with
+no D-cycle has `D(L) = L`, and states the other.  These four theorems are one
+statement each, `FJN-2·20`, `FJN-2·56`, `FJN-2·64` and `FJN-5·55`, in the
+modules that prove them.  It also proves that an
 epimorphism from a finite lattice onto a lattice with a decided order is
 bounded, gives every finite lattice its table form, derives the
 semidistributive laws and Whitman's condition from statements about pairs of

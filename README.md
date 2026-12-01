@@ -192,13 +192,15 @@ of the barrels.
    the barrel of `Bounded.Homomorphism` (bounded homomorphisms),
    `Bounded.Covers` (join covers and the sets `D_k(L)`), `Bounded.Preimage`
    (FJN Theorem 2.6 and Lemma 2.7), `Bounded.Sublattice` (FJN Corollaries
-   2.15 and 2.16), `Bounded.Finite` (the D relation and lower boundedness of
-   a finite lattice, FJN Corollary 2.39), `Bounded.Epimorphism` (an
+   2.15 and 2.16), `Bounded.Finite` (the D relation, and lower boundedness of
+   a finite lattice as the absence of a D-cycle, the right-hand side of FJN
+   Corollary 2.39, of which one half is proved), `Bounded.Epimorphism` (an
    epimorphism from a finite lattice onto a lattice with a decided order is
    bounded, FJN p. 35), `Bounded.Semidistributive` (FJN Theorem 2.20: a lower
    bounded lattice is join semidistributive) and `Bounded.Day` (Day's
-   theorem, FJN Theorem 2.64: a finite lower bounded lattice is bounded if and
-   only if it is meet semidistributive).  `Projective` (projective lattices,
+   theorem, FJN Theorem 2.64, on table lattices with the boundedness of
+   `Bounded.Finite`: a finite lower bounded lattice is bounded if and only if
+   it is meet semidistributive).  `Projective` (projective lattices,
    FJN Theorem 5.1), `Kostinsky` with `.Basic` (Kostinsky's theorem: for a
    finitely generated lattice, projective, sublattice of a free lattice, and
    bounded with Whitman's condition are equivalent) and `Kostinsky.Finite`
@@ -209,9 +211,9 @@ of the barrels.
    `NationsTheorem`, with its easy direction proved, and proves FJN Corollary
    1.9; `Nation.Theorem` proves the hard direction and inhabits the record,
    with Theorem 5.55 as one statement (`FJN-5·55`); `Nation.Order`,
-   `Nation.Kappa` (with FJN Theorem 2.56: a finite lattice is meet
-   semidistributive if and only if `κ(a)` exists for every join irreducible
-   `a`), `Nation.Cycle`, `Nation.Bounded`, `Nation.Configurations`,
+   `Nation.Kappa` (with FJN Theorem 2.56 on table lattices: a finite lattice
+   is meet semidistributive if and only if `κ(a)` exists for every join
+   irreducible `a`), `Nation.Cycle`, `Nation.Bounded`, `Nation.Configurations`,
    `Nation.BType`, `Nation.Lemma542`, `Nation.Subsequences`,
    `Nation.Lemma547`, `Nation.Lemma548`, `Nation.Extension`,
    `Nation.Lemma551`, `Nation.Alternating`, `Nation.NoCycle` and
