@@ -65,8 +65,8 @@ Agda's compile-time evaluator, a call-by-need machine
 (`Agda.TypeChecking.Reduce.Fast`), built when first demanded and shared
 between the two nodes that can demand them (Lemma 11.36's two parents of a
 node), and the verdict of the root demands, through the short-circuit
-conjunctions and disjunctions of `_×-dec_`{.AgdaFunction} and
-`_⊎-dec_`{.AgdaFunction}, only the verdicts Whitman's own order reaches.  The
+conjunctions and disjunctions of `_×?_`{.AgdaFunction} and
+`_⊎?_`{.AgdaFunction}, only the verdicts Whitman's own order reaches.  The
 rows themselves are less lazy than their verdicts: `row∧`{.AgdaFunction} and
 `row∨`{.AgdaFunction} match the rows of both children of a node on the left
 before either verdict is read, so deciding `s ≤ t` builds the outermost node
@@ -80,7 +80,7 @@ decision per module, pinned to a performance core, under the heap cap), with
 1.6 s, the cost of loading the imported interfaces alone.  One detail makes
 the sharing real.  A
 `Dec`{.AgdaDatatype} built by `map′`{.AgdaFunction} or
-`_⊎-dec_`{.AgdaFunction} is a record defined by copatterns, whose verdict is
+`_⊎?_`{.AgdaFunction} is a record defined by copatterns, whose verdict is
 recomputed at every projection of `does`{.AgdaField}; so each entry stores its
 verdict as a literal (`store`{.AgdaFunction}), computed once when the entry is
 first demanded.  Measured on the family of Example 11.32 (2026-10-22, one
@@ -115,12 +115,12 @@ open import Level                                  using ( Level )
 open import Relation.Binary.Definitions            using ( DecidableEquality )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ )
 open import Relation.Nullary.Decidable.Core        using ( Dec ; _because_ ; does ; proof ; map′
-                                                         ; _×-dec_ ; _⊎-dec_ )
+                                                         ; _×?_ ; _⊎?_ )
 open import Relation.Nullary.Reflects              using ( Reflects )
 
 -- Imports from the agda-lattices library ---------------------------------------
 open import Lattices.Free.Term     using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; _≈ʷ_ ; ∨≤ ; ℊ≤∧ ; ∧≤∧ ; ℊ≤ℊ ; ℊ≤∨ˡ ; ℊ≤∨ʳ ; ∧ˡ≤ℊ ; ∧ʳ≤ℊ ; ∧ˡ≤∨ ; ∧ʳ≤∨
          ; ∧≤∨ˡ ; ∧≤∨ʳ ; ∨≤-inv ; ≤∧-inv ; ℊ≤ℊ-inv ; ℊ≤∨-inv ; ∧≤ℊ-inv ; ∧≤∨-inv
          ; does-unique ; module Decision )
@@ -193,19 +193,19 @@ are written where the rows are filled.
 ```agda
 -- Rule 2 at one entry: a join on the left is below u iff both joinands are.
 ∨≤-entry : Dec (v₁ ≤ʷ u) → Dec (v₂ ≤ʷ u) → Dec (v₁ ∨̇ v₂ ≤ʷ u)
-∨≤-entry d₁ d₂ = store (map′ (uncurry ∨≤) ∨≤-inv (d₁ ×-dec d₂))
+∨≤-entry d₁ d₂ = store (map′ (uncurry ∨≤) ∨≤-inv (d₁ ×? d₂))
 
 -- Rule 3 for a generator on the left, from the rows at the two meetands.
 meetℊ : Row (ℊ x) t₁ → Row (ℊ x) t₂ → Row (ℊ x) (t₁ ∧̇ t₂)
-meetℊ r₁ r₂ = meet r₁ r₂ (store (map′ (uncurry ℊ≤∧) ≤∧-inv (root r₁ ×-dec root r₂)))
+meetℊ r₁ r₂ = meet r₁ r₂ (store (map′ (uncurry ℊ≤∧) ≤∧-inv (root r₁ ×? root r₂)))
 
 -- Rule 3 for a meet on the left.
 meet∧ : Row (v₁ ∧̇ v₂) t₁ → Row (v₁ ∧̇ v₂) t₂ → Row (v₁ ∧̇ v₂) (t₁ ∧̇ t₂)
-meet∧ r₁ r₂ = meet r₁ r₂ (store (map′ (uncurry ∧≤∧) ≤∧-inv (root r₁ ×-dec root r₂)))
+meet∧ r₁ r₂ = meet r₁ r₂ (store (map′ (uncurry ∧≤∧) ≤∧-inv (root r₁ ×? root r₂)))
 
 -- Rule 4: a generator below a join, from the rows at the two joinands.
 joinℊ : Row (ℊ x) t₁ → Row (ℊ x) t₂ → Row (ℊ x) (t₁ ∨̇ t₂)
-joinℊ r₁ r₂ = join r₁ r₂ (store (map′ [ ℊ≤∨ˡ , ℊ≤∨ʳ ]′ ℊ≤∨-inv (root r₁ ⊎-dec root r₂)))
+joinℊ r₁ r₂ = join r₁ r₂ (store (map′ [ ℊ≤∨ˡ , ℊ≤∨ʳ ]′ ℊ≤∨-inv (root r₁ ⊎? root r₂)))
 
 -- Rule 6, Whitman's condition: from the entries of the meetands' rows at the
 -- whole join, and the row's own entries at the two joinands.
@@ -213,7 +213,7 @@ join∧ : Dec (v₁ ≤ʷ t₁ ∨̇ t₂) → Dec (v₂ ≤ʷ t₁ ∨̇ t₂)
       → Row (v₁ ∧̇ v₂) t₁ → Row (v₁ ∧̇ v₂) t₂ → Row (v₁ ∧̇ v₂) (t₁ ∨̇ t₂)
 join∧ d₁ d₂ r₁ r₂ =
   join r₁ r₂ (store (map′ [ [ ∧ˡ≤∨ , ∧ʳ≤∨ ]′ , [ ∧≤∨ˡ , ∧≤∨ʳ ]′ ]′ ∧≤∨-inv
-                          ((d₁ ⊎-dec d₂) ⊎-dec (root r₁ ⊎-dec root r₂))))
+                          ((d₁ ⊎? d₂) ⊎? (root r₁ ⊎? root r₂))))
 ```
 
 #### Filling the table
@@ -250,7 +250,7 @@ module Decisionᵖ {X : Type χ} (_≟_ : DecidableEquality X) where
   -- The row of a meet, from the rows of its meetands: rules 5, 3, 6.
   row∧ : Row v₁ t → Row v₂ t → Row (v₁ ∧̇ v₂) t
   row∧ (leaf d₁)          (leaf d₂)          =
-    leaf (store (map′ [ ∧ˡ≤ℊ , ∧ʳ≤ℊ ]′ ∧≤ℊ-inv (d₁ ⊎-dec d₂)))
+    leaf (store (map′ [ ∧ˡ≤ℊ , ∧ʳ≤ℊ ]′ ∧≤ℊ-inv (d₁ ⊎? d₂)))
   row∧ (meet r₁₁ r₁₂ _)   (meet r₂₁ r₂₂ _)   = meet∧ (row∧ r₁₁ r₂₁) (row∧ r₁₂ r₂₂)
   row∧ (join r₁₁ r₁₂ d₁)  (join r₂₁ r₂₂ d₂)  = join∧ d₁ d₂ (row∧ r₁₁ r₂₁) (row∧ r₁₂ r₂₂)
 
@@ -274,7 +274,7 @@ module Decisionᵖ {X : Type χ} (_≟_ : DecidableEquality X) where
 
   -- Equality in the free lattice, by two tables.
   _≈ᵖ?_ : (s t : LatTerm X) → Dec (s ≈ʷ t)
-  s ≈ᵖ? t = s ≤ᵖ? t ×-dec t ≤ᵖ? s
+  s ≈ᵖ? t = s ≤ᵖ? t ×? t ≤ᵖ? s
 ```
 
 #### Agreement with the direct recursion

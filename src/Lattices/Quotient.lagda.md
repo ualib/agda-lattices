@@ -67,7 +67,7 @@ open import Setoid.Terms                        using ( module Environment )
 
 -- Imports from this library ----------------------------------------------------
 open import Lattices.Free.Term  using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ ; module Evaluation )
-open import Lattices.Nation     using ( Embeds )
+open import Lattices.Nation.Basic     using ( Embeds )
 
 open Algebra  using ( Interp )
 open Func     using () renaming ( to to _⟨$⟩_ )

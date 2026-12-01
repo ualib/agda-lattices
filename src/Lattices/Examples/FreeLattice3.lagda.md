@@ -57,7 +57,7 @@ open import Lattices.Free.Canonical     using ( genᶜ ; joinᶜ ; meetᶜ ; jge
 open import Lattices.Free.Derivability  using ( E-Lattice ; ⊢? )
 open import Lattices.Free.Term          using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_
                                                                   ; toTerm )
-open import Lattices.Free.Whitman       using ( _≤ʷ_ ; _≈ʷ_
+open import Lattices.Free.Whitman.Basic       using ( _≤ʷ_ ; _≈ʷ_
                                                                   ; module Decision
                                                                   ; ℊ≤ℊ ; ℊ≤∨ˡ ; ∧ˡ≤∨ ; ℊ≤∧ ; ∨≤
                                                                   ; ≤∧ ; ≤∨ˡ ; ∧ˡ≤ ; ≤ʷ-refl

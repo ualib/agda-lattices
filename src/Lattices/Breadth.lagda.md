@@ -75,14 +75,14 @@ open import Classical.Structures.Lattice.Basic  using ( Lattice ; module Lattice
 open import Lattices.Free.Semidistributive      using ( FL-satisfiesW )
 open import Lattices.Free.Term                  using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
 open import Lattices.Free.Universal             using ( FL ; ≤→≤ʷ )
-open import Lattices.Free.Whitman               using ( _≈ʷ_ ; module Decision )
+open import Lattices.Free.Whitman.Basic         using ( _≈ʷ_ ; module Decision )
 open import Lattices.Free.WhitmanChains         using ( ascending-reflects )
 open import Lattices.Free.WhitmanPolynomials    using ( ascending )
 open import Lattices.Generation
   using  ( ⋁⁺ ; _≤⋁_ ; ≤⋁⁺ ; ⋁⁺-upper ; ⋁⁺-least ; ≤-≤⋁ ; ∨-≤⋁ ; ≤⋁-⊆ ; ≤⋁-elim ; ≤⋁-nonempty
          ; ∈→≤⋁ ; ⋁⁺-≤⋁
          ; FreelyGenerates ; bound→JoinCondition ; bound→MeetCondition ; freelyGenerates→≤ )
-open import Lattices.Semidistributive           using ( SatisfiesW ; W-irreducible
+open import Lattices.Semidistributive.Basic     using ( SatisfiesW ; W-irreducible
                                                       ; SatisfiesW-S-invar )
 open import Setoid.Algebras.Basic               using ( 𝔻[_] ; 𝕌[_] )
 open import Setoid.Algebras.Finite              using ( FiniteAlgebra )

@@ -47,7 +47,7 @@ import Data.List.Relation.Unary.Any as Any
 import Data.List.Relation.Unary.Any.Properties as Any
 
 open import Lattices.Free.Term using ( ℊ ; _∨̇_ )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using ( _≤ʷ_ ; ≤ʷ-trans ; ∨≤ ; ≤∧ ; ∨≤-inv ; ≤∧-inv ; ∧≤∨-inv
         ; ℊ≤∨-inv ; ∨̇-upperˡ ; ∨̇-upperʳ ; ∧̇-lowerʳ )
 open import Lattices.Free.Canonical.Basic

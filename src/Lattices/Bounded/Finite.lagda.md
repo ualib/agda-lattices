@@ -51,7 +51,10 @@ following:
    pigeonhole principle).  In a lower bounded finite lattice, then, every element
    is accessible for the converse of `D`, and a proof can descend along `D` by
    well-founded induction with no rank function.  The same lemma makes the strict
-   order well founded (`<-acc`{.AgdaFunction}).
+   order well founded (`<-acc`{.AgdaFunction}), and a descent along it finds,
+   below an element with a decidable property, a minimal element with that
+   property (`minimal-with`{.AgdaFunction}), the search behind every proof by
+   minimality.
 +  **The D-rank** (`ρ`{.AgdaFunction}), the length of the longest D-path from an
    element, by recursion along that accessibility; it strictly decreases along
    `D` (`ρ-decreasing`{.AgdaFunction}).  FJN's D-rank (p. 31) is the least `k`
@@ -78,7 +81,7 @@ open import Agda.Primitive  using () renaming ( Set to Type )
 -- Imports from the Agda Standard Library ---------------------------------------
 open import Data.Empty                             using ( ⊥ ; ⊥-elim )
 open import Data.Fin.Base                          using ( Fin ; zero ; suc ) renaming ( _<_ to _<ᶠ_ )
-open import Data.Fin.Properties                    using ( _≟_ ; all? ; any? ; ¬∀⟶∃¬ ; pigeonhole )
+open import Data.Fin.Properties                    using ( _≟_ ; all? ; any? ; ¬∀⇒∃¬ ; pigeonhole )
 open import Data.List.Base                         using ( List ; [] ; _∷_ ; _++_ ; foldr ; filter ; allFin )
 open import Data.List.Membership.Propositional     using ( _∈_ ; find ; lose )
 open import Data.List.Membership.Propositional.Properties
@@ -99,7 +102,7 @@ open import Relation.Binary.Construct.Closure.Transitive
                                                    using ( TransClosure ; [_] ; _∷_ ; _∷ʳ_ ; transitive⁻ )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; _≢_ ; refl ; sym ; trans ; cong ; cong₂ ; subst )
 open import Relation.Nullary                       using ( ¬_ )
-open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; ¬? ; _×-dec_ ; _→-dec_
+open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; ¬? ; _×?_ ; _→?_
                                                          ; decidable-stable )
 
 import Data.List.Membership.DecPropositional as DecMembership
@@ -109,7 +112,7 @@ import Data.List.Relation.Unary.Any.Properties as Anyₚ
 
 -- Imports from the Agda Universal Algebra Library ------------------------------
 open import Classical.Properties.Lattice  using ( module Lattice-Order )
-open import Lattices.Table                using ( LatticeTableLaws ; tableLattice )
+open import Lattices.Table.Basic          using ( LatticeTableLaws ; tableLattice )
 ```
 -->
 
@@ -146,7 +149,7 @@ module _ {n : ℕ} {_≻_ : Fin n → Fin n → Type} (_≻?_ : ∀ a b → Dec 
 
   short? : ∀ k a → Dec (Short k a)
   short? zero     a = no λ ()
-  short? (suc k)  a = all? λ b → a ≻? b →-dec short? k b
+  short? (suc k)  a = all? λ b → a ≻? b →? short? k b
 
   -- An element all of whose paths are short is accessible.
   short→acc : ∀ k {a} → Short k a → Acc (flip _≻_) a
@@ -154,7 +157,7 @@ module _ {n : ℕ} {_≻_ : Fin n → Fin n → Type} (_≻?_ : ∀ a b → Dec 
 
   -- The first step of a path that is not short.
   long-step : ∀ k a → ¬ Short (suc k) a → Σ (Fin n) λ b → a ≻ b × ¬ Short k b
-  long-step k a ¬s with ¬∀⟶∃¬ n _ (λ b → a ≻? b →-dec short? k b) ¬s
+  long-step k a ¬s with ¬∀⇒∃¬ n _ (λ b → a ≻? b →? short? k b) ¬s
   ... | b , ¬step with a ≻? b
   ...   | yes a≻b  = b , a≻b , λ s → ¬step λ _ → s
   ...   | no ¬a≻b  = ⊥-elim (¬step λ a≻b → ⊥-elim (¬a≻b a≻b))
@@ -193,7 +196,7 @@ module _ {n : ℕ} {_≻_ : Fin n → Fin n → Type} (_≻?_ : ∀ a b → Dec 
   cycle? : Dec (Σ (Fin n) λ a → TransClosure _≻_ a a)
   cycle? with all? (short? n)
   ... | yes short  = no λ (a , a⁺a) → acc→no-cycle (short→acc n (short a)) a⁺a
-  ... | no ¬short  = let (a , ¬s) = ¬∀⟶∃¬ n (Short n) (short? n) ¬short in yes (long→cycle a ¬s)
+  ... | no ¬short  = let (a , ¬s) = ¬∀⇒∃¬ n (Short n) (short? n) ¬short in yes (long→cycle a ¬s)
 ```
 
 #### Maxima of finite families of numbers
@@ -222,7 +225,11 @@ The rest of the module is about one table lattice, given by its two tables on
 `Fin (suc n)` and their laws.  (The carrier is nonempty, so that the least element
 can be named.)  The order is the meet order of [Classical.Properties.Lattice][],
 `a ≤ b` meaning `a ∧ b ≡ a`, decided by the meet table, and `_<_`{.AgdaFunction}
-is the strict order.  The module re-exports the order lemmas it uses, so that a
+is the strict order, well founded by the lemma above (`<-acc`{.AgdaFunction}).
+A descent along it, `minimal-with`{.AgdaFunction}, finds below an element with
+a decidable property a minimal element with that property: at each step the
+decision either exhibits a smaller element with the property or certifies that
+there is none.  The module re-exports the order lemmas it uses, so that a
 client opens only `JoinDependency laws`{.AgdaModule}.
 
 ```agda
@@ -245,7 +252,7 @@ module JoinDependency {n : ℕ} {_∧_ _∨_ : Fin (suc n) → Fin (suc n) → F
   a < b = a ≤ b × a ≢ b
 
   _<?_ : ∀ a b → Dec (a < b)
-  a <? b = a ≤? b ×-dec ¬? (a ≟ b)
+  a <? b = a ≤? b ×? ¬? (a ≟ b)
 
   <-irrefl : ∀ {a} → ¬ a < a
   <-irrefl (_ , a≢a) = a≢a refl
@@ -262,6 +269,18 @@ module JoinDependency {n : ℕ} {_∧_ _∨_ : Fin (suc n) → Fin (suc n) → F
   -- The strict order is well founded.
   <-acc : ∀ a → Acc _<_ a
   <-acc = no-cycle→acc (λ a b → b <? a) λ a a⁺a → <-irrefl (transitive⁻ _ (flip <-trans) a⁺a)
+
+  -- A minimal element with a decidable property, below a given one that has it.
+  minimal-with : {P : Fin (suc n) → Type} (P? : ∀ y → Dec (P y)) → ∀ x → P x
+               → Σ (Fin (suc n)) λ m → m ≤ x × P m × (∀ y → y < m → ¬ P y)
+  minimal-with {P} P? x Px = go x (<-acc x) Px ≤-refl
+    where
+    go : ∀ y → Acc _<_ y → P y → y ≤ x → Σ (Fin (suc n)) λ m → m ≤ x × P m × (∀ z → z < m → ¬ P z)
+    go y (acc smaller) Py y≤x = decide (any? λ z → z <? y ×? P? z)
+      where
+      decide : Dec (Σ (Fin (suc n)) λ z → z < y × P z) → Σ (Fin (suc n)) λ m → m ≤ x × P m × (∀ z → z < m → ¬ P z)
+      decide (yes (z , z<y , Pz))  = go z (smaller z<y) Pz (≤-trans (proj₁ z<y) y≤x)
+      decide (no none)             = y , y≤x , Py , λ z z<y Pz → none (z , z<y , Pz)
 ```
 
 #### Finite joins and the least element
@@ -391,8 +410,8 @@ D-cycle of p. 41.
   a D b = a ≢ b × HasOneLowerCover b × Σ (Fin (suc n)) λ x → a ≤ (b ∨ x) × ¬ a ≤ ((b ₋) ∨ x)
 
   _D?_ : ∀ a b → Dec (a D b)
-  a D? b = ¬? (a ≟ b) ×-dec hasOneLowerCover? b
-           ×-dec any? λ x → a ≤? (b ∨ x) ×-dec ¬? (a ≤? ((b ₋) ∨ x))
+  a D? b = ¬? (a ≟ b) ×? hasOneLowerCover? b
+           ×? any? λ x → a ≤? (b ∨ x) ×? ¬? (a ≤? ((b ₋) ∨ x))
 
   -- A D-cycle: an element that depends on itself through a chain of dependencies.
   DCycle : Type
@@ -727,7 +746,7 @@ every element is the join of the join irreducible elements below it
 
   -- The join irreducible elements below s.
   irreducibles-below : Fin (suc n) → List (Fin (suc n))
-  irreducibles-below s = filter (λ q → hasOneLowerCover? q ×-dec q ≤? s) (allFin (suc n))
+  irreducibles-below s = filter (λ q → hasOneLowerCover? q ×? q ≤? s) (allFin (suc n))
 
   -- Every element is the join of the join irreducible elements below it.
   join-of-irreducibles : ∀ s → ⋁ (irreducibles-below s) ≡ s
@@ -739,7 +758,7 @@ every element is the join of the join irreducible elements below it
       in q≰ (∨*-upper {cs = irreducibles-below s} {⊥ᴸ} (∈-filter⁺ J? (∈-allFin q) (one , q≤s))))
     where
     J? : ∀ q → Dec (HasOneLowerCover q × q ≤ s)
-    J? q = hasOneLowerCover? q ×-dec q ≤? s
+    J? q = hasOneLowerCover? q ×? q ≤? s
 ```
 
 #### Upper boundedness
@@ -776,5 +795,5 @@ module _ {n : ℕ} {_∧_ _∨_ : Fin (suc n) → Fin (suc n) → Fin (suc n)} (
   Bounded = JoinDependency.LowerBounded laws × UpperBounded
 
   bounded? : Dec Bounded
-  bounded? = JoinDependency.lowerBounded? laws ×-dec MeetDependency.lowerBounded? laws
+  bounded? = JoinDependency.lowerBounded? laws ×? MeetDependency.lowerBounded? laws
 ```

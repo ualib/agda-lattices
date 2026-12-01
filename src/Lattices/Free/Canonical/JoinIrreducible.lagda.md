@@ -80,7 +80,7 @@ open import Lattices.Free.Canonical.Joinands
 open import Lattices.Free.Canonical.Uniqueness
   using  ( ⋁ᴶ-refines ; ⋁ᴶ-refinesᴶ ; antichain-≤ )
 open import Lattices.Free.Term     using ( LatTerm ; _∨̇_ )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; _≈ʷ_ ; ∨≤ ; ≤ʷ-refl ; ≤ʷ-trans ; ∨̇-upperˡ ; ∨̇-upperʳ ; module Decision )
 
 private variable

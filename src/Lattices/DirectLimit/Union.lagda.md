@@ -64,7 +64,7 @@ open import Setoid.Homomorphisms.Isomorphisms   using ( _≅_ ; ≅-sym )
 open import Setoid.Subalgebras.Basic            using ( _IsSubalgebraOf_ )
 open import Setoid.Subalgebras.Subuniverses     using ( Subuniverses )
 
-open import Lattices.DirectLimit                using ( DirectLimit ; Staged ; Cocone ; ≤′-⊔ˡ ; ≤′-⊔ʳ
+open import Lattices.DirectLimit.Basic          using ( DirectLimit ; Staged ; Cocone ; ≤′-⊔ˡ ; ≤′-⊔ʳ
                                                       ; limit-extend-embedding )
 open import Lattices.Sublattice                 using ( sublattice ; sublatticeSetoid ; sublatticeHom
                                                       ; range-subuniverse ; corestriction-≅

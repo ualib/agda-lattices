@@ -69,7 +69,7 @@ open import Setoid.Homomorphisms.Properties     using ( ⊙-hom )
 -- Imports from this library ----------------------------------------------------
 open import Lattices.Free.Term       using ( LatTerm ; ℊ )
 open import Lattices.Free.Universal  using ( FL ; FL-extend-hom ; FL-extend-unique )
-open import Lattices.Nation          using ( Embeds )
+open import Lattices.Nation.Basic    using ( Embeds )
 
 open Func using ( cong ) renaming ( to to _⟨$⟩_ )
 

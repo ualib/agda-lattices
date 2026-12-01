@@ -72,7 +72,7 @@ open import Setoid.Homomorphisms          using ( hom ; mkhom ; compatible-map ;
                                                 ; ×ᴬ-≅ )
 
 -- Imports from the agda-lattices library ---------------------------------------
-open import Lattices.Table  using ( LatticeTableLaws ; latticeTableLaws? ; tableLattice
+open import Lattices.Table.Basic  using ( LatticeTableLaws ; latticeTableLaws? ; tableLattice
                                   ; tableLattice-FiniteAlgebra )
 
 open Func using () renaming ( to to _⟨$⟩_ )

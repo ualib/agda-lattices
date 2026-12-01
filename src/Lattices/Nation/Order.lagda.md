@@ -43,8 +43,8 @@ open import Classical.Structures.Lattice.Basic  using ( module Lattice-Op )
 
 -- Imports from this library ----------------------------------------------------
 open import Lattices.Bounded.Finite    using ( module JoinDependency ; dual-laws )
-open import Lattices.Semidistributive  using ( SatisfiesW )
-open import Lattices.Table             using ( LatticeTableLaws ; tableLattice )
+open import Lattices.Semidistributive.Basic  using ( SatisfiesW )
+open import Lattices.Table.Basic       using ( LatticeTableLaws ; tableLattice )
 ```
 -->
 

@@ -87,10 +87,10 @@ open import Lattices.Free.Canonical.Basic       using ( gen-⋁⁺-prime ; ⋀�
                                                 renaming ( ⋁⁺ to ⋁̇⁺ ; ⋀⁺ to ⋀̇⁺ )
 open import Lattices.Free.Term                  using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ ; module Evaluation )
 open import Lattices.Free.Universal             using ( FL ; FL-extend-hom )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; ∨≤ ; ℊ≤∧ ; ∧≤∧ ; ℊ≤ℊ ; ℊ≤∨ˡ ; ℊ≤∨ʳ ; ∧ˡ≤ℊ ; ∧ʳ≤ℊ ; ∧ˡ≤∨ ; ∧ʳ≤∨
          ; ∧≤∨ˡ ; ∧≤∨ʳ ; ℊ≤ℊ-inv ; ≤ʷ-trans ; ∧̇-lowerʳ )
-open import Lattices.Semidistributive           using ( SatisfiesW )
+open import Lattices.Semidistributive.Basic     using ( SatisfiesW )
 open import Setoid.Algebras.Basic               using ( 𝔻[_] ; 𝕌[_] )
 open import Setoid.Functions                    using ( IsInjective )
 open import Setoid.Subalgebras.Basic            using ( _IsSubalgebraOf_ )

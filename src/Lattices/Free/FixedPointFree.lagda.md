@@ -53,7 +53,7 @@ open import Lattices.Free.Canonical.Algorithm using ( module Canonicalization )
 open import Lattices.Free.Canonical.Joinands using ( joinands-refine )
 open import Lattices.Free.Duality using ( dual ; dual-cong )
 open import Lattices.Free.Term using ( _∧̇_ ; _∨̇_ )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using ( _≤ʷ_ ; _≈ʷ_ ; ≤ʷ-refl ; ≤ʷ-trans ; ∨≤ ; ∨̇-upperˡ
         ; ∨̇-upperʳ ; ∧̇-lowerʳ )
 open import Lattices.Free.WhitmanPolynomials

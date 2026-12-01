@@ -32,7 +32,7 @@ open import Relation.Nullary using ( ¬_ )
 open import Relation.Nullary.Decidable.Core using ( from-no ; from-yes )
 
 open import Lattices.Free.Term using ( _∨̇_ )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using ( _≤ʷ_ ; ≤ʷ-refl ; ≤ʷ-trans ; ≤∧-inv ; ℊ≤∨-inv ; ∧≤ℊ-inv
         ; ∨≤-inv ; module Decision )
 open import Lattices.Free.Duality using ( dual-reflects )

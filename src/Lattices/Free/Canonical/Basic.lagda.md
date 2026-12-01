@@ -61,7 +61,7 @@ import Data.List.Relation.Unary.Any.Properties  as Any
 -- Imports from the Agda Universal Algebra Library ------------------------------
 open import Lattices.Free.Duality  using ( dual ; dual-reflects )
 open import Lattices.Free.Term     using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; _≈ʷ_ ; ∨≤ ; ∧ˡ≤∨ ; ∧ʳ≤∨ ; ∧≤∨ˡ ; ∧≤∨ʳ ; ℊ≤∨-inv ; ∧≤ℊ-inv ; ≤∧
          ; ≤ʷ-refl ; ≤ʷ-trans ; ∨̇-upperˡ ; ∨̇-upperʳ ; ∧̇-lowerˡ ; ∧̇-lowerʳ )
 

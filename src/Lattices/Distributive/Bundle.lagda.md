@@ -46,7 +46,7 @@ open Func renaming ( to to _⟨$⟩_ )
 
 -- Imports from the Agda Universal Algebra Library ----------------------------
 open import Classical.Signatures.Lattice            using  ( ∧-Op ; ∨-Op ; Sig-Lattice )
-open import Lattices.Distributive
+open import Lattices.Distributive.Basic
                                                     using  ( DistributiveLattice
                                                            ; module DistributiveLattice-Op )
 open import Lattices.Distributive.Theory  using  ( ∧-assoc ; ∧-comm ; ∧-idem

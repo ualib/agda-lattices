@@ -104,7 +104,7 @@ open import Lattices.Free.Generation               using ( generator-in-image )
 open import Lattices.Free.Substitution             using ( Sub ; _[_] ; subst-hom
                                                          ; injective→reflects )
 open import Lattices.Free.Term                     using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
-open import Lattices.Free.Whitman                  using ( _≤ʷ_ ; _≈ʷ_ ; ≤ʷ-trans )
+open import Lattices.Free.Whitman.Basic            using ( _≤ʷ_ ; _≈ʷ_ ; ≤ʷ-trans )
 open import Setoid.Functions                       using ( IsInjective )
 
 private variable

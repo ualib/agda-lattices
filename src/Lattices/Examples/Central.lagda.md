@@ -71,7 +71,7 @@ open import Setoid.Algebras.Finite                 using ( FiniteAlgebra )
 open import Setoid.Homomorphisms.Isomorphisms      using ( _≅_ ; ≅-refl )
 
 -- Imports from this library ----------------------------------------------------
-open import Lattices.Central                using ( IsNeutral ; IsComplemented ; IsCentral
+open import Lattices.Central.Basic          using ( IsNeutral ; IsComplemented ; IsCentral
                                                   ; IsDirectlyIndecomposable ; ×ˡ-central
                                                   ; isBottom? ; isTop? ; isNeutral? ; isComplemented?
                                                   ; isCentral? ; isDirectlyIndecomposable? )
@@ -83,7 +83,7 @@ open import Lattices.Examples.TwoByThree    using ( _∧₂_ ; _∨₂_ ; laws�
                                                   ; _∧_ ; _∨_ ; laws₆ )
 open import Lattices.Product                using ( _×ˡ_ ; module Product )
 open import Lattices.Interval               using ( _[_,_] )
-open import Lattices.Table                  using ( tableLattice ; tableLattice-FiniteAlgebra )
+open import Lattices.Table.Basic            using ( tableLattice ; tableLattice-FiniteAlgebra )
 ```
 -->
 

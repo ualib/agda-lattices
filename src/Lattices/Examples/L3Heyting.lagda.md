@@ -42,7 +42,7 @@ open import Data.Fin.Properties                     using ( _≟_ ; all? )
 open import Data.Product                            using ( _×_ )
 open import Data.Vec.Base                           using ( _∷_ ; [] )
 open import Relation.Binary.PropositionalEquality   using ( _≡_ ; refl )
-open import Relation.Nullary.Decidable.Core         using ( Dec ; _×-dec_ ; _→-dec_ )
+open import Relation.Nullary.Decidable.Core         using ( Dec ; _×?_ ; _→?_ )
 
 -- Imports from the Agda Universal Algebra Library -----------------------------
 open import Overture.Cayley                                 using ( Table ; ⟦_⟧ ; from-yes )
@@ -51,7 +51,7 @@ open import Overture.Operations.Properties                  using ( Associative?
 open import Lattices.Distributive.Bundle           using ( ⟨_⟩ᵈˡ ; ⟪_⟫ᵈˡ )
 open import Classical.Properties.Lattice                    using ( module FiniteOrder )
 open import Lattices.Distributive.Small  using ( DistributiveLattice ; eqsToDistributiveLattice )
-import Lattices.Distributive as Polymorphic
+import Lattices.Distributive.Basic as Polymorphic
 ```
 -->
 
@@ -133,7 +133,7 @@ residuation? =
   all? (λ a →
     all? (λ b →
       all? (λ c →
-        (a ∧ b ≤? c →-dec a ≤? (b ⇒ c)) ×-dec (a ≤? (b ⇒ c) →-dec a ∧ b ≤? c))))
+        (a ∧ b ≤? c →? a ≤? (b ⇒ c)) ×? (a ≤? (b ⇒ c) →? a ∧ b ≤? c))))
 
 residuation : ∀ a b c → ((a ∧ b) ≤ c → a ≤ (b ⇒ c)) × (a ≤ (b ⇒ c) → (a ∧ b) ≤ c)
 residuation = from-yes residuation?

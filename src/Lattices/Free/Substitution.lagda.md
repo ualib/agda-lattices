@@ -70,7 +70,7 @@ open import Lattices.Free.Duality   using ( dual )
 open import Lattices.Free.Term      using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_
                                                               ; module Evaluation )
 open import Lattices.Free.Universal using ( FL ; FL-extend-unique )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; _≈ʷ_ ; ∨≤ ; ℊ≤∧ ; ∧≤∧ ; ℊ≤ℊ ; ℊ≤∨ˡ ; ℊ≤∨ʳ ; ∧ˡ≤ℊ ; ∧ʳ≤ℊ ; ∧ˡ≤∨
          ; ∧ʳ≤∨ ; ∧≤∨ˡ ; ∧≤∨ʳ ; ≤∧ ; ≤∨ˡ ; ≤∨ʳ ; ∧ˡ≤ ; ∧ʳ≤ ; ≤ʷ-refl ; ≤ʷ-trans
          ; ∧̇-lowerˡ ; ∧̇-lowerʳ )

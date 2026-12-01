@@ -19,11 +19,12 @@ share.  It supplies the following, for a table lattice with both
 semidistributive laws and (W), through [Lattices.Nation.Kappa][]:
 
 +  **Prefix joins** (`⋁<`{.AgdaFunction}): `⋁< x j` is the join of `x 0`
-   to `x (j - 1)`, the book's `⋁ᵢ₍ⱼ xᵢ`, with its bounds; and two searches,
-   for the least index with a decidable property (`least-index`{.AgdaFunction})
-   and for a minimal element with a decidable property below a given one
-   (`minimal-with`{.AgdaFunction}), each by a bounded search with no classical
-   principle; (W) over a prefix join (`W-⋁<`{.AgdaFunction}); a join irreducible
+   to `x (j - 1)`, the book's `⋁ᵢ₍ⱼ xᵢ`, with its bounds; a search for the
+   least index with a decidable property (`least-index`{.AgdaFunction}), by a
+   bounded search with no classical principle (the minimal element below a
+   given one with a decidable property is `minimal-with`{.AgdaFunction} of
+   [Lattices.Bounded.Finite][], seen through [Lattices.Nation.Kappa][]); (W)
+   over a prefix join (`W-⋁<`{.AgdaFunction}); a join irreducible
    element that is a join of a list is one of the joinands
    (`irr-⋁<`{.AgdaFunction}); and the lower cover of an element `a₀` within an
    interval above `a` (`LowerCoverAbove`{.AgdaModule}), the join of the
@@ -67,7 +68,7 @@ open import Agda.Primitive  using () renaming ( Set to Type )
 -- Imports from the Agda Standard Library ---------------------------------------
 open import Data.Empty                             using ( ⊥ ; ⊥-elim )
 open import Data.Fin.Base                          using ( Fin )
-open import Data.Fin.Properties                    using ( any? ; _≟_ )
+open import Data.Fin.Properties                    using ( _≟_ )
 open import Data.List.Base                         using ( filter ; allFin )
 open import Data.List.Membership.Propositional.Properties
                                                    using ( ∈-filter⁺ ; ∈-filter⁻ ; ∈-allFin )
@@ -83,16 +84,15 @@ open import Data.Nat.Properties                    using ( <⇒≤ ; n<1+n ; n�
                                                             ; <-irrefl to <ℕ-irrefl ; _<?_ to _<ℕ?_ ; _≤?_ to _≤ℕ?_ )
 open import Data.Product                           using ( Σ ; _×_ ; _,_ ; proj₁ ; proj₂ )
 open import Data.Sum.Base                          using ( _⊎_ ; inj₁ ; inj₂ )
-open import Induction.WellFounded                  using ( Acc ; acc )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; _≢_ ; refl ; sym ; trans ; cong ; cong₂ ; subst ; subst₂ )
 open import Relation.Nullary                       using ( ¬_ ; ofʸ ; ofⁿ )
-open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; _×-dec_ )
+open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; _×?_ )
 
 -- Imports from this library ----------------------------------------------------
 open import Lattices.Nation.Cycle      using ( module Cycles )
 open import Lattices.Nation.Kappa      using ( module Kappa ; module KappaDuality )
-open import Lattices.Semidistributive  using ( IsSemidistributive ; SatisfiesW )
-open import Lattices.Table             using ( LatticeTableLaws ; tableLattice )
+open import Lattices.Semidistributive.Basic  using ( IsSemidistributive ; SatisfiesW )
+open import Lattices.Table.Basic       using ( LatticeTableLaws ; tableLattice )
 ```
 -->
 
@@ -290,18 +290,6 @@ module BType {n : ℕ} {_∧_ _∨_ : Fin (suc n) → Fin (suc n) → Fin (suc n
              → Σ ℕ λ j → j ≤ℕ s + suc d × P j × (∀ i → i <ℕ j → ¬ P i)
         from (j , j≤ , pj , least) = j , subst (j ≤ℕ_) (sym (+-suc s d)) j≤ , pj , least
 
-  -- A minimal element with a decidable property, below a given one that has it.
-  minimal-with : {P : Fin (suc n) → Type} (P? : ∀ y → Dec (P y)) → ∀ x → P x
-               → Σ (Fin (suc n)) λ m → m ≤ x × P m × (∀ y → y < m → ¬ P y)
-  minimal-with {P} P? x Px = go x (<-acc x) Px ≤-refl
-    where
-    go : ∀ y → Acc _<_ y → P y → y ≤ x → Σ (Fin (suc n)) λ m → m ≤ x × P m × (∀ z → z < m → ¬ P z)
-    go y (acc smaller) Py y≤x = decide (any? λ z → z <? y ×-dec P? z)
-      where
-      decide : Dec (Σ (Fin (suc n)) λ z → z < y × P z) → Σ (Fin (suc n)) λ m → m ≤ x × P m × (∀ z → z < m → ¬ P z)
-      decide (yes (z , z<y , Pz))  = go z (smaller z<y) Pz (≤-trans (proj₁ z<y) y≤x)
-      decide (no none)             = y , y≤x , Py , λ z z<y Pz → none (z , z<y , Pz)
-
   -- (W) over a prefix join with a base: the meet lies below some x i, i < j, or below the base,
   -- unless a meetand lies below the whole join.
   W-⋁< : ∀ {s₁ s₂} x j {v} → s₁ ∧ s₂ ≤ ⋁< x j ∨ v
@@ -374,7 +362,7 @@ module BType {n : ℕ} {_∧_ _∨_ : Fin (suc n) → Fin (suc n) → Fin (suc n
   module LowerCoverAbove (a a₀ : Fin (suc n)) (a<a₀ : a < a₀) where
 
     between? : ∀ y → Dec (a ≤ y × y < a₀)
-    between? y = a ≤? y ×-dec y <? a₀
+    between? y = a ≤? y ×? y <? a₀
 
     -- The elements of the interval strictly below a₀.
     between : Fin (suc n)

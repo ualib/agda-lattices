@@ -71,7 +71,7 @@ open import Classical.Structures.Interpret          using ( interp-cong )
 open import Classical.Structures.Lattice.Basic      using ( Lattice ; setoidEqsToLattice )
 open import Lattices.Free.Term  using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_
                                                           ; module Evaluation )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; _≈ʷ_ ; ≈ʷ-isEquivalence ; ∨≤ ; ℊ≤∧ ; ∧≤∧ ; ℊ≤ℊ ; ℊ≤∨ˡ ; ℊ≤∨ʳ
          ; ∧ˡ≤ℊ ; ∧ʳ≤ℊ ; ∧ˡ≤∨ ; ∧ʳ≤∨ ; ∧≤∨ˡ ; ∧≤∨ʳ ; ℊ≤ℊ-inv ; ≤∧ ; ≤ʷ-refl ; ≤ʷ-trans
          ; ∨̇-upperˡ ; ∨̇-upperʳ ; ∧̇-lowerˡ ; ∧̇-lowerʳ ; ∨≤-inv ; ℊ≤∨-inv ; ∧≤ℊ-inv

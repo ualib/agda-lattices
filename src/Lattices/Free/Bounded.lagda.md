@@ -74,7 +74,7 @@ open import Lattices.Free.Canonical.Basic  using ( ⋁⁺ ; ⋁⁺-upper ; ⋁�
 open import Lattices.Free.Duality          using ( dual ; dual-involutive ; dual-antitone ; dual-reflects )
 open import Lattices.Free.Substitution     using ( Sub ; _[_] ; dual-[] )
 open import Lattices.Free.Term             using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; ∨≤ ; ≤∧ ; ∨≤-inv ; ≤∧-inv ; ∧≤ℊ-inv ; ∧≤∨-inv ; ≤ʷ-trans
          ; ≤∨ˡ ; ≤∨ʳ ; ∧ˡ≤ ; ∧ʳ≤ ; module Decision )
 

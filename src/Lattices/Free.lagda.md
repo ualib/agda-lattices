@@ -24,10 +24,11 @@ construction as in the book.
    `LatTerm X`{.AgdaDatatype}, their rank, their evaluation in any lattice, and
    the translation to and from the generic `Term X`{.AgdaDatatype} over
    `Sig-Lattice`{.AgdaFunction};
-+  [Lattices.Free.Whitman][]: Whitman's rules as the inductive
-   relation `_≤ʷ_`{.AgdaDatatype}, its decision procedure, reflexivity,
-   transitivity, and formal meet and join as infimum and supremum;
-+  [Lattices.Free.Whitman.Polynomial][]: the same relation decided a second
++  [Lattices.Free.Whitman][], a barrel of two modules:
+   [Lattices.Free.Whitman.Basic][], Whitman's rules as the inductive relation
+   `_≤ʷ_`{.AgdaDatatype}, its decision procedure, reflexivity, transitivity,
+   and formal meet and join as infimum and supremum; and
+   [Lattices.Free.Whitman.Polynomial][], the same relation decided a second
    time, by a table of the pairs of subterms shaped by the terms, in time
    proportional to the product of the two ranks (Chapter XI, Section 8);
 +  [Lattices.Free.Universal][]: the free lattice
@@ -77,7 +78,18 @@ construction as in the book.
    finiteness of the elements of bounded complexity over finitely many
    generators;
 +  [Lattices.Free.Membership][]: membership in a finitely generated sublattice
-   of a free lattice, decided by the least preimage (Corollary 2.8).
+   of a free lattice, decided by the least preimage (Corollary 2.8);
++  [Lattices.Free.Bounded][]: Kostinsky's Lemma 3.1 and Corollary 3.2, every
+   homomorphism `FL(n) → FL(Y)` is bounded: for each term over `Y` the terms
+   sent below it have a greatest member or there are none, decided, and
+   dually;
++  [Lattices.Free.FJN][]: the results of Chapter I of the book that the
+   library proves in full, and Lemma 9.13, one definition each
+   (`WhitmansTheorem`{.AgdaRecord} for Theorem 1.11, `FJN-1·19`{.AgdaRecord}
+   for Theorem 1.19, and so on), in the book's order, gathered from the
+   modules that prove them, among them
+   [Lattices.Prime][], [Lattices.Generation][], [Lattices.Nation][] and
+   [Lattices.Breadth][].
 
 Two worked examples go with these modules:
 [Lattices.Examples.FreeLattice3][] decides a few inequalities in `FL(3)` by
@@ -85,18 +97,25 @@ evaluation and computes some canonical forms, and
 [Lattices.Examples.CountableFree][] decides that the first members of Whitman's
 countable family freely generate.
 
-A module that proves a result of the book in full also states it as one
-definition, `WhitmansTheorem`{.AgdaRecord} for Theorem 1.11 or
-`FJN-1·19`{.AgdaRecord} for Theorem 1.19, say.  [Lattices.Free.FJN][] lists
-them all, with those of [Lattices.Prime][], [Lattices.Generation][],
-[Lattices.Nation][] and [Lattices.Breadth][], in the book's order; it is not
-in this barrel, since it imports those four modules.
+Four modules are re-exported in part, each with a `using` list naming the
+results, so that the names they declare for their own proofs stay out of a
+client's scope: [Lattices.Free.Whitman.Polynomial][] (its decision
+`Decisionᵖ`{.AgdaModule} and the type `Row`{.AgdaFunction}, through
+[Lattices.Free.Whitman][]), [Lattices.Free.WhitmanPolynomials][] (the six
+polynomials and the family `σ`{.AgdaFunction}, but not its single-letter
+generators `a`, `b`, `c`, `x`, `y`, `z` and the like),
+[Lattices.Free.FixedPointFree][] (that `p` and `q` have no fixed points) and
+[Lattices.Free.WhitmanChains][] (the strict chains and their reflection, but
+not the lemmas of the form `x≰y`).  Theorem 1.23 and Lemma 1.29 reach the
+barrel as statements through [Lattices.Free.FJN][].  Import any of the four
+by name for the rest.
 
 ```agda
 {-# OPTIONS --without-K --exact-split --safe #-}
 
 module Lattices.Free where
 
+open import Lattices.Free.Bounded           public
 open import Lattices.Free.Canonical         public
 open import Lattices.Free.Complexity        public
 open import Lattices.Free.Countable         public
@@ -104,6 +123,7 @@ open import Lattices.Free.Derivability      public
 open import Lattices.Free.Duality           public
 open import Lattices.Free.Embedding         public
 open import Lattices.Free.Extrema           public
+open import Lattices.Free.FJN               public
 open import Lattices.Free.FixedPointFree    public
   using ( p-fixed-point-free ; q-fixed-point-free )
 open import Lattices.Free.Generation        public
@@ -115,10 +135,43 @@ open import Lattices.Free.Substitution      public
 open import Lattices.Free.Term              public
 open import Lattices.Free.Universal         public
 open import Lattices.Free.Whitman           public
-open import Lattices.Free.Whitman.Polynomial public
-  using ( Row ; module Decisionᵖ )
 open import Lattices.Free.WhitmanChains      public
   using ( ascending-strict ; ascending-reflects ; joined-descending-reflects )
 open import Lattices.Free.WhitmanPolynomials public
   using ( f₁ ; f₂ ; f₃ ; f₄ ; f₅ ; f₆ ; σ ; σ-finite )
 ```
+
+--------------------------------------
+
+[Lattices.Free]: Lattices.Free.html
+[Lattices.Free.Bounded]: Lattices.Free.Bounded.html
+[Lattices.Free.Canonical]: Lattices.Free.Canonical.html
+[Lattices.Free.Complexity]: Lattices.Free.Complexity.html
+[Lattices.Free.Countable]: Lattices.Free.Countable.html
+[Lattices.Free.Derivability]: Lattices.Free.Derivability.html
+[Lattices.Free.Duality]: Lattices.Free.Duality.html
+[Lattices.Free.Embedding]: Lattices.Free.Embedding.html
+[Lattices.Free.Extrema]: Lattices.Free.Extrema.html
+[Lattices.Free.FJN]: Lattices.Free.FJN.html
+[Lattices.Free.FixedPointFree]: Lattices.Free.FixedPointFree.html
+[Lattices.Free.Generation]: Lattices.Free.Generation.html
+[Lattices.Free.Membership]: Lattices.Free.Membership.html
+[Lattices.Free.Prime]: Lattices.Free.Prime.html
+[Lattices.Free.Semidistributive]: Lattices.Free.Semidistributive.html
+[Lattices.Free.Small]: Lattices.Free.Small.html
+[Lattices.Free.Substitution]: Lattices.Free.Substitution.html
+[Lattices.Free.Term]: Lattices.Free.Term.html
+[Lattices.Free.Universal]: Lattices.Free.Universal.html
+[Lattices.Free.Whitman]: Lattices.Free.Whitman.html
+[Lattices.Free.Whitman.Basic]: Lattices.Free.Whitman.Basic.html
+[Lattices.Free.Whitman.Polynomial]: Lattices.Free.Whitman.Polynomial.html
+[Lattices.Free.WhitmanChains]: Lattices.Free.WhitmanChains.html
+[Lattices.Free.WhitmanPolynomials]: Lattices.Free.WhitmanPolynomials.html
+[Lattices.Breadth]: Lattices.Breadth.html
+[Lattices.Generation]: Lattices.Generation.html
+[Lattices.Nation]: Lattices.Nation.html
+[Lattices.Prime]: Lattices.Prime.html
+[Lattices.Examples.CountableFree]: Lattices.Examples.CountableFree.html
+[Lattices.Examples.FreeLattice3]: Lattices.Examples.FreeLattice3.html
+[agda-lattices]: https://github.com/ualib/agda-lattices
+[Freese, Ježek, and Nation (1995)]: https://doi.org/10.1090/surv/042

@@ -93,9 +93,9 @@ open import Lattices.Free.Duality           using ( dual ; dual-involutive )
 open import Lattices.Free.Semidistributive  using ( FL-satisfiesW )
 open import Lattices.Free.Term              using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ ; module Evaluation )
 open import Lattices.Free.Universal         using ( FL ; ⟦⟧-ℊ ; ≤ʷ→≤ ; ≤→≤ʷ )
-open import Lattices.Free.Whitman           using ( ℊ≤∨-inv ; ∧≤ℊ-inv ; module Decision )
+open import Lattices.Free.Whitman.Basic     using ( ℊ≤∨-inv ; ∧≤ℊ-inv ; module Decision )
 open import Lattices.Generation             using ( ⋁⁺ ; _≤⋁_ ; ≤⋁⁺ ; ≤-≤⋁ ; ∨-≤⋁ ; ≤⋁-⊆ )
-open import Lattices.Semidistributive       using ( SatisfiesW )
+open import Lattices.Semidistributive.Basic       using ( SatisfiesW )
 
 private variable α ρ χ : Level
 ```

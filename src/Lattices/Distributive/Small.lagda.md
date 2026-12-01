@@ -23,7 +23,7 @@ module Lattices.Distributive.Small where
 open import Agda.Primitive                          using () renaming ( Set to Type )
 open import Level                                   using ( 0ℓ ; suc )
 open import Relation.Binary.PropositionalEquality   using ( _≡_ )
-import Lattices.Distributive as Polymorphic
+import Lattices.Distributive.Basic as Polymorphic
 ```
 -->
 

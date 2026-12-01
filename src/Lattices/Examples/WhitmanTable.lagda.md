@@ -51,7 +51,7 @@ open import Relation.Nullary.Decidable.Core        using ( from-no )
 
 -- Imports from the agda-lattices library ---------------------------------------
 open import Lattices.Free.Term                     using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
-open import Lattices.Free.Whitman                  using ( _≤ʷ_ ; module Decision )
+open import Lattices.Free.Whitman.Basic            using ( _≤ʷ_ ; module Decision )
 open import Lattices.Free.Whitman.Polynomial       using ( module Decisionᵖ )
 ```
 -->

@@ -79,8 +79,8 @@ import Lattices.Nation.Lemma542      as Lemma542Module
 import Lattices.Nation.Subsequences  as SubsequencesModule
 open import Lattices.Nation.Cycle           using ( module Cycles )
 open import Lattices.Nation.Kappa           using ( module Kappa )
-open import Lattices.Semidistributive       using ( IsSemidistributive ; SatisfiesW )
-open import Lattices.Table                  using ( LatticeTableLaws ; tableLattice )
+open import Lattices.Semidistributive.Basic       using ( IsSemidistributive ; SatisfiesW )
+open import Lattices.Table.Basic            using ( LatticeTableLaws ; tableLattice )
 ```
 
 #### The statement, with a bound on the length

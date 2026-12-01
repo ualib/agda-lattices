@@ -38,7 +38,7 @@ open import Relation.Binary.PropositionalEquality using ( _≡_ ; refl ; trans )
 open import Lattices.Distributive.Bundle using ( ⟨_⟩ᵈˡ ; ⟪_⟫ᵈˡ )
 open import Lattices.Distributive.Small
   using ( DistributiveLattice ; eqsToDistributiveLattice )
-import Lattices.Distributive as Polymorphic
+import Lattices.Distributive.Basic as Polymorphic
 ```
 -->
 

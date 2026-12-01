@@ -157,7 +157,7 @@ open import Lattices.Free.Canonical.Uniqueness
   using  ( _≈ᶜ_ ; ≈ʷ⇒≈ᶜ ; Any-mid⁻ ; Any-mid⁺ )
 open import Lattices.Free.Duality  using ( dual-cong ; dual-involutive )
 open import Lattices.Free.Term     using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; _≈ʷ_ ; ∨≤ ; ∨≤-inv ; ≤ʷ-refl ; ≤ʷ-trans ; ∨̇-upperˡ ; ∨̇-upperʳ )
 
 private variable

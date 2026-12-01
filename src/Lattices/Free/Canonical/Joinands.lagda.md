@@ -74,7 +74,7 @@ open import Lattices.Free.Canonical.Uniqueness
   using  ( ⋁ᴶ-refines ; ⋀ᴹ-refines ; module Antichains ; _≈ᶜ_ ; gen≈ ; join≈ ; meet≈
          ; ≈ᶜ⇒≈ʷ ; ≈ᶜᴶs⇒≈ʷ ; ≈ᶜᴹs⇒≈ʷ ; ≈ʷ⇒≈ᶜ ; PW-↭ )
 open import Lattices.Free.Term     using ( LatTerm )
-open import Lattices.Free.Whitman  using ( _≤ʷ_ ; _≈ʷ_ ; ≤ʷ-trans )
+open import Lattices.Free.Whitman.Basic  using ( _≤ʷ_ ; _≈ʷ_ ; ≤ʷ-trans )
 
 private variable
   χ : Level

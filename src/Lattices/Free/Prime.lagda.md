@@ -94,7 +94,7 @@ open import Lattices.Free.Substitution       using  ( _[_] ; _⨟_ ; []-ℊ ; []
 open import Lattices.Free.Term               using  ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
 open import Lattices.Free.Universal          using  ( FL ; FL-extend ; ≤→≤ʷ
                                                     ; ⟦⟧-ℊ ; ℊ-injective )
-open import Lattices.Free.Whitman            using  ( _≤ʷ_ ; _≈ʷ_ ; ℊ≤ℊ-inv )
+open import Lattices.Free.Whitman.Basic      using  ( _≤ʷ_ ; _≈ʷ_ ; ℊ≤ℊ-inv )
 open import Lattices.Generation              using  ( ⋁⁺ ; ⋀⁺ )
 open import Lattices.Prime
   using  ( Satisfies† ; GeneratedFilter ; GeneratedIdeal ; prime-meets-joins
@@ -350,47 +350,44 @@ record FJN-1·5 : Setω where
              → IsJoinPrime (FL X) (ℊ x) × IsJoinPrime (dualLattice (FL X)) (ℊ x)
     part-3 : ∀ {χ} {X : Type χ} {x y : X} → ℊ x ≤ʷ ℊ y → x ≡ y
 
+open FJN-1·5
 fjn-1·5 : FJN-1·5
-fjn-1·5 = record  { part-1 = FL-prime-meets-joins
-                  ; part-2 = λ x → FL-prime-meets-joins x []
-                  ; part-3 = ℊ≤ℊ-inv
-                  }
+fjn-1·5 .part-1 = FL-prime-meets-joins
+fjn-1·5 .part-2 = λ x → FL-prime-meets-joins x []
+fjn-1·5 .part-3 = ℊ≤ℊ-inv
 
 -- FJN Corollary 1.6: generating sets contain the generators, automorphisms
 -- permute them, and the automorphism group of FL(X) is the symmetric group.
 record FJN-1·6 : Setω where
   field
-    part-1 : ∀ {α ρ χ ι} (𝓛 : Lattice α ρ) {X : Type χ} (η : X → 𝕌[ 𝓛 .proj₁ ])
+    part-1 : ∀ {α ρ χ ι} (𝓛@(𝑳 , _) : Lattice α ρ) {X : Type χ} (η : X → 𝕌[ 𝑳 ])
              → IsSurjective (FL-extend 𝓛 η) → Satisfies† 𝓛 η
-             → {J : Type ι} (κ : J → 𝕌[ 𝓛 .proj₁ ]) → IsSurjective (FL-extend 𝓛 κ)
-             → let open Setoid 𝔻[ 𝓛 .proj₁ ] using ( _≈_ ) in
-               ∀ x → Σ[ j ∈ J ] η x ≈ κ j
-    part-2 : ∀ {α ρ χ} (𝓛 : Lattice α ρ) {X : Type χ} (η : X → 𝕌[ 𝓛 .proj₁ ])
+             → {J : Type ι} (κ : J → 𝕌[ 𝑳 ]) → IsSurjective (FL-extend 𝓛 κ)
+             → let open Setoid 𝔻[ 𝑳 ] using ( _≈_ ) in ∀ x → Σ[ j ∈ J ] η x ≈ κ j
+    part-2 : ∀ {α ρ χ} (𝓛@(𝑳 , _) : Lattice α ρ) {X : Type χ} (η : X → 𝕌[ 𝑳 ])
              → IsSurjective (FL-extend 𝓛 η) → Satisfies† 𝓛 η
-             → let open Setoid 𝔻[ 𝓛 .proj₁ ] using ( _≈_ ) in
-               (φ : 𝓛 .proj₁ ≅ 𝓛 .proj₁)
+             → let open Setoid 𝔻[ 𝑳 ] using ( _≈_ ) in (φ : 𝑳 ≅ 𝑳)
              → Σ[ π ∈ X ↔ X ] (∀ x → _≅_.to φ .proj₁ ⟨$⟩ η x ≈ η (Inverse.to π x))
     part-3 : ∀ {χ} {X : Type χ}
              → let ap : FL X .proj₁ ≅ FL X .proj₁ → LatTerm X → LatTerm X
                    ap φ t = _≅_.to φ .proj₁ ⟨$⟩ t
                in
                Σ[ P ∈ (X ↔ X → FL X .proj₁ ≅ FL X .proj₁) ]
-                  (∀ π x → ap (P π) (ℊ x) ≈ʷ ℊ (Inverse.to π x))
-                × (∀ π σ t → ap (P (π ↔-∘ σ)) t ≈ʷ ap (P π) (ap (P σ) t))
-                × (∀ φ → Σ[ π ∈ X ↔ X ] (∀ t → ap (P π) t ≈ʷ ap φ t))
-                × (∀ π σ → (∀ t → ap (P π) t ≈ʷ ap (P σ) t)
-                   → ∀ x → Inverse.to π x ≡ Inverse.to σ x)
+                  (∀ π x → ap (P π) (ℊ x) ≈ʷ ℊ (Inverse.to π x)) ×
+                  (∀ π σ t → ap (P (π ↔-∘ σ)) t ≈ʷ ap (P π) (ap (P σ) t)) ×
+                  (∀ φ → Σ[ π ∈ X ↔ X ] (∀ t → ap (P π) t ≈ʷ ap φ t)) ×
+                  ( ∀ π σ → (∀ t → ap (P π) t ≈ʷ ap (P σ) t) → ∀ x
+                    → Inverse.to π x ≡ Inverse.to σ x )
 
+open FJN-1·6
 fjn-1·6 : FJN-1·6
-fjn-1·6 = record
-  { part-1 = λ 𝓛 η onto dag κ → generators-in-family 𝓛 η onto dag κ
-  ; part-2 = automorphism-permutation
-  ; part-3 =  permutation-automorphism
-             , (λ π x → ≈ʷ-refl)
-             , (λ π σ t → Setoid.reflexive 𝔻[ FL _ .proj₁ ] (permutation-automorphism-∘ π σ t))
-             , (λ φ → FL-automorphism-permutation φ .proj₁ , automorphism-of-permutation φ)
-             , (λ π σ e x → ℊ-injective (e (ℊ x)))
-  }
+fjn-1·6 .part-1 = λ 𝓛 η onto dag κ → generators-in-family 𝓛 η onto dag κ
+fjn-1·6 .part-2 = automorphism-permutation
+fjn-1·6 .part-3 =
+  permutation-automorphism , (λ π x → ≈ʷ-refl) ,
+  (λ π σ t → Setoid.reflexive 𝔻[ FL _ .proj₁ ] (permutation-automorphism-∘ π σ t)) ,
+  (λ φ → FL-automorphism-permutation φ .proj₁ , automorphism-of-permutation φ) ,
+  λ π σ e x → ℊ-injective (e (ℊ x))
 ```
 
 -----------------------------
