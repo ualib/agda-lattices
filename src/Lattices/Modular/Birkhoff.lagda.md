@@ -88,13 +88,13 @@ open import Setoid.Algebras.Finite              using ( FiniteAlgebra )
 open import Lattices.Examples.M3        using ( M₃ ; M₃-laws ; M₃-finite )
                                         renaming ( _∧_ to _∧³_ ; _∨_ to _∨³_ )
 open import Lattices.Examples.N5        using ( N₅ )
-open import Lattices.Modular            using ( IsModular ; IsDistributive ; DistributiveFailure
+open import Lattices.Modular.Basic      using ( IsModular ; IsDistributive ; DistributiveFailure
                                               ; IsDistributive→IsModular ; IsDistributive-S-invar
                                               ; isModular? ; isDistributive? ; distributiveFailure )
 open import Lattices.Modular.Dedekind   using ( IsModular→¬Embeds-N₅ ; ¬Embeds-N₅→IsModular
                                               ; modular-or-N₅ )
-open import Lattices.Nation             using ( Embeds )
-open import Lattices.Table              using ( tableHom )
+open import Lattices.Nation.Basic       using ( Embeds )
+open import Lattices.Table.Basic        using ( tableHom )
 
 private variable α ρ : Level
 ```

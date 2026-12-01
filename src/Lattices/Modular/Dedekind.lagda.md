@@ -75,10 +75,10 @@ open import Setoid.Algebras.Finite              using ( FiniteAlgebra )
 -- Imports from this library ----------------------------------------------------
 open import Lattices.Examples.N5  using ( N₅ ; N₅-laws ; N₅-finite )
                                   renaming ( _∧_ to _∧⁵_ ; _∨_ to _∨⁵_ )
-open import Lattices.Modular      using ( IsModular ; ModularFailure
+open import Lattices.Modular.Basic      using ( IsModular ; ModularFailure
                                         ; IsModular-S-invar ; isModular? ; modularFailure )
-open import Lattices.Nation       using ( Embeds )
-open import Lattices.Table        using ( tableHom )
+open import Lattices.Nation.Basic       using ( Embeds )
+open import Lattices.Table.Basic  using ( tableHom )
 
 open Func renaming ( to to _⟨$⟩_ )
 

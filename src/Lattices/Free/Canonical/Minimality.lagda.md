@@ -90,7 +90,7 @@ open import Lattices.Free.Canonical.Uniqueness
   using  ( _≈ᶜ_ ; gen≈ ; join≈ ; meet≈ ; _≈ᶜᴶ_ ; jgen≈ ; jmeet≈ ; _≈ᶜᴹ_ ; mgen≈ ; mjoin≈
          ; ≈ʷ⇒≈ᶜ )
 open import Lattices.Free.Term     using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ ; rank )
-open import Lattices.Free.Whitman  using ( _≈ʷ_ )
+open import Lattices.Free.Whitman.Basic  using ( _≈ʷ_ )
 
 private variable
   χ : Level

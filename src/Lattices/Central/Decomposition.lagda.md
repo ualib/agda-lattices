@@ -96,7 +96,7 @@ open import Setoid.Homomorphisms.Basic            using ( hom ; mkhom ; compatib
 open import Setoid.Homomorphisms.Isomorphisms     using ( _≅_ ; ≅-sym ; Bijective→≅ )
 
 -- Imports from this library --------------------------------------------------------
-open import Lattices.Central   using ( IsNeutral ; IsCentral ; ProperCentral ; IsDirectlyIndecomposable
+open import Lattices.Central.Basic   using ( IsNeutral ; IsCentral ; ProperCentral ; IsDirectlyIndecomposable
                                      ; neutral-∨-distr ; neutral-∧-distr ; neutral-cancel
                                      ; ∨-absorb-≤ ; ∧-absorb-≤ ; complements-∧ ; complements-∨
                                      ; IsBottom-resp ; IsTop-resp ; IsBottom-I-invar ; IsTop-I-invar

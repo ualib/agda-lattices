@@ -91,9 +91,9 @@ open import Lattices.Free.Complexity       using ( module Folds )
 open import Lattices.Free.Duality          using ( dual ; dual-involutive ; dual-antitone )
 open import Lattices.Free.Term             using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ ; module Evaluation )
 open import Lattices.Free.Universal        using ( FL ; FL-extend ; FL-extend-hom ; ≤ʷ→≤ ; ≤→≤ʷ )
-open import Lattices.Free.Whitman          using ( _≤ʷ_ ; _≈ʷ_ ; ∨≤ ; ≤∧ ; ≤ʷ-trans ; ≤∨ˡ ; ≤∨ʳ ; ∧ˡ≤ )
+open import Lattices.Free.Whitman.Basic    using ( _≤ʷ_ ; _≈ʷ_ ; ∨≤ ; ≤∧ ; ≤ʷ-trans ; ≤∨ˡ ; ≤∨ʳ ; ∧ˡ≤ )
 open import Lattices.Generation            using ( _≤⋁_ ; ≤⋁⁺ ) renaming ( ⋁⁺ to ⋁⁺ᴸ )
-open import Lattices.Semidistributive      using ( hom-preserves-≤ )
+open import Lattices.Semidistributive.Basic      using ( hom-preserves-≤ )
 
 private variable αᴸ ρᴸ : Level
 ```

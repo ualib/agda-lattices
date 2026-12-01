@@ -64,7 +64,7 @@ open import Function                               using ( Func ; _∘_ )
 open import Level                                  using ( Level ; 0ℓ ; _⊔_ )
 open import Relation.Binary                        using ( Setoid )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; refl ; sym ; subst )
-open import Relation.Nullary.Decidable             using ( yes ; _×-dec_ )
+open import Relation.Nullary.Decidable             using ( yes ; _×?_ )
 
 -- Imports from the Agda Universal Algebra Library ------------------------------
 open import Classical.Operations                    using ( pair )
@@ -73,7 +73,7 @@ open import Classical.Signatures.Lattice            using ( ∧-Op ; ∨-Op )
 open import Classical.Structures.Interpret          using ( interp-cong )
 open import Classical.Structures.Lattice.Basic      using ( Lattice ; module Lattice-Op ; eqsToLattice
                                                           ; setoidEqsToLattice )
-open import Lattices.Semidistributive               using ( IsSemidistributive )
+open import Lattices.Semidistributive.Basic         using ( IsSemidistributive )
 open import Setoid.Algebras.Basic                   using ( 𝔻[_] ; 𝕌[_] )
 open import Setoid.Algebras.Finite                  using ( FiniteAlgebra )
 open import Setoid.Homomorphisms.Basic              using ( hom ; mkhom ; compatible-map ; IsHom )
@@ -267,7 +267,7 @@ module Product (𝑳₁ : Lattice α ρ) (𝑳₂ : Lattice β σ) where
   -- A product of finite lattices is finite.
   ×ˡ-finite : FiniteAlgebra (proj₁ 𝑳₁) → FiniteAlgebra (proj₁ 𝑳₂) → FiniteAlgebra (proj₁ (𝑳₁ ×ˡ 𝑳₂))
   ×ˡ-finite F₁ F₂ = record
-    { _≟_       = λ (x₁ , x₂) (y₁ , y₂) → (x₁ ≟₁ y₁) ×-dec (x₂ ≟₂ y₂)
+    { _≟_       = λ (x₁ , x₂) (y₁ , y₂) → (x₁ ≟₁ y₁) ×? (x₂ ≟₂ y₂)
     ; card      = card₁ * card₂
     ; enum      = enum
     ; enum-sur  = sur

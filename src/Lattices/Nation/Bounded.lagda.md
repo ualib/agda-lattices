@@ -74,7 +74,7 @@ open import Agda.Primitive  using () renaming ( Set to Type )
 -- Imports from the Agda Standard Library ---------------------------------------
 open import Data.Empty                             using ( ⊥ ; ⊥-elim )
 open import Data.Fin.Base                          using ( Fin ; zero ; suc ; toℕ )
-open import Data.Fin.Properties                    using ( _≟_ ; all? ; any? ; ¬∀⟶∃¬ ; pigeonhole )
+open import Data.Fin.Properties                    using ( _≟_ ; all? ; any? ; ¬∀⇒∃¬ ; pigeonhole )
 open import Data.List.Base                         using ( List ; [] ; _∷_ ; _++_ ; map ; filter ; allFin )
 open import Data.List.Membership.Propositional     using ( _∈_ ; find ; lose )
 open import Data.List.Membership.Propositional.Properties
@@ -93,7 +93,7 @@ open import Relation.Binary.Construct.Closure.Transitive
                                                    using ( TransClosure ; [_] ; _∷_ )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; _≢_ ; refl ; sym ; trans ; cong ; subst )
 open import Relation.Nullary                       using ( ¬_ )
-open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; ¬? ; _×-dec_ ; _→-dec_ ; map′
+open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; ¬? ; _×?_ ; _→?_ ; map′
                                                          ; decidable-stable )
 
 import Data.List.Membership.DecPropositional as DecMembership
@@ -106,9 +106,9 @@ open import Lattices.Bounded.Finite    using ( dual-laws ; Bounded
                                              ; acc→no-cycle )
 open import Lattices.Nation.Cycle      using ( Path ; [] ; _∷_ ; path→cycle ; module CycleMap )
 open import Lattices.Nation.Kappa      using ( module Kappa ; module KappaDuality )
-open import Lattices.Semidistributive  using ( IsSemidistributive )
+open import Lattices.Semidistributive.Basic  using ( IsSemidistributive )
 open import Lattices.Semidistributive.FiniteJoins  using ( ⋁-meets-below )
-open import Lattices.Table             using ( LatticeTableLaws ; tableLattice )
+open import Lattices.Table.Basic       using ( LatticeTableLaws ; tableLattice )
 ```
 -->
 
@@ -224,7 +224,7 @@ nontrivial join covers, that is, minimal among the nontrivial joins above `a`
 
 ```agda
   notAbove? : ∀ a w x → Dec (x ≤ w × ¬ a ≤ x)
-  notAbove? a w x = x ≤? w ×-dec ¬? (a ≤? x)
+  notAbove? a w x = x ≤? w ×? ¬? (a ≤? x)
 
   -- The elements below w and not above a.
   notAbove : Fin (suc n) → Fin (suc n) → List (Fin (suc n))
@@ -235,7 +235,7 @@ nontrivial join covers, that is, minimal among the nontrivial joins above `a`
   NontrivialJoin a w = a ≤ w × ⋁ (notAbove a w) ≡ w
 
   nontrivialJoin? : ∀ a w → Dec (NontrivialJoin a w)
-  nontrivialJoin? a w = a ≤? w ×-dec ⋁ (notAbove a w) ≟ w
+  nontrivialJoin? a w = a ≤? w ×? ⋁ (notAbove a w) ≟ w
 
   -- The join of a nontrivial join cover of a is a nontrivial join above a.
   cover→NJ : ∀ {a} R → a ≤ ⋁ R → All (λ r → ¬ a ≤ r) R → NontrivialJoin a (⋁ R)
@@ -252,7 +252,7 @@ nontrivial join covers, that is, minimal among the nontrivial joins above `a`
   MinimalIn a w = NontrivialJoin a w × ∀ w′ → w′ < w → ¬ NontrivialJoin a w′
 
   minimalIn? : ∀ a w → Dec (MinimalIn a w)
-  minimalIn? a w = nontrivialJoin? a w ×-dec all? λ w′ → w′ <? w →-dec ¬? (nontrivialJoin? a w′)
+  minimalIn? a w = nontrivialJoin? a w ×? all? λ w′ → w′ <? w →? ¬? (nontrivialJoin? a w′)
 
   -- Joins of concatenated lists.
   ⋁-++ˡ : ∀ xs ys → ⋁ xs ≤ ⋁ (xs ++ ys)
@@ -322,7 +322,7 @@ cover, which the first cover's minimality must contain, bad member included.
         where
         decide : Dec (MinimalIn a w) → BadCover
         decide (yes mi)  = record { R = R ; Q = Q ; minimalIn = subst (MinimalIn a) (sym e) mi ; bad = bad }
-        decide (no ¬mi)  = step (¬∀⟶∃¬ (suc n) _ (λ w′ → w′ <? w →-dec ¬? (nontrivialJoin? a w′)) λ all → ¬mi (NJw , all))
+        decide (no ¬mi)  = step (¬∀⇒∃¬ (suc n) _ (λ w′ → w′ <? w →? ¬? (nontrivialJoin? a w′)) λ all → ¬mi (NJw , all))
           where
           NJw : NontrivialJoin a w
           NJw = subst (NontrivialJoin a) e (cover→NJ (cover Q) (joins Q) (nontrivial Q))

@@ -63,7 +63,7 @@ open import Lattices.Dual  using ( dualLattice )
 open import Lattices.Semidistributive.FiniteJoins
   using  ( IsFiniteJoinSemidistributive ; joinSemidistributive⇔finite
          ; joinSemidistributive→finite )
-open import Lattices.Semidistributive
+open import Lattices.Semidistributive.Basic
   using  ( IsJoinSemidistributive ; IsMeetSemidistributive ; IsSemidistributive
          ; SatisfiesW )
 open import Lattices.Free.Canonical.Basic
@@ -73,7 +73,7 @@ open import Lattices.Free.Canonical.Joinands
 open import Lattices.Free.Duality  using ( dual ; dual-cong ; dual-reflects-≈ )
 open import Lattices.Free.Term     using ( LatTerm ; _∧̇_ ; _∨̇_ )
 open import Lattices.Free.Universal  using ( FL ; ≤ʷ→≤ ; ≤→≤ʷ )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; _≈ʷ_ ; ∧≤∨-inv ; ∨≤ ; ≤∧ ; ≤ʷ-trans ; ∨̇-upperˡ ; ∨̇-upperʳ
          ; ∧̇-lowerˡ ; ∧̇-lowerʳ )
 

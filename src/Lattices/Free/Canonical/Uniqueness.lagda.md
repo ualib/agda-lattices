@@ -71,7 +71,7 @@ open import Relation.Binary.PropositionalEquality  using ( _≡_ ; _≢_ ; refl 
 open import Relation.Binary.Structures             using ( IsEquivalence )
 open import Relation.Nullary                       using ( ¬_ )
 open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; does ; map′
-                                                         ; _×-dec_ ; _⊎-dec_ )
+                                                         ; _×?_ ; _⊎?_ )
 
 import Data.List.Relation.Binary.Permutation.Propositional  as Perm
 import Data.List.Relation.Binary.Pointwise                  as Pointwise
@@ -91,7 +91,7 @@ open import Lattices.Free.Canonical.Basic
          ; W-list-ᴹᴶ ; Cond4J ; Cond4M ; IsCanonical ; cjoin ; cmeet ; IsCanonicalJ
          ; cjmeet ; IsCanonicalM ; cmjoin )
 open import Lattices.Free.Term     using ( LatTerm ; ℊ )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; _≈ʷ_ ; ℊ≤ℊ-inv ; ≤ʷ-trans ; does-unique ; module Decision )
 
 private variable
@@ -653,22 +653,22 @@ module _ {B : Type χ} {Can : B → Type χ} {R : B → B → Type χ} where
   any-canonical? P? []          = no λ ()
   any-canonical? P? (cv ∷ cvs)  =
     map′ [ here , there ]′ (λ { (here p) → inj₁ p ; (there i) → inj₂ i })
-         (P? _ cv ⊎-dec any-canonical? P? cvs)
+         (P? _ cv ⊎? any-canonical? P? cvs)
 
   partners? : {us vs : List B} → All Decider us → All Can us → All Can vs
             → Dec (All (λ u → Any (R u) vs) us × All (λ v → Any (λ u → R u v) us) vs)
-  partners? {us} {vs} ds cus cvs = forth ds cus ×-dec back cvs
+  partners? {us} {vs} ds cus cvs = forth ds cus ×? back cvs
     where
     forth : {ws : List B} → All Decider ws → All Can ws → Dec (All (λ u → Any (R u) vs) ws)
     forth []        []          = yes []
     forth (d ∷ ds)  (cu ∷ cus)  =
       map′ (uncurry _∷_) (λ { (p ∷ ps) → p , ps })
-           (any-canonical? (λ v cv → d v cu cv) cvs ×-dec forth ds cus)
+           (any-canonical? (λ v cv → d v cu cv) cvs ×? forth ds cus)
 
     back : {ws : List B} → All Can ws → Dec (All (λ v → Any (λ u → R u v) us) ws)
     back []          = yes []
     back (cv ∷ cvs)  =
-      map′ (uncurry _∷_) (λ { (p ∷ ps) → p , ps }) (partner cv ×-dec back cvs)
+      map′ (uncurry _∷_) (λ { (p ∷ ps) → p , ps }) (partner cv ×? back cvs)
       where
       partner : {v : B} → Can v → Dec (Any (λ u → R u v) us)
       partner {v} cv = go ds cus
@@ -677,7 +677,7 @@ module _ {B : Type χ} {Can : B → Type χ} {R : B → B → Type χ} where
         go []        []          = no λ ()
         go (d ∷ ds)  (cu ∷ cus)  =
           map′ [ here , there ]′ (λ { (here p) → inj₁ p ; (there i) → inj₂ i })
-               (d v cu cv ⊎-dec go ds cus)
+               (d v cu cv ⊎? go ds cus)
 
 module Comparison {X : Type χ} (_≟_ : DecidableEquality X) where
 

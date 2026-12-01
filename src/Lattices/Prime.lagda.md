@@ -108,7 +108,7 @@ open import Lattices.Free.Universal   using ( FL-extend )
 open import Lattices.Generation
   using  ( ⋁⁺ ; ⋀⁺ ; _≤⋁_ ; _⋀≤_ ; ≤⋁⁺ ; ⋀⁺≤ ; ⋁⁺-upper ; ⋁⁺-least ; ⋀⁺-lower ; ⋀⁺-greatest
          ; ≤-≤⋁ ; ∨-≤⋁ ; ≤⋁-⊆ ; ⋀≤-≤ ; ∧-⋀≤ ; ⋀≤-⊆ ; map-⊆ )
-open import Lattices.Semidistributive using ( hom-preserves-∧ ; hom-preserves-∨ )
+open import Lattices.Semidistributive.Basic using ( hom-preserves-∧ ; hom-preserves-∨ )
 
 open Func using () renaming ( to to _⟨$⟩_ )
 open Image_∋_

@@ -90,12 +90,12 @@ open import Lattices.Free.Duality          using ( dual ; dual-cong ; dual-refle
 open import Lattices.Free.Substitution     using ( Sub ; _[_] ; hom-induced )
 open import Lattices.Free.Term             using ( LatTerm ; _∨̇_ ; module Evaluation )
 open import Lattices.Free.Universal        using ( FL ; FL-extend ; FL-extend-hom ; ≤ʷ→≤ ; ≤→≤ʷ )
-open import Lattices.Free.Whitman          using ( _≤ʷ_ ; _≈ʷ_ ; ∨≤ ; ≤ʷ-refl ; ≤ʷ-trans ; ≤∨ˡ ; ≤∨ʳ )
+open import Lattices.Free.Whitman.Basic    using ( _≤ʷ_ ; _≈ʷ_ ; ∨≤ ; ≤ʷ-refl ; ≤ʷ-trans ; ≤∨ˡ ; ≤∨ʳ )
 open import Lattices.Generation            using ( _≤⋁_ ; ≤⋁⁺ ; ≤-≤⋁ ; ∨-≤⋁ ; ≤⋁-⊆ ; ∈→≤⋁ )
                                            renaming ( ⋁⁺ to ⋁⁺ᴸ )
-open import Lattices.Kostinsky             using ( module HardDirection )
-open import Lattices.Nation                using ( Embeds ; embeds→SatisfiesW )
-open import Lattices.Semidistributive      using ( SatisfiesW ; hom-preserves-≤ ; hom-preserves-∧
+open import Lattices.Kostinsky.Basic       using ( module HardDirection )
+open import Lattices.Nation.Basic          using ( Embeds ; embeds→SatisfiesW )
+open import Lattices.Semidistributive.Basic      using ( SatisfiesW ; hom-preserves-≤ ; hom-preserves-∧
                                                  ; hom-preserves-∨ ; hom-reflects-≤ )
 
 open Func using () renaming ( to to _⟨$⟩_ )

@@ -63,7 +63,7 @@ open import Classical.Structures.Lattice.Basic  using ( Lattice ; module Lattice
 open import Setoid.Algebras.Basic               using ( 𝔻[_] ; 𝕌[_] )
 
 -- Imports from this library ----------------------------------------------------
-open import Lattices.Semidistributive  using ( IsJoinSemidistributive )
+open import Lattices.Semidistributive.Basic  using ( IsJoinSemidistributive )
 
 private variable α ρ : Level
 ```

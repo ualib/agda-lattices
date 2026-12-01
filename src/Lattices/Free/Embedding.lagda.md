@@ -87,7 +87,7 @@ open import Lattices.Free.Substitution
                                                     using ( Sub ; _[_] ; []-mono ; []-cong ; ⋁⁺-[]
                                                           ; ⋀⁺-[] ; subst-hom ; injective→reflects )
 open import Lattices.Free.Term     using ( LatTerm ; ℊ )
-open import Lattices.Free.Whitman  using ( _≤ʷ_ ; _≈ʷ_ ; ≤ʷ-refl ; ≤ʷ-trans )
+open import Lattices.Free.Whitman.Basic  using ( _≤ʷ_ ; _≈ʷ_ ; ≤ʷ-refl ; ≤ʷ-trans )
 open import Setoid.Functions                           using ( IsInjective )
 
 private variable

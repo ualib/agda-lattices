@@ -83,7 +83,7 @@ open import Data.Product                           using ( _×_ ; _,_ ; proj₁ 
 open import Data.Vec.Base                          using ( Vec ; _∷_ ; [] ; lookup ; tabulate )
 open import Data.Vec.Properties                    using ( lookup∘tabulate )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; refl ; sym ; trans ; cong ; cong₂ )
-open import Relation.Nullary.Decidable.Core        using ( Dec ; does ; map′ ; _×-dec_ ; _→-dec_
+open import Relation.Nullary.Decidable.Core        using ( Dec ; does ; map′ ; _×?_ ; _→?_
                                                          ; from-yes ; from-no )
 open import Relation.Nullary.Negation.Core         using ( ¬_ )
 
@@ -101,13 +101,13 @@ open import Setoid.Congruences.Certificates.Schema      using ( ParentVec ; pare
 -- Imports from this library ----------------------------------------------------
 open import Lattices.Examples.M3         using ( M₃ )
 open import Lattices.Examples.N5         using ( N₅ )
-open import Lattices.Modular             using ( IsModular ; IsDistributive ; ModularFailure
+open import Lattices.Modular.Basic       using ( IsModular ; IsDistributive ; ModularFailure
                                                ; ModularFailure→¬IsModular
                                                ; DistributiveFailure ; isModular-by?
                                                ; isDistributive-by? )
 open import Lattices.Modular.Birkhoff    using ( birkhoff )
 open import Lattices.Modular.Dedekind    using ( dedekind )
-open import Lattices.Nation              using ( Embeds )
+open import Lattices.Nation.Basic        using ( Embeds )
 ```
 -->
 
@@ -124,10 +124,10 @@ module _ {n : ℕ} where
 
   _⊑?_ : (pu pw : ParentVec n) → Dec (pu ⊑ pw)
   pu ⊑? pw = map′ (λ h {i} {j} → h i j) (λ h i j → h {i} {j})
-                  (all? λ i → all? λ j → parent pu i ≟ parent pu j →-dec parent pw i ≟ parent pw j)
+                  (all? λ i → all? λ j → parent pu i ≟ parent pu j →? parent pw i ≟ parent pw j)
 
   _≈ᵖ?_ : (pu pw : ParentVec n) → Dec (pu ≈ᵖ pw)
-  pu ≈ᵖ? pw = pu ⊑? pw ×-dec pw ⊑? pu
+  pu ≈ᵖ? pw = pu ⊑? pw ×? pw ⊑? pu
 
   -- Vectors with the same labels induce the same partition.
   same-labels : ∀ (pu pw : ParentVec n) → (∀ k → parent pu k ≡ parent pw k) → pu ≈ᵖ pw

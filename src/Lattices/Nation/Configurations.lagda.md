@@ -81,8 +81,8 @@ import Data.List.Relation.Unary.All as All
 -- Imports from this library ----------------------------------------------------
 open import Lattices.Bounded.Finite    using ( module JoinDependency ; dual-laws )
 open import Lattices.Nation.Order      using ( module Order )
-open import Lattices.Semidistributive  using ( SatisfiesW ; W-irreducible )
-open import Lattices.Table             using ( LatticeTableLaws ; tableLattice )
+open import Lattices.Semidistributive.Basic  using ( SatisfiesW ; W-irreducible )
+open import Lattices.Table.Basic       using ( LatticeTableLaws ; tableLattice )
 ```
 -->
 

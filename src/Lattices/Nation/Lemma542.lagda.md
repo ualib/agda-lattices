@@ -62,15 +62,15 @@ open import Data.Product                           using ( Σ ; _×_ ; _,_ ; pro
 open import Data.Sum.Base                          using ( _⊎_ ; inj₁ ; inj₂ )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; _≢_ ; refl ; sym ; trans ; cong ; subst )
 open import Relation.Nullary                       using ( ¬_ )
-open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; ¬? ; _×-dec_ ; decidable-stable )
+open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; ¬? ; _×?_ ; decidable-stable )
 
 -- Imports from this library ----------------------------------------------------
 import Lattices.Nation.BType as BTypeModule
 open import Lattices.Nation.Configurations  using ( module Configurations )
 open import Lattices.Nation.Cycle           using ( module Cycles )
 open import Lattices.Nation.Kappa           using ( module Kappa )
-open import Lattices.Semidistributive       using ( IsSemidistributive ; SatisfiesW )
-open import Lattices.Table                  using ( LatticeTableLaws ; tableLattice )
+open import Lattices.Semidistributive.Basic       using ( IsSemidistributive ; SatisfiesW )
+open import Lattices.Table.Basic            using ( LatticeTableLaws ; tableLattice )
 ```
 -->
 
@@ -85,7 +85,7 @@ module Lemma542 {n : ℕ} {_∧_ _∨_ : Fin (suc n) → Fin (suc n) → Fin (su
   open Kappa laws sd
   open Cycles laws sd w
   module BT = BTypeModule.BType laws sd w
-  open BT using ( W ; ⋁< ; ⋁<-upper ; ⋁<-least ; ⋁<-escape ; least-index ; minimal-with ; W-⋁< ; irr-∨ ; irr-⋁<
+  open BT using ( W ; ⋁< ; ⋁<-upper ; ⋁<-least ; ⋁<-escape ; least-index ; W-⋁< ; irr-∨ ; irr-⋁<
                 ; module LowerCoverAbove )
   open Configurations laws w using ( no-config₃₈ )
 
@@ -272,7 +272,7 @@ below `q_{k*}` and below `κ(q_{j-1})`, and either `a₀ = q_k` or `j < k` and
 
             -- A minimal element of [a, q_{k*}] not below κ(q_{j-1}); q_{k*} is one by (B4).
             P? : ∀ y → Dec (a ≤ y × ¬ y ≤ κ (x j′))
-            P? y = a ≤? y ×-dec ¬? (y ≤? κ (x j′))
+            P? y = a ≤? y ×? ¬? (y ≤? κ (x j′))
 
             m : Σ (Fin (suc n)) λ m → m ≤ x k ₋ × (a ≤ m × ¬ m ≤ κ (x j′)) × (∀ y → y < m → ¬ (a ≤ y × ¬ y ≤ κ (x j′)))
             m = minimal-with P? (x k ₋) (a≤qₖ₋ , B4 sj′<k ≤ℕ-refl)

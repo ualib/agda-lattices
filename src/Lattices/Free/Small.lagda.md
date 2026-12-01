@@ -49,13 +49,13 @@ open import Data.Product                           using ( Σ-syntax ; _,_ ; ∃
 open import Level                                  using ( Level )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; refl ; subst )
 open import Relation.Nullary                       using ( ¬_ )
-open import Relation.Nullary.Decidable             using ( from-yes ; _→-dec_ )
+open import Relation.Nullary.Decidable             using ( from-yes ; _→?_ )
 
 -- Imports from this library ----------------------------------------------------
 open import Lattices.Free.Canonical.Basic  using  ( ≈ʷ-refl ; ≈ʷ-sym ; ≈ʷ-trans
                                                   ; ∧̇-cong ; ∨̇-cong ; ∧̇-idem ; ∨̇-idem )
 open import Lattices.Free.Term             using  ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
-open import Lattices.Free.Whitman          using  ( _≈ʷ_ ; module Decision )
+open import Lattices.Free.Whitman.Basic    using  ( _≈ʷ_ ; module Decision )
 
 private variable
   χ : Level
@@ -152,7 +152,7 @@ private
 
   -- The four elements are pairwise distinct.
   four-distinct : ∀ i j → four i ≈ʷ four j → i ≡ j
-  four-distinct = from-yes (all? λ i → all? λ j → four i ≈ʷ? four j →-dec i ≟ j)
+  four-distinct = from-yes (all? λ i → all? λ j → four i ≈ʷ? four j →? i ≟ j)
 
 -- FL(2) has four elements.
 FL₂-enumeration : Enumeration (Fin 2) 4

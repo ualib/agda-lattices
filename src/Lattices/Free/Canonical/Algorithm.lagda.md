@@ -75,7 +75,7 @@ open import Relation.Binary.Definitions            using ( DecidableEquality )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; refl ; sym ; trans ; cong
                                                          ; cong₂ ; subst ; subst₂ )
 open import Relation.Nullary                       using ( ¬_ )
-open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; map′ ; _×-dec_
+open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; map′ ; _×?_
                                                          ; ¬? )
 
 import Data.List.Relation.Binary.Sublist.Propositional  as Sublist
@@ -95,7 +95,7 @@ open import Lattices.Free.Canonical.Basic
          ; joinandsOfM-crank ; dualᶜ ; ⌊dualᶜ⌋ ; dualᶜ-canonical )
 open import Lattices.Free.Duality  using ( dual ; dual-involutive ; dual-cong )
 open import Lattices.Free.Term     using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; _≈ʷ_ ; ∨≤ ; ∨≤-inv ; ≤ʷ-refl ; ≤ʷ-trans ; ∨̇-upperˡ ; ∨̇-upperʳ
          ; module Decision )
 open import Lattices.Free.Whitman.Polynomial  using ( module Decisionᵖ )
@@ -369,7 +369,7 @@ them.
   StrictlyBelowSome j = Any λ a → (⌊ j ⌋ᴶ ≤ʷ ⌊ a ⌋ᴶ) × (⌊ a ⌋ᴶ ≰ʷ ⌊ j ⌋ᴶ)
 
   strictlyBelowSome? : (j : CJand X) (as : List (CJand X)) → Dec (StrictlyBelowSome j as)
-  strictlyBelowSome? j = any? λ a → ⌊ j ⌋ᴶ ≤? ⌊ a ⌋ᴶ ×-dec ¬? (⌊ a ⌋ᴶ ≤? ⌊ j ⌋ᴶ)
+  strictlyBelowSome? j = any? λ a → ⌊ j ⌋ᴶ ≤? ⌊ a ⌋ᴶ ×? ¬? (⌊ a ⌋ᴶ ≤? ⌊ j ⌋ᴶ)
 
   insertᴶ-by : (j h : CJand X) (t : List (CJand X)) → Dec (StrictlyBelowSome j (h ∷ t)) → JList X
   insertᴶ-by j h t (yes _)  = h , t

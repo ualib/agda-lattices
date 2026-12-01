@@ -88,10 +88,10 @@ open import Lattices.Free.Term          using ( ℊ )
 open import Lattices.Free.Universal     using ( FL ; FL-extend )
 open import Lattices.Generation         using ( _≤⋁_ ; ≤⋁⁺ )
                                         renaming ( ⋁⁺ to ⋁⁺ᴸ ; ⋁⁺-upper to ⋁⁺ᴸ-upper ; ⋁⁺-least to ⋁⁺ᴸ-least )
-open import Lattices.Kostinsky          using ( module HardDirection )
-open import Lattices.Nation             using ( Embeds )
-open import Lattices.Semidistributive   using ( SatisfiesW )
-open import Lattices.Table              using ( LatticeTableLaws ; tableLattice )
+open import Lattices.Kostinsky.Basic    using ( module HardDirection )
+open import Lattices.Nation.Basic       using ( Embeds )
+open import Lattices.Semidistributive.Basic   using ( SatisfiesW )
+open import Lattices.Table.Basic        using ( LatticeTableLaws ; tableLattice )
 
 import Lattices.Bounded.Finite as Finite
 

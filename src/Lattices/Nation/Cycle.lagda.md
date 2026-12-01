@@ -109,15 +109,15 @@ open import Function                               using ( _∘_ )
 open import Relation.Binary.Definitions            using ( tri< ; tri≈ ; tri> )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; _≢_ ; refl ; sym ; trans ; cong ; subst ; subst₂ )
 open import Relation.Nullary                       using ( ¬_ )
-open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; _×-dec_ ; decidable-stable )
+open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; _×?_ ; decidable-stable )
 
 import Data.List.Relation.Unary.All as All
 
 -- Imports from the Agda Universal Algebra Library ------------------------------
 open import Lattices.Bounded.Finite    using ( dual-laws )
 open import Lattices.Nation.Kappa      using ( module Kappa ; module KappaDuality )
-open import Lattices.Semidistributive  using ( IsSemidistributive ; SatisfiesW ; W-irreducible )
-open import Lattices.Table             using ( LatticeTableLaws ; tableLattice )
+open import Lattices.Semidistributive.Basic  using ( IsSemidistributive ; SatisfiesW ; W-irreducible )
+open import Lattices.Table.Basic       using ( LatticeTableLaws ; tableLattice )
 ```
 -->
 
@@ -200,7 +200,7 @@ module _ {m : ℕ} {R : Fin m → Fin m → Type} where
   path? R? zero a b with a ≟ᶠ b
   ... | yes refl  = yes []
   ... | no a≢b    = no λ { [] → a≢b refl }
-  path? R? (suc k) a b with any? (λ c → R? a c ×-dec path? R? k c b)
+  path? R? (suc k) a b with any? (λ c → R? a c ×? path? R? k c b)
   ... | yes (c , aRc , p)  = yes (aRc ∷ p)
   ... | no none            = no λ { (_∷_ {b = c} aRc p) → none (c , aRc , p) }
 ```
@@ -468,7 +468,7 @@ minimality excludes it.
 
     -- C relates a member only to its successor, the successor of the last being 0.
     inorder : ∀ {i j} → i ≤ℕ k → j ≤ℕ k → at i C at j → j ≡ suc i ⊎ (i ≡ k × j ≡ 0)
-    inorder {i} {j} i≤k j≤k c = decide (j ≟ suc i) ((i ≟ k) ×-dec (j ≟ 0)) (j ≤ℕ? i)
+    inorder {i} {j} i≤k j≤k c = decide (j ≟ suc i) ((i ≟ k) ×? (j ≟ 0)) (j ≤ℕ? i)
       where
       -- The decisions are passed as arguments: a `with` here would abstract over the hypothesis c,
       -- whose type unfolds κ, at a cost of tens of seconds.

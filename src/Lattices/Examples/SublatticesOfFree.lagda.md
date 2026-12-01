@@ -44,7 +44,7 @@ open import Function                               using ( Func )
 open import Level                                  using ( Level ; 0ℓ )
 open import Relation.Binary.Definitions            using ( DecidableEquality )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; refl )
-open import Relation.Nullary.Decidable.Core        using ( from-yes ; from-no ; _→-dec_ )
+open import Relation.Nullary.Decidable.Core        using ( from-yes ; from-no ; _→?_ )
 open import Relation.Nullary.Negation.Core         using ( ¬_ )
 
 -- Imports from the Agda Universal Algebra Library ------------------------------
@@ -60,12 +60,12 @@ open import Lattices.Examples.N5                   using ( N₅ ; N₅-finite ; 
 open import Lattices.Free.Canonical.Basic          using ( ≈ʷ-refl )
 open import Lattices.Free.Term                     using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
 open import Lattices.Free.Universal                using ( FL )
-open import Lattices.Free.Whitman                  using ( _≈ʷ_ ; module Decision )
+open import Lattices.Free.Whitman.Basic            using ( _≈ʷ_ ; module Decision )
 open import Lattices.Kostinsky.Finite              using ( table-embedsFL3 )
-open import Lattices.Nation
+open import Lattices.Nation.Basic
   using  ( Embeds ; NationsTheorem ; ¬S×W→¬embeds ; embedsFL3→S×W
          ; isSublatticeOfFree? ; embedsFL3? )
-open import Lattices.Semidistributive              using ( IsSemidistributive ; SatisfiesW )
+open import Lattices.Semidistributive.Basic        using ( IsSemidistributive ; SatisfiesW )
 
 private variable χ : Level
 ```
@@ -154,7 +154,7 @@ open Decision (_≟_ {n = 3}) using ( _≈ʷ?_ )
 
 -- ι is injective.
 ι-injective : ∀ i j → ι i ≈ʷ ι j → i ≡ j
-ι-injective = from-yes (all? λ i → all? λ j → ι i ≈ʷ? ι j →-dec i ≟ j)
+ι-injective = from-yes (all? λ i → all? λ j → ι i ≈ʷ? ι j →? i ≟ j)
 ```
 
 The carrier of `N₅`{.AgdaFunction} is `Fin 5` with propositional equality,

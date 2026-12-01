@@ -75,7 +75,7 @@ import Data.List.Relation.Unary.All as All
 open import Data.Sum.Base                          using ( _⊎_ ; inj₁ ; inj₂ )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; refl ; sym ; trans ; cong ; cong₂ ; subst ; subst₂ )
 open import Relation.Nullary                       using ( ¬_ )
-open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; _×-dec_ ; decidable-stable )
+open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; _×?_ ; decidable-stable )
 
 -- Imports from this library ----------------------------------------------------
 import Lattices.Nation.Alternating   as AlternatingModule
@@ -84,8 +84,8 @@ import Lattices.Nation.Lemma551      as Lemma551Module
 import Lattices.Nation.Subsequences  as SubsequencesModule
 open import Lattices.Nation.Cycle           using ( module Cycles )
 open import Lattices.Nation.Kappa           using ( module Kappa )
-open import Lattices.Semidistributive       using ( IsSemidistributive ; SatisfiesW )
-open import Lattices.Table                  using ( LatticeTableLaws ; tableLattice )
+open import Lattices.Semidistributive.Basic       using ( IsSemidistributive ; SatisfiesW )
+open import Lattices.Table.Basic            using ( LatticeTableLaws ; tableLattice )
 ```
 
 #### The steps of a minimal cycle
@@ -340,14 +340,14 @@ block.
 
     isStart? : ∀ t → Dec (IsStart t)
     isStart? zero     = yes tt
-    isStart? (suc t)  = isA? t ×-dec isB? (suc t)
+    isStart? (suc t)  = isA? t ×? isB? (suc t)
 
     -- The largest block start s₀ with at s₀ ₋₋ ≤ at 0 ₋₋.
     P : ℕ → Type
     P t = IsStart t × ((at t ₋) ₋ ≤ (at 0 ₋) ₋)
 
     P? : ∀ t → Dec (P t)
-    P? t = isStart? t ×-dec (_ ≤? _)
+    P? t = isStart? t ×? (_ ≤? _)
 
     private
       found : Σ ℕ λ j → 0 ≤ℕ j × j ≤ℕ kc × P j × (∀ t → j <ℕ t → t ≤ℕ kc → ¬ P t)

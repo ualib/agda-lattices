@@ -65,7 +65,7 @@ open import Lattices.Free.Term  using ( LatTerm ; ℊ ; toTerm ; fromTerm
                                                           ; module Evaluation )
 open import Lattices.Free.Universal
                                                     using ( FL ; FL-setoid ; ⟦⟧-ℊ ; ≈ʷ-sound )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
                                                     using ( _≈ʷ_ ; module Decision )
 open import Classical.Theories.Lattice              using ( Eq-Lattice ; Th-Lattice )
 open import Overture.Terms {𝑆 = Sig-Lattice}        using ( Term )

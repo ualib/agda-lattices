@@ -57,8 +57,8 @@ open import Lattices.Nation.Cycle           using ( module Cycles ; module Cycle
 open import Lattices.Nation.Kappa           using ( module Kappa ; module KappaDuality )
 open import Lattices.Nation.NoCycle         using ( module NoCycle )
 open import Lattices.Nation.Order           using ( module Order )
-open import Lattices.Semidistributive       using ( IsSemidistributive ; SatisfiesW )
-open import Lattices.Table                  using ( LatticeTableLaws ; tableLattice )
+open import Lattices.Semidistributive.Basic       using ( IsSemidistributive ; SatisfiesW )
+open import Lattices.Table.Basic            using ( LatticeTableLaws ; tableLattice )
 ```
 -->
 

@@ -49,7 +49,7 @@ open import Agda.Primitive  using () renaming ( Set to Type )
 open import Data.Empty                             using ( ⊥-elim )
 open import Data.Fin.Base                          using ( Fin )
 open import Data.Fin.Patterns                      using ( 0F ; 1F ; 2F )
-open import Data.Fin.Properties                    using ( _≟_ ; any? ; ¬∀⟶∃¬ )
+open import Data.Fin.Properties                    using ( _≟_ ; any? ; ¬∀⇒∃¬ )
 open import Data.Nat.Base                          using ( ℕ )
 open import Data.Product                           using ( Σ-syntax ; _,_ ; proj₁ ; proj₂ )
 open import Data.Sum.Base                          using ( _⊎_ ; inj₁ ; inj₂ )
@@ -70,7 +70,7 @@ open import Lattices.Free.Generation       using ( generator-in-image )
 open import Lattices.Free.Substitution     using ( Sub ; _[_] ; []-mono )
 open import Lattices.Free.Term             using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
 open import Lattices.Free.Universal        using ( FL ; ≤→≤ʷ )
-open import Lattices.Free.Whitman          using ( _≤ʷ_ ; _≈ʷ_ ; ≤ʷ-trans ; module Decision )
+open import Lattices.Free.Whitman.Basic    using ( _≤ʷ_ ; _≈ʷ_ ; ≤ʷ-trans ; module Decision )
 
 private variable υ : Level
 ```
@@ -233,7 +233,7 @@ module _ {n m : ℕ} (σ : Sub (Fin n) (Fin m)) where
     to : ¬ (∀ w → InImage σ w) → Σ[ y ∈ Fin m ] ∀ i → ¬ (ℊ y ≈ʷ σ i)
     to not-onto =
       let (y , ¬image) =
-            ¬∀⟶∃¬ m _ images λ all
+            ¬∀⇒∃¬ m _ images λ all
               → not-onto (Equivalence.from (onto⇔generators-are-images σ) all)
       in  y , λ i e → ¬image (i , e)
 

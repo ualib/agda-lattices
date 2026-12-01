@@ -78,9 +78,9 @@ open import Setoid.Homomorphisms.Isomorphisms      using ( _≅_ ; mkiso )
 -- Imports from this library ----------------------------------------------------
 open import Lattices.Examples.M3                   using ( M₃ ; M₃-laws )
                                                    renaming ( _∧_ to _∧³_ ; _∨_ to _∨³_ )
-open import Lattices.Modular                       using ( IsModular ; IsDistributive
+open import Lattices.Modular.Basic                 using ( IsModular ; IsDistributive
                                                          ; isModular? ; isDistributive? )
-open import Lattices.Table                         using ( LatticeTableLaws ; tableLattice
+open import Lattices.Table.Basic                   using ( LatticeTableLaws ; tableLattice
                                                          ; tableLattice-FiniteAlgebra ; tableHom )
 ```
 -->

@@ -72,7 +72,7 @@ open import Relation.Binary.Definitions            using ( DecidableEquality )
 open import Relation.Binary.PropositionalEquality  using ( _≡_ ; refl ; sym ; trans ; cong
                                                          ; cong₂ ; subst )
 open import Relation.Nullary                       using ( ¬_ )
-open import Relation.Nullary.Decidable.Core        using ( Dec ; no ; map′ ; ¬? ; _×-dec_
+open import Relation.Nullary.Decidable.Core        using ( Dec ; no ; map′ ; ¬? ; _×?_
                                                          ; decidable-stable )
 
 import Data.List.Membership.DecPropositional    as DecMembership
@@ -94,7 +94,7 @@ open import Lattices.Free.Substitution
                                                           ; injective→reflects ; reflects→injective )
 open import Lattices.Free.Term     using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
 open import Lattices.Free.Universal using ( FL )
-open import Lattices.Free.Whitman
+open import Lattices.Free.Whitman.Basic
   using  ( _≤ʷ_ ; _≈ʷ_ ; ∨≤ ; ℊ≤∧ ; ∧≤∧ ; ℊ≤ℊ ; ℊ≤∨ˡ ; ℊ≤∨ʳ ; ∧ˡ≤ℊ ; ∧ʳ≤ℊ ; ∧ˡ≤∨ ; ∧ʳ≤∨
          ; ∧≤∨ˡ ; ∧≤∨ʳ ; ∨≤-inv ; ≤∧-inv ; ℊ≤∨-inv ; ∧≤ℊ-inv ; ∧≤∨-inv ; ℊ≤ℊ-inv ; ≤∧
          ; ≤ʷ-refl ; ≤ʷ-trans ; ∨̇-upperˡ ; ∨̇-upperʳ ; ∧̇-lowerˡ ; ∧̇-lowerʳ ; module Decision )
@@ -660,7 +660,7 @@ and its meet above their meet.
                           (all? (λ i → ¬? (map σ (others i) ⋀≤? σ i)) enum)
 
     freelyGenerates? : Dec (FreelyGenerates σ)
-    freelyGenerates? = joinCondition? ×-dec meetCondition?
+    freelyGenerates? = joinCondition? ×? meetCondition?
 ```
 
 `Decide`{.AgdaModule} is the instance at Whitman's recursion

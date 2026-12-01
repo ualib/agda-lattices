@@ -68,7 +68,7 @@ open import Setoid.Homomorphisms.Properties     using ( ⊙-hom )
 
 -- Imports from this library ----------------------------------------------------
 open import Lattices.Free.Universal    using ( FL ; FL-extend ; FL-extend-hom )
-open import Lattices.Semidistributive  using ( hom-preserves-∧ ; hom-preserves-∨ ; hom-preserves-≤ )
+open import Lattices.Semidistributive.Basic  using ( hom-preserves-∧ ; hom-preserves-∨ ; hom-preserves-≤ )
 
 open Func using () renaming ( to to _⟨$⟩_ )
 

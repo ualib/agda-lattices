@@ -52,7 +52,7 @@ open import Data.Unit.Polymorphic                  using ( ⊤ ; tt )
 open import Level                                  using ( Level )
 open import Relation.Binary.Definitions            using ( DecidableEquality )
 open import Relation.Binary.PropositionalEquality  using ( _≢_ ; refl )
-open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; map′ ; ¬? ; _×-dec_ )
+open import Relation.Nullary.Decidable.Core        using ( Dec ; yes ; no ; map′ ; ¬? ; _×?_ )
 
 -- Imports from the Agda Universal Algebra Library ------------------------------
 open import Lattices.Free.Canonical.Basic
@@ -60,7 +60,7 @@ open import Lattices.Free.Canonical.Basic
          ; ⌊_⌋ᴹ ; ⋁ᴶ ; ⋀ᴹ ; _≰ʷ_ ; AntichainJ ; AntichainM ; Cond4J ; Cond4M ; IsCanonical ; cgen
          ; cjoin ; cmeet ; IsCanonicalJ ; cjgen ; cjmeet ; IsCanonicalM ; cmgen ; cmjoin )
 open import Lattices.Free.Term                     using ( LatTerm )
-open import Lattices.Free.Whitman                  using ( module Decision )
+open import Lattices.Free.Whitman.Basic            using ( module Decision )
 
 private variable
   ℓ χ : Level
@@ -126,10 +126,10 @@ module Recognize {X : Type χ} (_≟_ : DecidableEquality X) where
 
   -- Condition 3: the children form an antichain.
   antichainJ? : (as : List (CJand X)) → Dec (AntichainJ as)
-  antichainJ? = allPairs? λ a b → ¬? (⌊ a ⌋ᴶ ≤ʷ? ⌊ b ⌋ᴶ) ×-dec ¬? (⌊ b ⌋ᴶ ≤ʷ? ⌊ a ⌋ᴶ)
+  antichainJ? = allPairs? λ a b → ¬? (⌊ a ⌋ᴶ ≤ʷ? ⌊ b ⌋ᴶ) ×? ¬? (⌊ b ⌋ᴶ ≤ʷ? ⌊ a ⌋ᴶ)
 
   antichainM? : (as : List (CMand X)) → Dec (AntichainM as)
-  antichainM? = allPairs? λ a b → ¬? (⌊ a ⌋ᴹ ≤ʷ? ⌊ b ⌋ᴹ) ×-dec ¬? (⌊ b ⌋ᴹ ≤ʷ? ⌊ a ⌋ᴹ)
+  antichainM? = allPairs? λ a b → ¬? (⌊ a ⌋ᴹ ≤ʷ? ⌊ b ⌋ᴹ) ×? ¬? (⌊ b ⌋ᴹ ≤ʷ? ⌊ a ⌋ᴹ)
 
   -- Condition 4.
   cond4ᴶ-at? : (W : LatTerm X) (a : CJand X) → Dec (Cond4ᴶ-at W a)
@@ -165,10 +165,10 @@ generator.
   isCanonical? (meetᶜ h t)  = isCanonical-meet? h t
 
   isCanonical-join? h t =
-    map′ to from (nonempty? t ×-dec children ×-dec antichainJ? (h ∷ t) ×-dec cond4J? h t)
+    map′ to from (nonempty? t ×? children ×? antichainJ? (h ∷ t) ×? cond4J? h t)
     where
     children : Dec (All IsCanonicalJ (h ∷ t))
-    children = map′ (uncurry _∷_) (λ { (c ∷ cs) → c , cs }) (isCanonicalJ? h ×-dec allCanonicalJ? t)
+    children = map′ (uncurry _∷_) (λ { (c ∷ cs) → c , cs }) (isCanonicalJ? h ×? allCanonicalJ? t)
 
     to : t ≢ [] × All IsCanonicalJ (h ∷ t) × AntichainJ (h ∷ t) × Cond4J h t → IsCanonical (joinᶜ h t)
     to (ne , cs , ac , c4) = cjoin ne cs ac c4
@@ -177,10 +177,10 @@ generator.
     from (cjoin ne cs ac c4) = ne , cs , ac , c4
 
   isCanonical-meet? h t =
-    map′ to from (nonempty? t ×-dec children ×-dec antichainM? (h ∷ t) ×-dec cond4M? h t)
+    map′ to from (nonempty? t ×? children ×? antichainM? (h ∷ t) ×? cond4M? h t)
     where
     children : Dec (All IsCanonicalM (h ∷ t))
-    children = map′ (uncurry _∷_) (λ { (c ∷ cs) → c , cs }) (isCanonicalM? h ×-dec allCanonicalM? t)
+    children = map′ (uncurry _∷_) (λ { (c ∷ cs) → c , cs }) (isCanonicalM? h ×? allCanonicalM? t)
 
     to : t ≢ [] × All IsCanonicalM (h ∷ t) × AntichainM (h ∷ t) × Cond4M h t → IsCanonical (meetᶜ h t)
     to (ne , cs , ac , c4) = cmeet ne cs ac c4
@@ -196,9 +196,9 @@ generator.
 
   allCanonicalJ? []        = yes []
   allCanonicalJ? (a ∷ as)  = map′ (uncurry _∷_) (λ { (c ∷ cs) → c , cs })
-                                  (isCanonicalJ? a ×-dec allCanonicalJ? as)
+                                  (isCanonicalJ? a ×? allCanonicalJ? as)
 
   allCanonicalM? []        = yes []
   allCanonicalM? (a ∷ as)  = map′ (uncurry _∷_) (λ { (c ∷ cs) → c , cs })
-                                  (isCanonicalM? a ×-dec allCanonicalM? as)
+                                  (isCanonicalM? a ×? allCanonicalM? as)
 ```

@@ -59,7 +59,7 @@ open import Lattices.Free.Canonical.Basic  using ( ⋀⁺-lower ; ⋁⁺-upper )
                                            renaming ( ⋁⁺ to ⋁̇⁺ ; ⋀⁺ to ⋀̇⁺ )
 open import Lattices.Free.Term             using ( LatTerm ; ℊ ; _∧̇_ ; _∨̇_ )
 open import Lattices.Free.Universal        using ( FL ; ≤ʷ→≤ ; ≤→≤ʷ )
-open import Lattices.Free.Whitman          using ( _≤ʷ_ ; ∨≤ ; ℊ≤∧ ; ℊ≤ℊ ; ℊ≤∨ˡ ; ℊ≤∨ʳ ; ∧ˡ≤ℊ
+open import Lattices.Free.Whitman.Basic    using ( _≤ʷ_ ; ∨≤ ; ℊ≤∧ ; ℊ≤ℊ ; ℊ≤∨ˡ ; ℊ≤∨ʳ ; ∧ˡ≤ℊ
                                                  ; ∧ʳ≤ℊ ; ≤∧ ; ≤ʷ-trans ; ∨̇-upperˡ ; ∧̇-lowerˡ )
 
 private variable
