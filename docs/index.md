@@ -16,7 +16,7 @@ and type-checked on every commit under `--without-K --exact-split --safe`.
 </p>
 
 <div class="lattices-cta" markdown>
-[Browse the library](Lattices/Free.md){ .md-button .md-button--primary }
+[Browse the library](Lattices.md){ .md-button .md-button--primary }
 [Check it yourself](#checking-it){ .md-button }
 [:fontawesome-brands-github: GitHub][repository]{ .md-button }
 </div>
