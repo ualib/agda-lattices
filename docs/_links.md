@@ -7,29 +7,39 @@
 <!-- be added by hand to the External-links section. -->
 
 <!-- ===== This library's module pages ===== -->
+[Lattices]: /Lattices.md
+[Lattices.Bounded]: /Lattices/Bounded.md
 [Lattices.Bounded.Covers]: /Lattices/Bounded/Covers.md
+[Lattices.Bounded.Day]: /Lattices/Bounded/Day.md
+[Lattices.Bounded.Epimorphism]: /Lattices/Bounded/Epimorphism.md
 [Lattices.Bounded.Finite]: /Lattices/Bounded/Finite.md
 [Lattices.Bounded.Homomorphism]: /Lattices/Bounded/Homomorphism.md
 [Lattices.Bounded.Preimage]: /Lattices/Bounded/Preimage.md
+[Lattices.Bounded.Semidistributive]: /Lattices/Bounded/Semidistributive.md
 [Lattices.Bounded.Sublattice]: /Lattices/Bounded/Sublattice.md
 [Lattices.Breadth]: /Lattices/Breadth.md
 [Lattices.Central]: /Lattices/Central.md
+[Lattices.Central.Basic]: /Lattices/Central/Basic.md
 [Lattices.Central.Decomposition]: /Lattices/Central/Decomposition.md
 [Lattices.DirectLimit]: /Lattices/DirectLimit.md
+[Lattices.DirectLimit.Basic]: /Lattices/DirectLimit/Basic.md
 [Lattices.DirectLimit.Union]: /Lattices/DirectLimit/Union.md
 [Lattices.Distributive]: /Lattices/Distributive.md
+[Lattices.Distributive.Basic]: /Lattices/Distributive/Basic.md
 [Lattices.Distributive.Bundle]: /Lattices/Distributive/Bundle.md
 [Lattices.Distributive.Small]: /Lattices/Distributive/Small.md
 [Lattices.Distributive.Theory]: /Lattices/Distributive/Theory.md
 [Lattices.Dual]: /Lattices/Dual.md
 [Lattices.Examples.Central]: /Lattices/Examples/Central.md
 [Lattices.Examples.CountableFree]: /Lattices/Examples/CountableFree.md
+[Lattices.Examples.Day]: /Lattices/Examples/Day.md
 [Lattices.Examples.FreeLattice3]: /Lattices/Examples/FreeLattice3.md
 [Lattices.Examples.L2Distributive]: /Lattices/Examples/L2Distributive.md
 [Lattices.Examples.L3Heyting]: /Lattices/Examples/L3Heyting.md
 [Lattices.Examples.M3]: /Lattices/Examples/M3.md
 [Lattices.Examples.Mn]: /Lattices/Examples/Mn.md
 [Lattices.Examples.N5]: /Lattices/Examples/N5.md
+[Lattices.Examples.Nation]: /Lattices/Examples/Nation.md
 [Lattices.Examples.Partitions]: /Lattices/Examples/Partitions.md
 [Lattices.Examples.SublatticesOfFree]: /Lattices/Examples/SublatticesOfFree.md
 [Lattices.Examples.TwoByThree]: /Lattices/Examples/TwoByThree.md
@@ -63,19 +73,24 @@
 [Lattices.Free.Term]: /Lattices/Free/Term.md
 [Lattices.Free.Universal]: /Lattices/Free/Universal.md
 [Lattices.Free.Whitman]: /Lattices/Free/Whitman.md
+[Lattices.Free.Whitman.Basic]: /Lattices/Free/Whitman/Basic.md
 [Lattices.Free.Whitman.Polynomial]: /Lattices/Free/Whitman/Polynomial.md
 [Lattices.Free.WhitmanChains]: /Lattices/Free/WhitmanChains.md
 [Lattices.Free.WhitmanPolynomials]: /Lattices/Free/WhitmanPolynomials.md
 [Lattices.Generation]: /Lattices/Generation.md
 [Lattices.Interval]: /Lattices/Interval.md
 [Lattices.Kostinsky]: /Lattices/Kostinsky.md
+[Lattices.Kostinsky.Basic]: /Lattices/Kostinsky/Basic.md
 [Lattices.Kostinsky.Finite]: /Lattices/Kostinsky/Finite.md
 [Lattices.Modular]: /Lattices/Modular.md
+[Lattices.Modular.Basic]: /Lattices/Modular/Basic.md
 [Lattices.Modular.Birkhoff]: /Lattices/Modular/Birkhoff.md
 [Lattices.Modular.Dedekind]: /Lattices/Modular/Dedekind.md
+[Lattices.Modular.Ladder]: /Lattices/Modular/Ladder.md
 [Lattices.Nation]: /Lattices/Nation.md
 [Lattices.Nation.Alternating]: /Lattices/Nation/Alternating.md
 [Lattices.Nation.BType]: /Lattices/Nation/BType.md
+[Lattices.Nation.Basic]: /Lattices/Nation/Basic.md
 [Lattices.Nation.Bounded]: /Lattices/Nation/Bounded.md
 [Lattices.Nation.Configurations]: /Lattices/Nation/Configurations.md
 [Lattices.Nation.Cycle]: /Lattices/Nation/Cycle.md
@@ -89,15 +104,20 @@
 [Lattices.Nation.NoCycle]: /Lattices/Nation/NoCycle.md
 [Lattices.Nation.Order]: /Lattices/Nation/Order.md
 [Lattices.Nation.Subsequences]: /Lattices/Nation/Subsequences.md
+[Lattices.Nation.Theorem]: /Lattices/Nation/Theorem.md
 [Lattices.OrdinalSum]: /Lattices/OrdinalSum.md
 [Lattices.Prime]: /Lattices/Prime.md
 [Lattices.Product]: /Lattices/Product.md
 [Lattices.Projective]: /Lattices/Projective.md
 [Lattices.Quotient]: /Lattices/Quotient.md
 [Lattices.Semidistributive]: /Lattices/Semidistributive.md
+[Lattices.Semidistributive.Basic]: /Lattices/Semidistributive/Basic.md
+[Lattices.Semidistributive.Criteria]: /Lattices/Semidistributive/Criteria.md
 [Lattices.Semidistributive.FiniteJoins]: /Lattices/Semidistributive/FiniteJoins.md
 [Lattices.Sublattice]: /Lattices/Sublattice.md
 [Lattices.Table]: /Lattices/Table.md
+[Lattices.Table.Basic]: /Lattices/Table/Basic.md
+[Lattices.Table.Transport]: /Lattices/Table/Transport.md
 
 <!-- ===== The Agda Universal Algebra Library's module pages ===== -->
 [Classical.Bundles.Lattice]: https://agda-algebras.universalalgebra.org/Classical/Bundles/Lattice/
@@ -132,6 +152,7 @@
 [Setoid.Varieties.EquationalLogic]: https://agda-algebras.universalalgebra.org/Setoid/Varieties/EquationalLogic/
 [Setoid.Varieties.Properties]: https://agda-algebras.universalalgebra.org/Setoid/Varieties/Properties/
 [Setoid.Varieties.SoundAndComplete]: https://agda-algebras.universalalgebra.org/Setoid/Varieties/SoundAndComplete/
+[agda-algebras]: https://agda-algebras.universalalgebra.org/agda-algebras/
 
 <!-- ===== External links ===== -->
 [agda-lattices]: /index.md
