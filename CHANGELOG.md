@@ -7,6 +7,61 @@ says how versions are numbered.  Each section lists the modules the release
 added, changed and removed, and names the commit of the library's source
 repository whose modules `src/` holds, byte for byte.
 
+## v0.3.0 (2026-12-01)
+
+Since v0.2.0.  `src/` holds, byte for byte, the library's 111 modules at commit
+`986ac5b0daa776f95915e6d69d6df77855c5e932` of its source repository.
+
++  **Added** (20): `Lattices`, `Lattices.Bounded`, `Lattices.Bounded.Day`,
+   `Lattices.Bounded.Epimorphism`, `Lattices.Bounded.Semidistributive`,
+   `Lattices.Central.Basic`, `Lattices.DirectLimit.Basic`,
+   `Lattices.Distributive.Basic`, `Lattices.Examples.Day`,
+   `Lattices.Examples.Nation`, `Lattices.Free.Whitman.Basic`,
+   `Lattices.Kostinsky.Basic`, `Lattices.Modular.Basic`,
+   `Lattices.Modular.Ladder`, `Lattices.Nation.Basic`,
+   `Lattices.Nation.Theorem`, `Lattices.Semidistributive.Basic`,
+   `Lattices.Semidistributive.Criteria`, `Lattices.Table.Basic`,
+   `Lattices.Table.Transport`.
++  **Changed** (82): `Lattices.Bounded.Covers`, `Lattices.Bounded.Finite`,
+   `Lattices.Bounded.Homomorphism`, `Lattices.Bounded.Preimage`,
+   `Lattices.Bounded.Sublattice`, `Lattices.Breadth`, `Lattices.Central`,
+   `Lattices.Central.Decomposition`, `Lattices.DirectLimit`,
+   `Lattices.DirectLimit.Union`, `Lattices.Distributive`,
+   `Lattices.Distributive.Bundle`, `Lattices.Distributive.Small`,
+   `Lattices.Examples.Central`, `Lattices.Examples.FreeLattice3`,
+   `Lattices.Examples.L2Distributive`, `Lattices.Examples.L3Heyting`,
+   `Lattices.Examples.M3`, `Lattices.Examples.Mn`, `Lattices.Examples.N5`,
+   `Lattices.Examples.Partitions`, `Lattices.Examples.SublatticesOfFree`,
+   `Lattices.Examples.TwoByThree`, `Lattices.Examples.WhitmanTable`,
+   `Lattices.Free`, `Lattices.Free.Bounded`,
+   `Lattices.Free.Canonical.Algorithm`, `Lattices.Free.Canonical.Basic`,
+   `Lattices.Free.Canonical.JoinIrreducible`,
+   `Lattices.Free.Canonical.Joinands`, `Lattices.Free.Canonical.LeastRank`,
+   `Lattices.Free.Canonical.Minimality`, `Lattices.Free.Canonical.Recognition`,
+   `Lattices.Free.Canonical.Uniqueness`, `Lattices.Free.Complexity`,
+   `Lattices.Free.Countable`, `Lattices.Free.Derivability`,
+   `Lattices.Free.Duality`, `Lattices.Free.Embedding`, `Lattices.Free.Extrema`,
+   `Lattices.Free.FJN`, `Lattices.Free.FixedPointFree`,
+   `Lattices.Free.Generation`, `Lattices.Free.Membership`,
+   `Lattices.Free.Prime`, `Lattices.Free.Semidistributive`,
+   `Lattices.Free.Small`, `Lattices.Free.Substitution`,
+   `Lattices.Free.Universal`, `Lattices.Free.Whitman`,
+   `Lattices.Free.Whitman.Polynomial`, `Lattices.Free.WhitmanChains`,
+   `Lattices.Free.WhitmanPolynomials`, `Lattices.Generation`,
+   `Lattices.Kostinsky`, `Lattices.Kostinsky.Finite`, `Lattices.Modular`,
+   `Lattices.Modular.Birkhoff`, `Lattices.Modular.Dedekind`, `Lattices.Nation`,
+   `Lattices.Nation.Alternating`, `Lattices.Nation.BType`,
+   `Lattices.Nation.Bounded`, `Lattices.Nation.Configurations`,
+   `Lattices.Nation.Cycle`, `Lattices.Nation.Extension`,
+   `Lattices.Nation.Kappa`, `Lattices.Nation.Lemma542`,
+   `Lattices.Nation.Lemma547`, `Lattices.Nation.Lemma548`,
+   `Lattices.Nation.Lemma551`, `Lattices.Nation.Lemma554`,
+   `Lattices.Nation.NoCycle`, `Lattices.Nation.Order`,
+   `Lattices.Nation.Subsequences`, `Lattices.Prime`, `Lattices.Product`,
+   `Lattices.Projective`, `Lattices.Quotient`, `Lattices.Semidistributive`,
+   `Lattices.Semidistributive.FiniteJoins`, `Lattices.Table`.
++  **Removed**: none.
+
 ## v0.2.0 (2026-10-30)
 
 Since v0.1.0.  `src/` holds, byte for byte, the library's 91 modules at commit
