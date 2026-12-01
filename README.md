@@ -78,9 +78,9 @@ Library that this library imports, and keeps their interface files under
 
 `flake.lock` pins every input, as follows:
 
-+  the [Agda Universal Algebra Library][agda-algebras] at commit
-   [`66c324f8`][algebras-pin] of its master branch, pinned in `flake.nix`
-   itself as well;
++  the [Agda Universal Algebra Library][agda-algebras] at its release
+   [`v3.0.0`][algebras-pin] (commit `a986958a`), named in `flake.nix` itself
+   as well;
 +  the released Agda 2.9.0, built from [agda/agda][] at its tag `v2.9.0`
    (commit [`da046d69`][agda-pin]), and the released [Agda standard
    library][agda-stdlib] 2.4.1, both taken from that library's flake, so the
@@ -290,7 +290,7 @@ statement and proof.
 [Agda]: https://wiki.portal.chalmers.se/agda/
 [agda-algebras]: https://github.com/ualib/agda-algebras
 [algebras-site]: https://agda-algebras.universalalgebra.org/
-[algebras-pin]: https://github.com/ualib/agda-algebras/tree/66c324f89de176c2d5b4d3513d76034e4ffff2dd
+[algebras-pin]: https://github.com/ualib/agda-algebras/tree/v3.0.0
 [agda/agda]: https://github.com/agda/agda
 [agda-pin]: https://github.com/agda/agda/tree/da046d6903b7f587f5add669650e52f378f57834
 [agda-stdlib]: https://github.com/agda/agda-stdlib
