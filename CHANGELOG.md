@@ -12,6 +12,44 @@ repository whose modules `src/` holds, byte for byte.
 Since v0.2.0.  `src/` holds, byte for byte, the library's 111 modules at commit
 `986ac5b0daa776f95915e6d69d6df77855c5e932` of its source repository.
 
+This release moves the library to the released Agda 2.9.0 and
+standard-library 2.4.1, on the Agda Universal Algebra Library at commit
+`66c324f8`, from the pre-release Agda 2.9.0 and the standard library 2.3
+patched for it.  The library's file depends on `standard-library-2.4`, and
+the modules use the names that standard-library 2.4 gives where 2.3's are
+deprecated.
+
+It proves Nation's theorem: `Lattices.Nation.Theorem` proves the hard
+direction of Theorem 5.55 of Freese, Ježek and Nation's *Free Lattices*
+(FJN), that a finite semidistributive lattice satisfying Whitman's condition
+is a sublattice of a free lattice (of `FL(3)`), and so inhabits the record
+`NationsTheorem`, which earlier versions took as a hypothesis; it reaches the
+heavy lemmas of Nation's argument, so no barrel imports it.  It adds Theorem
+2.20 (a lower bounded lattice is join semidistributive), Theorem 2.56 (a
+finite lattice is meet semidistributive if and only if `κ(a)` exists for
+every join irreducible `a`) and Day's Theorem 2.64 (a finite lower bounded
+lattice is bounded if and only if it is meet semidistributive).  These four
+theorems are one statement each, `FJN-2·20`, `FJN-2·56`, `FJN-2·64` and
+`FJN-5·55`, in the modules that prove them.  It also proves that an
+epimorphism from a finite lattice onto a lattice with a decided order is
+bounded, gives every finite lattice its table form, derives the
+semidistributive laws and Whitman's condition from statements about pairs of
+elements, proves that the ladder over three elements of a modular lattice
+stops at its first rung, and runs Day's and Nation's theorems on `N₅`, `M₃`
+and the seven-element lattice of FJN Figure 2.2.
+
+The modules now follow a barrel layout.  The root barrel `Lattices`
+re-exports every top-level module and barrel, and a module with a directory
+of its own name is a barrel, which declares nothing: what nine themes
+declared moved to a new `Basic` module beside them (`Lattices.Table.Basic`
+beside `Lattices.Table`), which the barrel re-exports with the other modules
+of its directory.  A client that imports one of those themes by its old name
+still gets every name the theme declared, now with the names of the other
+modules of its directory beside them.  A client that opens such a module
+wholesale and declares one of those names, or opens two modules that export
+one name, needs a `using` or `hiding` list, since Agda 2.9.0 rejects the
+clash.
+
 +  **Added** (20): `Lattices`, `Lattices.Bounded`, `Lattices.Bounded.Day`,
    `Lattices.Bounded.Epimorphism`, `Lattices.Bounded.Semidistributive`,
    `Lattices.Central.Basic`, `Lattices.DirectLimit.Basic`,
