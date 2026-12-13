@@ -1,0 +1,44 @@
+# File: scripts/python/barrels-allowlist
+#
+# The modules that the barrel of their directory does not re-export whole,
+# each with its reason, which barrels.py checks.  One module, or an fnmatch
+# pattern of modules, and one reason per line; '#' starts a comment, which
+# says why.  The reasons are as follows:
+#
+#   heavy           marked `check-cost: heavy`: its own check takes 3 s or more;
+#   heavy-by-reach  it imports a heavy module, directly or through others;
+#   example         a worked example, opened one at a time;
+#   clash           left out, since its names would be ambiguous in the barrel;
+#   partly          re-exported with a using, hiding or renaming list.
+#
+# A module's own line comes before a pattern that matches it.  The guide of
+# each barrel names the modules it leaves out and why.
+
+# Nation's argument of FJN Section V.3: the four slow lemmas (their own checks
+# 3.1, 4.9, 32.0 and 19.4 s, measured 2026-10-22), and the four that import
+# them, the theorem among them.
+Lattices.Nation.Lemma547          heavy
+Lattices.Nation.Lemma551          heavy
+Lattices.Nation.NoCycle           heavy
+Lattices.Nation.Lemma554          heavy
+Lattices.Nation.Lemma548          heavy-by-reach
+Lattices.Nation.Extension         heavy-by-reach
+Lattices.Nation.Alternating       heavy-by-reach
+Lattices.Nation.Theorem           heavy-by-reach
+
+# The worked examples, which share their short names (a, b, x, ⊤, the tables);
+# Lattices.Examples has no barrel.
+Lattices.Examples.*               example
+
+# The level-0 veneer of the structure: its two names are the general ones.
+Lattices.Distributive.Small       clash
+
+# Re-exported in part.
+Lattices.Bounded.Finite           partly   # hiding Bounded and UpperBounded, the bounded homomorphisms' names
+Lattices.Free.Whitman.Polynomial  partly   # using Row and Decisionᵖ: not the table's join, meet, leaf, root, store
+Lattices.Free.FixedPointFree      partly   # using the two theorems: not the descent's working names
+Lattices.Free.WhitmanChains       partly   # using the chains' three results: not the lemmas x≰y and the like
+Lattices.Free.WhitmanPolynomials  partly   # using the six polynomials and σ: not a, b, c, x, y, z, p, q, r, top
+Lattices.Free                     partly   # the root hides 21 names that Lattices.Generation and others state generally
+Lattices.Nation                   partly   # the root hides module Bounded, the name of Lattices.Free.Complexity's
+Lattices.Bounded                  partly   # the root hides β-above and preimage, Epimorphism's, which Free.Membership and Prime declare

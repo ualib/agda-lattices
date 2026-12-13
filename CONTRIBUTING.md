@@ -213,14 +213,34 @@ yours.
 
 +  A **barrel** is a module that only re-exports others, for its section of
    the library: `Lattices.Free` and `Lattices.Free.Canonical`.
++  **A module that has a directory of its own name is a barrel**, and
+   re-exports every module directly under that directory; what its theme
+   declares first lives in `M.Basic` (`Lattices.Table.Basic`, beside the
+   barrel `Lattices.Table`).  The root barrel `Lattices` re-exports every
+   top-level module and barrel.
++  **A module is re-exported whole**, unless a name would be ambiguous in the
+   barrel or the module declares names for its own proofs; then the barrel
+   re-exports it with a `using` or `hiding` list, and its prose says why.
++  **No module imports the barrel of its own directory**, or of a directory
+   above it, since Agda rejects the cycle: a module imports what it needs
+   (`Lattices.Table.Basic`, not `Lattices.Table`).
 +  A module that takes three seconds or more to check on its own (see [The
    cost of a module](#the-cost-of-a-module)) carries `check-cost: heavy` in
    its front matter, states its cost in its prose (the time, the date it was
    measured, and where the time goes, if known), and is imported by no
    barrel; the barrel's prose links it instead.  `git grep -l 'check-cost:
    heavy' src` lists the heavy modules.  `make check` still checks every one;
-   the rule spares a reader who imports a barrel the cost.  No tool enforces
-   it here, so the review checks it.
+   the rule spares a reader who imports a barrel the cost.
++  **The barrel gate**, `make barrels` (`scripts/python/barrels.py`), checks
+   these rules and runs in CI.  A module that its barrel leaves out (a heavy
+   module, one that imports a heavy module, an example, one whose names would
+   clash, one re-exported in part) needs a line in
+   `scripts/python/barrels-allowlist` with the reason, which the gate checks
+   too.  On the library as it stands it ends with the following:
+
+       Scanned 111 modules under src: 14 barrels, 0 header-only; 5 marked heavy, 5 heavy through imports; 0 problems (0 barrel, 0 layout, 0 coverage, 0 upward, 0 build, 0 marker, 0 cannot classify).
+
+   `make barrels-test` runs the gate's own tests.
 
 ## What happens to a pull request
 
