@@ -39,6 +39,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.23817765
     description: "The DOI of version v0.2.0."
+  - type: doi
+    value: 10.5281/zenodo.24706523
+    description: "The DOI of version v0.3.0."
 repository-code: "https://github.com/ualib/agda-lattices"
 keywords:
   - Agda
