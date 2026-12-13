@@ -16,12 +16,12 @@ library holds and how it is released; read it first.
 +  **A correction to a module** (a wrong citation, a misleading sentence, a
    proof that could be shorter) is welcome as an issue alone; a pull request
    is welcome too.
-+  **The modules are published by release**.  The modules under `src/` are
-   exported to this repository from the library's source repository, byte for
-   byte, and `src/` changes only by such an export (the README's section on
-   releases says how).  A pull request that adds or changes a module is still
-   the way to contribute one; [What happens to a pull
-   request](#what-happens-to-a-pull-request) says how it reaches a release.
++  **The modules are written here**.  A module under `src/` is added or
+   changed by a pull request in this repository, reviewed and merged here
+   like any other ([What happens to a pull
+   request](#what-happens-to-a-pull-request)); a release tags `main` (the
+   README's section on releases says how).  Until `v0.3.0` the modules were
+   written in another repository and copied here at each release.
 +  **Licensing**.  The library is licensed under the Apache License 2.0
    (`LICENSE`).  By its section 5, a contribution you submit is licensed under
    the same terms, unless you say otherwise in the pull request.
@@ -228,12 +228,10 @@ yours.
    the documentation site, the checks or CI is reviewed and merged here, as
    usual.
 +  **Inside `src/`**.  A pull request that adds or changes a module is
-   reviewed here like any other.  Once it is accepted, the maintainer carries
-   the change into the library's source repository, and the next release
-   publishes it here byte for byte; the pull request is then closed with a
-   link to that release.  The module's front matter names you as its author,
-   and the release's section of `CHANGELOG.md` credits you and the pull
-   request.
+   reviewed here like any other, and merged once its checks pass and the
+   review is done; the next release publishes it.  The module's front matter
+   names you as its author, and the release's section of `CHANGELOG.md`
+   credits you and the pull request.
 +  **The review**.  The checks above must pass in CI: `check` (the
    type-check, `nix develop --command make check`), `ci` (shellcheck over the
    scripts, and the safety check's cases) and `site` (the documentation
