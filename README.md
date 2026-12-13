@@ -248,13 +248,13 @@ before `v1.0.0`, a new minor version adds modules or statements, or changes
 the type of a statement, and a new patch version changes only prose, or proofs
 that keep every type.
 
-The modules under `src/` are exported to this repository from the library's
-source repository, byte for byte; each release's section in `CHANGELOG.md`
-names the source commit.  So `src/` changes only by an export, in a pull
-request of its own, and a correction to a module (welcome here as an issue) is
-made at the source and arrives with the next release.  The rest of this
-repository (this README, `CHANGELOG.md`, the documentation site, the checks
-and CI) changes by ordinary pull requests.
+The modules are written in this repository, and every change to it, a
+module's or a check's, is a pull request here
+([`CONTRIBUTING.md`](CONTRIBUTING.md)).  [`RELEASING.md`](RELEASING.md) says
+how a version is cut: the changelog, the citation file, a pull request, then
+the tag, the GitHub release and its DOI.  Up to `v0.3.0` the modules were
+written in another repository and copied here at each release, and each of
+those releases' sections in `CHANGELOG.md` names the commit it copied.
 
 To build on a release, pin its tag, as in a Nix flake input
 `github:ualib/agda-lattices/v0.1.0`; to cite one, use `CITATION.cff` and name
