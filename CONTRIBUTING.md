@@ -102,6 +102,17 @@ following:
     python3 scripts/python/check_links.py
     ✓ all reference-style links resolve (82 pages checked).
 
+### Unused imports
+
+`make unused-imports` reports the names that an `import` or `open` statement
+brings into scope and its module never uses
+(`scripts/python/unused_imports.py`).  It is a report to read, not a gate: a
+name used only through instance search or inside a pragma looks unused to a
+textual analysis, so check a module again after removing what it flags.
+`python3 scripts/python/unused_imports.py --fix <paths>` removes the flagged
+names in place.  A new module should add nothing to its report.  `make
+unused-imports-test` runs the linter's own tests, which CI runs too.
+
 ### The cost of a module
 
 A module that takes three seconds or more to check on its own is **heavy**

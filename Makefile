@@ -43,6 +43,11 @@
 #   make corpus-stats-check  Fail, with a diff, when a committed figure has
 #                            drifted from the tree (CI runs it).
 #
+# The unused-imports linter (scripts/python/unused_imports.py):
+#   make unused-imports      Report import and open statements that bring in
+#                            names their module never uses (exit 1 if any).
+#   make unused-imports-test The linter's own tests.
+#
 # Variables:
 #   AGDA           the agda to run        (default: the one on PATH)
 #   AGDA_OPTS      extra agda flags
@@ -52,7 +57,8 @@
         agda-md html site site-full serve gen-links check-links site-links sibling-links \
         offline-check site-check theme-check theme-sync site-test \
         corpus-stats corpus-stats-check corpus-stats-test \
-        contrast-audit font-audit offline-audit design-audit
+        contrast-audit font-audit offline-audit design-audit \
+        unused-imports unused-imports-test
 
 # -- Configuration -----------------------------------------------------------
 SRCDIR    := src
@@ -241,6 +247,22 @@ corpus-stats-check: ## Fail, with a diff, when a committed figure has drifted fr
 corpus-stats-test: ## The counter's own tests (also part of site-test)
 	@echo "target: $@"
 	$(PYTHON) scripts/python/test_corpus_stats.py
+
+# The unused-imports linter (scripts/python/unused_imports.py, adapted from
+# agda-algebras').  It reads every module under $(SRCDIR) and reports the names
+# an import or open statement brings into scope that the module never uses,
+# exiting non-zero when anything is flagged.  It is a report to read, not a
+# gate: a name used only through instance search or inside a pragma looks
+# unused to a textual analysis.  `$(PYTHON) scripts/python/unused_imports.py
+# --fix <paths>` removes the names in place; type-check afterward.  Its tests
+# need only the Python standard library.
+unused-imports: ## Report imported names that their module never uses
+	@echo "target: $@"
+	$(PYTHON) scripts/python/unused_imports.py $(SRCDIR)
+
+unused-imports-test: ## The unused-imports linter's own tests
+	@echo "target: $@"
+	cd scripts/python && $(PYTHON) test_unused_imports.py
 
 # The three audits of the copied theme load the built site in a real browser
 # (node 22 and a Chromium; set CHROME=/path/to/chrome if none is found), so
