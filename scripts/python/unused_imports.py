@@ -71,8 +71,9 @@ statements sharing a line with another are left for manual handling.  Because th
 analysis is textual, **always re-type-check after ``--fix``**: a name resolved
 only by instance search or used only inside a pragma can be a false positive.
 
-Exit status is ``2`` when a file could not be read (or, under ``--fix``,
-written), since the scan or the fix is then incomplete; otherwise ``1`` when
+Exit status is ``2`` when a file could not be read (under ``--fix``, before
+anything is written), or under ``--fix`` written, since the scan or the fix is
+then incomplete; otherwise ``1`` when
 anything is flagged (so CI can gate on it) and ``0`` when nothing is.
 ``--exit-zero`` turns the ``1`` into ``0``, never the ``2``.
 
@@ -667,14 +668,22 @@ def main(argv: list[str]) -> int:
 
 def run_fix(files: list[Path]) -> int:
     """Apply ``--fix``: read each file, delete its unused imports, write it back.
-    The corpus is read up front so that the ``syntax`` notations are known: without
-    them a name used only through its notation would be deleted as unused."""
+    The files are read up front so that their ``syntax`` notations are known:
+    without them a name used only through its notation would be deleted as
+    unused.  So when any file cannot be read, nothing is written: the missing
+    file may be the one that declares a notation another file uses.  Only the
+    files given are read; a notation declared elsewhere is recognized by the
+    ``Foo[`` shape alone, which is one more reason to re-type-check."""
     sources, read_errors = read_all(files)
+    if read_errors:
+        for path, err in read_errors:
+            print(f"!! {path}: {err}", file=sys.stderr)
+        print(f"\nNo file written: {len(read_errors)} file(s) could not be read, and a "
+              "fix needs every file's notations.", file=sys.stderr)
+        return 2
     notations = harvest_syntax_notations(sources)
-    for path, err in read_errors:
-        print(f"!! {path}: {err}", file=sys.stderr)
     changed = total_names = total_statements = 0
-    failed = len(read_errors)
+    failed = 0
     manual: list[str] = []
     for path, text in sources:
         result = fix_file(path, text, notations)
@@ -697,7 +706,7 @@ def run_fix(files: list[Path]) -> int:
     print(
         f"\nApplied fixes to {changed} files: removed {total_statements} statements "
         f"and {total_names} names; {len(manual)} finding(s) left for manual handling; "
-        f"{failed} file(s) could not be read or written."
+        f"{failed} file(s) could not be written."
     )
     print("IMPORTANT: re-type-check now (e.g. `make check`): textual analysis can "
           "miss names used only via instance search or inside pragmas.")

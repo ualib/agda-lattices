@@ -614,6 +614,18 @@ def test_fix_fails_on_unreadable_file() -> None:
         shutil.rmtree(d)
 
 
+def test_fix_writes_nothing_when_a_file_is_unreadable() -> None:
+    # The unreadable file may declare a notation that G uses; G is left as it was.
+    fixable = block("open import M using ( a ; b )", "foo = b").encode()
+    d = _corpus({"G.lagda.md": fixable, "B.lagda.md": _UNDECODABLE})
+    try:
+        status, err = _main("--fix", str(d))
+        assert status == 2 and "No file written" in err, (status, err)
+        assert (d / "G.lagda.md").read_bytes() == fixable
+    finally:
+        shutil.rmtree(d)
+
+
 def test_fix_fails_on_unwritable_file() -> None:
     if os.geteuid() == 0:  # root writes through a read-only mode: nothing to test
         return
