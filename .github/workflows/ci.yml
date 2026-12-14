@@ -2,9 +2,13 @@
 #  ci.yml: the static checks
 #  ----------------------------------------------------------------------------
 #
-#  Checks that need no Nix and no Agda: shellcheck over the scripts, the
-#  cases of the safety check (scripts/test-check-safety.sh), whose last case
-#  runs the check on src/, and the landing page's figures, which
+#  Checks that need no Nix and no Agda.  A job runs the tests of the
+#  unused-imports linter; the linter itself is a report to read (`make
+#  unused-imports`), not a gate, since a textual analysis can take a name used
+#  only through instance search for an unused one.  The other job runs
+#  shellcheck over the scripts, the cases of the safety check
+#  (scripts/test-check-safety.sh), whose last case runs the check on src/,
+#  and the landing page's figures, which
 #  scripts/python/corpus_stats.py counts from the tree (`make
 #  corpus-stats-check` fails when a committed figure has drifted, so the
 #  change that moves one is the change that refreshes the page).  The
@@ -25,6 +29,15 @@ permissions:
   contents: read
 
 jobs:
+  unused-imports:
+    name: The unused-imports linter's tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The linter's tests
+        run: make unused-imports-test
+
   static:
     name: Shellcheck and the safety check's cases
     runs-on: ubuntu-latest
