@@ -42,8 +42,8 @@ copyright: >-
 repo_url: https://github.com/ualib/agda-lattices
 repo_name: ualib/agda-lattices
 # Sources live in src/ (not docs/); gen-files sets each module page's edit
-# path to its `.lagda.md`.  The modules are exported from elsewhere and never
-# edited here, so the page action is "view the source", not "edit".
+# path to its `.lagda.md`.  The page action is "view the source": a module is
+# changed by a pull request, which the contribution guide describes.
 edit_uri: blob/main/
 
 docs_dir: docs
