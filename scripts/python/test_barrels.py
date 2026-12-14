@@ -668,6 +668,31 @@ def test_a_stale_or_empty_allowlist_line_fails() -> None:
     assert b.parse_allowlist("# only a comment\n\n").unwrap() == ()
 
 
+def test_a_clash_needs_a_barrel() -> None:
+    # With no barrel (`A`) there are no names to clash: the coverage problem stands.
+    files = {"A.B": leaf("A.B")}
+    problems = full_report(files, allowlist="A.B  clash\n").problems
+    assert [p.kind for p in problems] == [b.Kind.COVERAGE], problems
+    assert "its directory has no barrel (`A`)" in problems[0].message, problems
+
+
+def test_a_pattern_no_module_needs_fails() -> None:
+    whole = {"A": barrel("A", "A.B"), "A.B": leaf("A.B")}
+    problems = full_report(whole, allowlist="A.* example\n").problems
+    assert len(problems) == 1 and "`A.*`: no module needs it" in problems[0].message, problems
+    # Every module it matches has its own line: the pattern is not needed either.
+    own = {**whole, "A.H": leaf("A.H", heavy=True)}
+    problems = full_report(own, allowlist="A.H heavy\nA.* example\n").problems
+    assert len(problems) == 1 and "`A.*`: no module needs it" in problems[0].message, problems
+    # One module it matches is left out of its barrel: the pattern is needed,
+    # though another it matches is re-exported whole.
+    needed = {"A": barrel("A", "A.B"), "A.B": leaf("A.B"), "A.Examples": barrel("A.Examples", "A.Examples.X"),
+              "A.Examples.X": leaf("A.Examples.X"), "A.Examples.Y": leaf("A.Examples.Y")}
+    needed["A"] = barrel("A", "A.B", "A.Examples")
+    assert layout(needed, allowlist="A.Examples.* example\n") == [], \
+        full_report(needed, allowlist="A.Examples.* example\n").problems
+
+
 def test_a_module_s_own_line_comes_before_a_pattern() -> None:
     files = {"A": barrel("A", "A.B"), "A.B": leaf("A.B"), "A.H": leaf("A.H", heavy=True),
              "A.C": leaf("A.C")}

@@ -579,16 +579,20 @@ def allowed_reason(name: str, allowlist: Sequence[Allowed]) -> Optional[Allowed]
     return (exact or [a for a in allowlist if fnmatch.fnmatchcase(name, a.pattern)] or [None])[0]
 
 
-def reason_holds(module: Module, entry: Allowed, edge: Optional[Edge],
+def reason_holds(module: Module, entry: Allowed, barrel: Optional[Module], edge: Optional[Edge],
                  marked: frozenset[str], through: Mapping[str, tuple[str, ...]]) -> Optional[str]:
-    """None when the allowlist's reason for a module is true of it, or why not."""
+    """None when the allowlist's reason for a module is true of it, or why not.
+    A clash needs a barrel that leaves the module out: with no barrel, no
+    names can clash."""
     reasons = {
         "heavy": (module.name in marked, "it is not marked `check-cost: heavy`"),
         "heavy-by-reach": (module.name in through,
                            "it reaches no module marked `check-cost: heavy`"),
         "example": ("Examples" in module.name.split(".")[:-1],
                     "it is not under an `Examples` namespace"),
-        "clash": (edge is None, "its barrel imports it"),
+        "clash": (barrel is not None and edge is None,
+                  "its barrel imports it" if barrel is not None else
+                  f"its directory has no barrel (`{parent(module.name)}`)"),
         "partly": (edge is not None and edge.public and not edge.whole,
                    "its barrel does not re-export it with a using, hiding or renaming list"),
     }
@@ -624,7 +628,7 @@ def coverage_problems(module: Module, tree: Tree, allowlist: Sequence[Allowed],
             f"`{module.name}`: {where}; add `open import {module.name} public` to "
             f"`{up}`, or a line `{module.name}  <reason>` to the allowlist with one "
             f"of {', '.join(REASONS)}"),)
-    why_not = reason_holds(module, entry, edge, marked, through)
+    why_not = reason_holds(module, entry, barrel, edge, marked, through)
     return (() if why_not is None else (Problem(
         module.path, 1, Kind.COVERAGE,
         f"`{module.name}` is in the allowlist (line {entry.line}) as `{entry.reason}`, "
@@ -651,10 +655,29 @@ def rules(module: Module, tree: Tree, allowlist: Sequence[Allowed],
             + (barrel_problems(module, tree, marked) if module.shape is Shape.BARREL else ()))
 
 
+def re_exported_whole(name: str, tree: Tree) -> bool:
+    """The barrel of a module's directory re-exports it whole."""
+    up = parent(name)
+    barrel = tree.modules.get(up) if up is not None else None
+    return barrel is not None and any(
+        e.target == name and e.public and e.whole for e in barrel.imports)
+
+
 def allowlist_problems(tree: Tree, allowlist: Sequence[Allowed],
                        path: Path) -> tuple[Problem, ...]:
-    """An allowlist line that names no module, or no reason."""
+    """An allowlist line that names no module, or no reason; or a pattern that
+    no module needs: each module it matches is re-exported whole by its
+    barrel, or has a line of its own.  (A module's own line, when the module
+    is re-exported whole, is reported at the module.)"""
     names = list(tree.modules)
+
+    def unneeded(entry: Allowed) -> bool:
+        if entry.pattern in tree.modules:
+            return False
+        decided = [n for n in names if allowed_reason(n, allowlist) is entry]
+        return (any(fnmatch.fnmatchcase(n, entry.pattern) for n in names)
+                and all(re_exported_whole(n, tree) for n in decided))
+
     return tuple(
         Problem(path, entry.line, Kind.COVERAGE, message)
         for entry in allowlist
@@ -662,7 +685,10 @@ def allowlist_problems(tree: Tree, allowlist: Sequence[Allowed],
             ([f"`{entry.reason}` is not a reason; use one of {', '.join(REASONS)}"]
              if entry.reason not in REASONS else [])
             + ([f"`{entry.pattern}` names no module; remove the line"]
-               if not any(fnmatch.fnmatchcase(n, entry.pattern) for n in names) else [])))
+               if not any(fnmatch.fnmatchcase(n, entry.pattern) for n in names) else [])
+            + ([f"`{entry.pattern}`: no module needs it (each it matches is re-exported "
+                "whole by its barrel, or has a line of its own); remove the line"]
+               if unneeded(entry) else [])))
 
 
 def check(tree: Tree, built: frozenset[str], aggregators: Sequence[Path],
