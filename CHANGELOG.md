@@ -3,9 +3,11 @@
 # Changelog
 
 The releases of the library, newest first.  The README's section on releases
-says how versions are numbered.  Each section lists the modules the release
-added, changed and removed, and names the commit of the library's source
-repository whose modules `src/` holds, byte for byte.
+says how versions are numbered, and `RELEASING.md` how a version is cut.
+Each section lists the modules the release added, changed and removed.  Up to
+`v0.3.0` the modules were written in the library's source repository, and
+each of those sections names the commit whose modules `src/` holds, byte for
+byte; since then they are written here.
 
 ## v0.3.0 (2026-12-01)
 
