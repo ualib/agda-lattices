@@ -18,6 +18,11 @@
 #                            aggregator (the agda-algebras copy under .deps/
 #                            and its interfaces are left alone).
 #
+# The barrel gate (scripts/python/barrels.py; CONTRIBUTING.md, "Cost and barrels"):
+#   make barrels             Check the barrel layout, and that no barrel reaches
+#                            a heavy module (exit 1 on any problem).
+#   make barrels-test        The gate's own tests.
+#
 # The aggregator, EverythingLattices.agda:
 #   +  every module under src/, generated and gitignored, so that one run of
 #      Agda checks the whole library;
@@ -49,6 +54,7 @@
 # =============================================================================
 
 .PHONY: help default check test safety safety-test profile clean EverythingLattices.agda \
+        barrels barrels-test \
         agda-md html site site-full serve gen-links check-links site-links sibling-links \
         offline-check site-check theme-check theme-sync site-test \
         corpus-stats corpus-stats-check corpus-stats-test \
@@ -107,6 +113,19 @@ safety-test: ## Run the cases of the safety check
 check test: safety EverythingLattices.agda ## Check the pragmas, then type-check the library
 	@echo "target: $@"
 	$(AGDA) $(RTS_OPTS) $(AGDA_OPTS) $(SRCDIR)/EverythingLattices.agda
+
+# The barrel gate (scripts/python/barrels.py, adapted from agda-algebras').
+# It reads files and never runs Agda: scripts/python/barrels-allowlist for the
+# modules a barrel does not re-export whole, each with its reason, and the
+# aggregator, which it regenerates first, for the build.  Its tests need only
+# the Python standard library.
+barrels: EverythingLattices.agda ## Check the barrel layout; no barrel reaches a heavy module
+	@echo "target: $@"
+	$(PYTHON) scripts/python/barrels.py $(SRCDIR)
+
+barrels-test: ## The barrel gate's own tests
+	@echo "target: $@"
+	$(PYTHON) scripts/python/test_barrels.py
 
 # Profile a whole-library type-check.  Agda accepts one profiling mode at a
 # time, so override PROFILE to choose: internal (phases), modules (per-module

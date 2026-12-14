@@ -8,7 +8,9 @@
 #  scripts/python/corpus_stats.py counts from the tree (`make
 #  corpus-stats-check` fails when a committed figure has drifted, so the
 #  change that moves one is the change that refreshes the page).  The
-#  type-check is check.yml.
+#  barrel gate is a second job: its tests, then `make barrels`, which reads
+#  the modules, the allowlist and the generated aggregator and never runs
+#  Agda.  The type-check is check.yml.
 #
 # =============================================================================
 
@@ -37,3 +39,15 @@ jobs:
 
       - name: The landing page's figures match the tree
         run: make corpus-stats-test corpus-stats-check
+
+  barrels:
+    name: The barrel gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The gate's tests
+        run: make barrels-test
+
+      - name: The barrel layout, and no barrel reaching a heavy module
+        run: make barrels
