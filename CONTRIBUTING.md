@@ -48,8 +48,8 @@ point it at that wrapper.
 ## Checking a contribution
 
 Run these from the repository's root, inside `nix develop` (or prefix each
-with `nix develop --command`).  CI runs `make check`, the safety check's cases
-and `make check-links` on every pull request (see [The
+with `nix develop --command`).  CI runs `make check`, `make probes`, the
+safety check's cases and `make check-links` on every pull request (see [The
 review](#what-happens-to-a-pull-request)).
 
 ### `make check`
@@ -139,6 +139,24 @@ below it:
 
 A module near the threshold can fall on either side of it from one run to
 the next; measure it more than once.
+
+### `make probes`
+
+`make probes` checks the probes of `probes/`, which measure what it costs
+Agda to compare two spellings of one meet or join at the library's concrete
+lattices ([Comparisons at a concrete
+lattice](#comparisons-at-a-concrete-lattice)).  It runs the safety check over
+`probes/`, then checks each probe module on its own, from a removed
+interface, under a 4 GB heap and a timeout, and prints the time of each
+probe that took about 10 ms or more.  It reads the interfaces that `make
+check` leaves, so run it after `make check`, as CI does.  It fails when a
+probe does not check, exhausts the heap or times out, and it ends with the
+following:
+
+    probes: 3 modules checked
+
+[`probes/README.md`](probes/README.md) says how to time the probes and gives
+their times.
 
 ## How a module joins the library
 
@@ -253,6 +271,40 @@ yours.
 
    `make barrels-test` runs the gate's own tests.
 
+### Comparisons at a concrete lattice
+
++  **The rule**.  A statement about a concrete lattice, one whose meet and
+   join compute (a lattice given by its tables, or `M n` of
+   `Lattices.Examples.Mn`), spells each meet and join through one opening of
+   `Lattice-Op` at that lattice, and the terms that prove it use the same
+   opening.  When a hypothesis or a lemma whose type is written with one
+   opening's names is given where a type written with another opening's
+   names is expected, Agda compares the two spellings by evaluating both,
+   and the time grows exponentially with the number of elements of the meet
+   or join.  At a lattice that is a module parameter nothing computes, and
+   such a comparison costs nothing.
++  **The measurements** ([`probes/README.md`](probes/README.md), the sitting
+   of 2026-12-22, on an Intel i9-12900H laptop).  At the lattices given by
+   literal tables (M₃, N₅, 2 × 3 and L₇), a meet or a join of eight elements
+   spelled through two openings took 19 to 94 ms, and of twelve elements
+   0.3 to 1.3 s.  At `M 3` and `M 30`, whose meet and join are defined by
+   cases, six elements took 221 to 295 ms, seven about 1.8 s, and eight
+   exhausted a 4 GB heap.  `Lattice-Order`'s `≤-trans` with its elements
+   implicit checked at every lattice, at meets of four elements in 38 ms or
+   less at the tables and in 166 and 168 ms at `M n`.  At an arbitrary
+   lattice every probe took under 10 ms.
++  **The decision: a sealed view of a lattice**.  A probe at a concrete
+   lattice is slow if it takes 100 ms or more at eight elements or fewer,
+   exhausts the heap, times out, or does not check.  The probes at `M n` are
+   slow on the first two counts, so a lemma is to be applied at a concrete
+   lattice through a sealed view of it: the lattice on the same setoid, with
+   its meet and join behind `opaque`, where a comparison stops at the
+   operations' names.  The view is to be built on agda-algebras'
+   `Setoid.Algebras.Sealed`, as `Classical.Sealed.Group` there builds the
+   group's, once agda-algebras' release `v3.1.0`, which carries
+   `Setoid.Algebras.Sealed`, is pinned here.  Until then the rule above is
+   the remedy.
+
 ## What happens to a pull request
 
 +  **Outside `src/`**.  A pull request that changes this guide, the README,
@@ -264,13 +316,13 @@ yours.
    names you as its author, and the release's section of `CHANGELOG.md`
    credits you and the pull request.
 +  **The review**.  The checks above must pass in CI: `check` (the
-   type-check, `nix develop --command make check`), `ci` (shellcheck over the
-   scripts, and the safety check's cases) and `site` (the documentation
-   site, built and checked).  The reviewer then reads the module against the
-   rules of this guide, checks each statement against the source it cites,
-   and looks for a definition the library already has under another name: a
-   concept the library or the Agda Universal Algebra Library already defines
-   is used, not defined again.
+   type-check, `nix develop --command make check`, then `make probes`),
+   `ci` (shellcheck over the scripts, and the safety check's cases) and
+   `site` (the documentation site, built and checked).  The reviewer then
+   reads the module against the rules of this guide, checks each statement
+   against the source it cites, and looks for a definition the library
+   already has under another name: a concept the library or the Agda
+   Universal Algebra Library already defines is used, not defined again.
 
 ### Commits and pull requests
 
