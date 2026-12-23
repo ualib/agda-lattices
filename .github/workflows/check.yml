@@ -19,6 +19,11 @@
 #      interfaces and the .source stamp the dev shell compares against the
 #      pin).  The key hashes flake.lock, so moving the agda-algebras pin
 #      starts from scratch.
+#    + After the type-check, `make probes` checks each probe module of
+#      probes/ on its own (probes/README.md), from the interfaces the check
+#      left, so that a change to the library that breaks a probe fails here.
+#      It judges only whether each probe checks; the times of a shared runner
+#      mean nothing.
 #    + The static checks (shellcheck, the safety check's cases) live in
 #      ci.yml, which needs no Nix.
 #
@@ -77,3 +82,8 @@ jobs:
         run: |
           set -euxo pipefail
           nix develop --command make check
+
+      - name: Check the probes
+        run: |
+          set -euxo pipefail
+          nix develop --command make probes
