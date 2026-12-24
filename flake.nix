@@ -9,7 +9,7 @@
 # Pinning:
 #
 #   +  agda-algebras is a flake input, pinned in its URL at its release
-#      v3.0.0 and by flake.lock at that tag's commit, a986958a.
+#      v3.1.0 and by flake.lock at that tag's commit, 642a3d99.
 #   +  The Agda is the one agda-algebras exports (`packages.<system>.default`):
 #      the released Agda 2.9.0, built from agda/agda at the tag v2.9.0 by
 #      Agda's own flake, with the released standard library 2.4.1.  Neither
@@ -43,7 +43,7 @@
   description = "agda-lattices: lattice theory in Agda, on top of the Agda Universal Algebra Library";
 
   inputs = {
-    agda-algebras.url = "github:ualib/agda-algebras/v3.0.0";
+    agda-algebras.url = "github:ualib/agda-algebras/v3.1.0";
     nixpkgs.follows = "agda-algebras/nixpkgs";
   };
 
