@@ -22,10 +22,11 @@
 #    + After the type-check, `make probes` checks each probe module of
 #      probes/ on its own (probes/README.md), from the interfaces the check
 #      left, so that a change to the library that breaks a probe fails here.
-#      It judges only whether each probe checks; the times of a shared runner
-#      mean nothing.
-#    + The static checks (shellcheck, the safety check's cases) live in
-#      ci.yml, which needs no Nix.
+#      It judges whether each probe checks, and that no definition takes 20 s
+#      or more, several times what the slowest took on the machine that
+#      measured them; below that, the times of a shared runner mean nothing.
+#    + The static checks (shellcheck, the cases of the safety check and of
+#      the probes' script) live in ci.yml, which needs no Nix.
 #
 # =============================================================================
 
