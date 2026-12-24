@@ -13,6 +13,11 @@
 #   make safety              Every module carries the --safe pragma and no
 #                            postulate or unsafe pragma (scripts/check-safety.sh).
 #   make safety-test         The cases of that check (scripts/test-check-safety.sh).
+#   make probes              The probes of probes/README.md: the safety check
+#                            over probes/, then each probe module checked on
+#                            its own with its profile (scripts/check-probes.sh).
+#   make probes-test         The cases of that script, with a stub for Agda
+#                            (scripts/test-check-probes.sh).
 #   make profile             Type-check with Agda profiling enabled.
 #   make clean               Remove this library's interface files and the
 #                            aggregator (the agda-algebras copy under .deps/
@@ -58,7 +63,7 @@
 #   AGDA_OPTS      extra agda flags
 # =============================================================================
 
-.PHONY: help default check test safety safety-test profile clean EverythingLattices.agda \
+.PHONY: help default check test safety safety-test probes probes-test profile clean EverythingLattices.agda \
         barrels barrels-test \
         agda-md html site site-full serve gen-links check-links site-links sibling-links \
         offline-check site-check theme-check theme-sync site-test \
@@ -132,6 +137,24 @@ barrels: EverythingLattices.agda ## Check the barrel layout; no barrel reaches a
 barrels-test: ## The barrel gate's own tests
 	@echo "target: $@"
 	$(PYTHON) scripts/python/test_barrels.py
+
+# The probes (probes/README.md) measure what it costs Agda to compare two
+# spellings of one meet or join at a concrete lattice.  They live outside
+# src/, so `make check` and the aggregator leave them out; this target runs
+# the safety check over probes/, then scripts/check-probes.sh, which checks
+# each module from a removed interface under a 4 GB heap and a timeout, with
+# --profile=definitions.  It needs the library's interfaces, so run it after
+# `make check`, as CI does.  CI judges whether each probe checks, and that no
+# definition takes 20 s or more (PROBE_ROW_LIMIT); to time them, see
+# probes/README.md.
+probes: ## Check each probe module on its own, with its profile
+	@echo "target: $@"
+	bash scripts/check-safety.sh probes
+	AGDA="$(AGDA)" bash scripts/check-probes.sh
+
+probes-test: ## Run the cases of the probes' script, with a stub for Agda
+	@echo "target: $@"
+	bash scripts/test-check-probes.sh
 
 # Profile a whole-library type-check.  Agda accepts one profiling mode at a
 # time, so override PROFILE to choose: internal (phases), modules (per-module
