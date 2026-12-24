@@ -42,7 +42,9 @@
 #
 # timeout runs Agda in a process group of its own, and at the timeout it
 # stops that whole group, a wrapper's children included, with SIGKILL ten
-# seconds later for what ignores SIGTERM.  A terminal's interrupt does not
+# seconds later for what ignores SIGTERM; the script then ends what is left
+# of the group itself, since not every timeout does (the Rust coreutils'
+# leaves a grandchild that ignored SIGTERM).  A terminal's interrupt does not
 # reach that group, so the script waits for timeout in the background and,
 # on SIGINT, SIGTERM, SIGHUP (the terminal closed) or SIGQUIT (which make
 # dies of while a shell ignores it), stops timeout and what is left of its
@@ -162,6 +164,9 @@ for f in "${modules[@]}"; do
   pid=$!
   wait "$pid" 2>/dev/null
   rc=$?
+  # GNU timeout ends its whole group with the SIGKILL; another timeout may
+  # leave in it a process that ignored SIGTERM and is not timeout's own child.
+  kill -KILL -- "-$pid" 2>/dev/null
   pid=
   rows "$m"
   # 124 is timeout's own status; 137 is a SIGKILL, timeout's second signal
