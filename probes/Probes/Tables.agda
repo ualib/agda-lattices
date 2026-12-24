@@ -121,6 +121,9 @@ module M₃ (K : Pred (Fin 5) 0ℓ) where
     → (((x₁ O₂.∧ x₂) O₂.∧ x₃) O₂.∧ x₄) O₂.∧ (((z₁ O₂.∧ z₂) O₂.∧ z₃) O₂.∧ z₄) ≡ ((x₁ O₂.∧ x₂) O₂.∧ x₃) O₂.∧ x₄
   trans₄ x₁ x₂ x₃ x₄ y₁ y₂ y₃ y₄ z₁ z₂ z₃ z₄ p q = ≤-trans p q
 
+  -- Left out: meet₁₄, a meet of 14 elements written as above, which takes
+  -- seconds in a module of its own (probes/README.md).
+
 -- N₅, by its tables (Lattices.Examples.N5).
 module N₅ (K : Pred (Fin 5) 0ℓ) where
   private C = Fin 5
@@ -407,5 +410,5 @@ module L₇ (K : Pred (Fin 7) 0ℓ) where
   trans₄ x₁ x₂ x₃ x₄ y₁ y₂ y₃ y₄ z₁ z₂ z₃ z₄ p q = ≤-trans p q
 
   -- Left out: meet₁₄ and meet₁₆, a meet of 14 and of 16 elements written as
-  -- above.  Each in a module of its own, one run each, meet₁₄ took 5.5 s,
-  -- and meet₁₆ exhausted a 4 GB heap after 18 s (probes/README.md).
+  -- above.  In a module of its own, meet₁₄ takes seconds, and meet₁₆
+  -- exhausts a 4 GB heap (probes/README.md).

@@ -100,8 +100,8 @@ module M-3 (K : Pred (Fin 5) 0ℓ) where
   trans₄ x₁ x₂ x₃ x₄ y₁ y₂ y₃ y₄ z₁ z₂ z₃ z₄ p q = ≤-trans p q
 
   -- Left out: meet₈ and join₈, a meet and a join of 8 elements written as
-  -- above.  Each in a module of its own, one run each, meet₈ exhausted a
-  -- 4 GB heap after 31 s and join₈ after 28 s (probes/README.md).
+  -- above, each of which exhausts a 4 GB heap in a module of its own
+  -- (probes/README.md).
 
 -- M 30, on Fin 32 (Lattices.Examples.Mn).
 module M-30 (K : Pred (Fin 32) 0ℓ) where
@@ -179,5 +179,5 @@ module M-30 (K : Pred (Fin 32) 0ℓ) where
   trans₄ x₁ x₂ x₃ x₄ y₁ y₂ y₃ y₄ z₁ z₂ z₃ z₄ p q = ≤-trans p q
 
   -- Left out: meet₈ and join₈, a meet and a join of 8 elements written as
-  -- above.  Each in a module of its own, one run each, each exhausted a 4 GB
-  -- heap after 28 s (probes/README.md).
+  -- above, each of which exhausts a 4 GB heap in a module of its own
+  -- (probes/README.md).
