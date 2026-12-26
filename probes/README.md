@@ -283,10 +283,19 @@ opened at the lattice is a copy, and agda-algebras' README has the reason:
 Agda keeps a copy in a type and replaces it by its original in a term, so the
 two never match syntactically.  A private definition and `Lattice-Op`'s own
 name are not copies.  With either, and with the order stated by `_≤_`, what is
-left to pay for is an element that Agda must find: `≤-trans` with its elements
-implicit costs what the opening costs (158 and 154, 702 and 648, 1,431 and
-1,415 ms), and with them given it took under 10 ms with the private definition
-at each of the four lattices, and 39 to 67 ms with `Lattice-Op`'s own name.
+left to pay for at `≤-trans` is an element that Agda must find: `≤-trans` with
+its elements implicit costs what the opening costs (158 and 154, 702 and 648,
+1,431 and 1,415 ms), and with them given it took under 10 ms with the private
+definition at each of the four lattices, and 39 to 67 ms with `Lattice-Op`'s
+own name.  A lemma whose type holds a meet or a join outside `_≤_`
+(`∧-lowerˡ`, `∧-greatest`) stays slow with all of that followed:
+`Lattice-Order` opens `Lattice-Op 𝑳` itself, so the lemma's type holds that
+opening's copy of the operation, which neither name matches.  Restated once at
+variables, as `lower` is, and applied, it matches as written.  The sitting has
+no probe of this.  Checked after it, at `M 3`, in modules of their own:
+`∧-lowerˡ` with its elements given and the meets by `_⊓_` exhausted the heap
+at meets of six, and `lower` applied at meets of eight took under 10 ms.  The
+guide has this as its fourth rule, and the probe is left to issue [#34].
 Written out as an equation, the order is slow at the first three lattices even
 with the elements given (197, 314 and 1,178 ms), so `_≤_` is part of the
 spelling; the sitting did not find out why.  At the interval that equation was
@@ -439,10 +448,11 @@ tree.
 +  **The sealed view removes the cost of a comparison**, at `M 3`, at L₇, at
    `𝟐 ×ˡ 𝟑` and at an interval of a lattice parameter, lets Agda find the
    elements that it cannot find at the lattice, and leaves the move of a
-   meet between the lattice and its view to be written by the guide's three
+   meet between the lattice and its view to be written by the guide's
    rules.  It does not touch the cost at `Lattices.Examples.Central`.
 
 [#30]: https://github.com/ualib/agda-lattices/issues/30
+[#34]: https://github.com/ualib/agda-lattices/issues/34
 [algebras-probes]: https://github.com/ualib/agda-algebras/blob/master/probes/README.md
 [agda-4060]: https://github.com/agda/agda/issues/4060
 [groups-66]: https://github.com/ualib/agda-groups/issues/66

@@ -286,16 +286,18 @@ When Agda checks that a term has the type it is given, it compares two
 spellings of the same element.  At a lattice that is a module parameter, that
 costs nothing.  At a concrete lattice it can cost seconds, or the whole heap,
 at a handful of elements.  A lattice is concrete here when its meet and join
-reduce: a lattice given by its tables, `M n` of `Lattices.Examples.Mn`, and a
-product (`Lattices.Product`) or an interval (`Lattices.Interval`) of any
-lattice, a module parameter included, since the construction's own meet and
-join reduce.  Three rules keep a comparison at such a lattice cheap, as
-follows:
+reduce: a lattice given by its tables, `M n` of `Lattices.Examples.Mn`,
+`EqLattice n` of agda-algebras' `Classical.Structures.Lattice.Partitions`, a
+product (`Lattices.Product`) with a concrete factor, and an interval
+(`Lattices.Interval`) of any lattice, a module parameter included, since
+the interval's own meet and join reduce.  The product of two module
+parameters is not concrete: in `probes/README.md` it is a second control.
+Four rules keep a comparison at such a lattice cheap, as follows:
 
 +  **State the order with `_≤_`** of `Lattice-Order`, not as the equation
-   `x ∧ y ≈ x` written out.  Written out, the order was slow even with the
-   meets by a private definition and the lemma's elements given
-   (`trans-hand` against `trans-given` in `probes/README.md`).
+   `x ∧ y ≈ x` written out.  Written out, the order was slow with the
+   lemma's elements given, by either name for the meets (`trans-hand`
+   against `trans-given` in `probes/README.md`, with a private definition).
 +  **Write a meet or a join with a name that is not a copy**: one private
    definition (`_⊓_ = Lattice-Op._∧_ 𝑳`), or `Lattice-Op`'s own name (`open
    Lattice-Op using () renaming ( _∧_ to meet )`, then `meet 𝑳 x y`).  A
@@ -304,6 +306,12 @@ follows:
    replaces by its original in a term.  So a statement written with it
    never matches a term syntactically, one opening used on both sides
    included, and Agda settles the comparison by reducing both sides.
+   The private definition matches only itself: a second definition of the
+   same meet, and the one name at two spellings of the lattice (`meet 𝑨`
+   against `meet (M 3)`, where `𝑨 = M 3`), are compared by reduction too.
+   So a statement that another module will use is written with
+   `Lattice-Op`'s own name and the lattice as that module writes it, or
+   with a `_⊓_` that its module exports.
 +  **Give a lemma its elements**, spelled as the statement spells them:
    `≤-trans {x} {y} {z} p q`.  An element that the lemma's type holds under
    a meet (z of `≤-trans`) and that is left implicit is found by
@@ -311,8 +319,17 @@ follows:
    not found at all where the type names no element outright (`∧-lowerˡ`),
    where the elements are closed and the meet computes away (`≤-trans`,
    which then needs `{z = …}`), or at an interval, whose equality reads
-   only the first components.  An explicit element that a hypothesis's type
-   already names can be left to Agda (`lemma _ p`).
+   only the first components; the check then fails, or exhausts the heap.
+   An explicit element that a hypothesis's type already names can be left
+   to Agda (`lemma _ p`).
++  **Restate a lemma whose type holds a meet or a join once, at variables,
+   and apply the restatement**: `lower : (x y : C) → (x ⊓ y) ≤ x` with
+   `lower x y = ∧-lowerˡ {x} {y}`, then `lower X Y` at the meets.
+   `Lattice-Order` opens `Lattice-Op 𝑳` itself, so the types of its lemmas
+   hold that opening's copy of the meet and the join, which no name written
+   in another module matches.  The first three rules are enough only for a
+   lemma whose type holds no meet or join outside `_≤_` (`≤-refl`,
+   `≤-antisym`, `≤-trans`).
 
 The rest of this section is what the rules rest on, as follows:
 
@@ -340,17 +357,18 @@ The rest of this section is what the rules rest on, as follows:
    second.  On the fourth, so are the three lattices at which it was tried,
    M₃, L₇ and `M 3`, two of them literal tables: `∧-lowerˡ` with its
    elements implicit, and `≤-trans` at closed elements, do not check there.
-   So a lemma is to be applied at a concrete lattice through a sealed view
-   of it: the lattice on the same setoid, with its meet and join behind
-   `opaque`, where a comparison stops at the operations' names, and where
-   both of those applications check (measured against agda-algebras'
-   release `v3.1.0`).  The view is to be a module of this library, built on
-   agda-algebras' `Setoid.Algebras.Sealed` as `Classical.Sealed.Group`
-   there builds the group's; it needs agda-algebras' release `v3.1.0`, the
-   first that carries `Setoid.Algebras.Sealed`.  Until the view exists the
-   rules above are the remedy, and they stay in force afterward for the
-   move of a meet or a join between a lattice and its view, which is a
-   comparison at the lattice.
+   So where the four rules do not suffice, a lemma is to be applied at a
+   concrete lattice through a sealed view of it: the lattice on the same
+   setoid, with its meet and join behind `opaque`, where a comparison stops
+   at the operations' names, and where both of those applications check
+   (measured against agda-algebras' release `v3.1.0`).  The view is to be a
+   module of this library, built on agda-algebras' `Setoid.Algebras.Sealed`
+   as `Classical.Sealed.Group` there builds the group's; it needs
+   agda-algebras' release `v3.1.0`, the first that carries
+   `Setoid.Algebras.Sealed`.  Until the view exists the rules above are the
+   remedy, and they stay in force afterward for the move of a meet or a
+   join between a lattice and its view, which is a comparison at the
+   lattice.
 +  **What the view will not cure**.  A written type that Agda unifies with a
    theorem's through `_×ˡ_` and `_[_,_]` is a cost of another kind: the two
    applications of `central-decomposition` in `Lattices.Examples.Central`,
