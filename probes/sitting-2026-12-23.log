@@ -1,0 +1,632 @@
+# File: probes/sitting-2026-12-23.log
+#
+# The log of the sitting of 2026-12-23 that probes/README.md is built from: an
+# Intel i9-12900H laptop on mains power (AC=1), every check pinned to core 2.
+# Machine paths are replaced by <scratch>, and two lines that named commits of
+# work in progress by the two lines "tree:"; nothing else is changed.
+#
+# How to read it, as follows:
+#
+#   "## NAME DATE TIME AC=... load=..." opens a section; the load is the
+#   machine's load average.
+#
+#   "## calibration before B ms, after A ms, attempts N" gives the readings
+#   of the calibration module (M 3's meet of seven elements through two
+#   openings, in a module of its own) before and after what follows, and
+#   which attempt was kept.
+#
+#   The two sections "make probes run" are `taskset -c 2 make probes`: under
+#   "== Probes.X" each row is a definition and its time, and a definition
+#   with no row took under about 10 ms.
+#
+#   "== NAME exit RC  wall Ws  maxrss MkB" is one module checked on its own,
+#   with its rows: exit 251 is an exhausted heap, and exit 42 a type error.
+#   These modules (a probe that a module leaves out, a copy with another
+#   pragma, a module checked against agda-algebras v3.1.0) are not in the
+#   repository; probes/README.md says what each is.
+#
+#   "## readings [...]" lists every reading of the calibration module, kept
+#   or not, in the order it was taken.
+#
+# The sections stand in the order the README uses them, not in the order of
+# the clock: the log was assembled from the attempts that were kept.
+
+## sitting resumed 2026-12-23 21:45:40 AC=1 load=1.67 2.04 2.13
+Agda version 2.9.0
+tree: the probe modules as committed in f71dfcd, and scripts/check-probes.sh as in ff521e4 but for a comment
+## make probes run 1 2026-12-23 21:14:36 AC=1 load=0.96 1.49 2.29
+## calibration before 1656 ms, after 1652 ms, attempts 1
+
+target: probes
+bash scripts/check-safety.sh probes
+safety: 5 modules, each with the pragma and no postulate or unsafe pragma
+AGDA="agda" bash scripts/check-probes.sh
+== Probes.Cases
+   M-3.meet₇   1,693ms 
+   M-30.meet₇  1,687ms 
+   M-3.join₇   1,679ms 
+   M-30.join₇  1,677ms 
+   M-3.join₆     284ms 
+   M-3.meet₆     240ms 
+   M-30.meet₆    210ms 
+   M-30.join₆    209ms 
+   M-3.trans₄    160ms 
+   M-30.trans₄   158ms 
+   M-3.trans₃     25ms 
+   M-30.trans₃    24ms 
+== Probes.Constructions
+   𝟐×ˡ𝟑.join₇      2,635ms 
+   𝟐×ˡ𝟑.meet₇      2,352ms 
+   Interval.meet₄  1,790ms 
+   Interval.join₄  1,523ms 
+   Interval.meet₃    687ms 
+   𝟐×ˡ𝟑.meet₆        595ms 
+   Interval.join₃    516ms 
+   𝟐×ˡ𝟑.join₆        510ms 
+   𝟐×ˡ𝟑.trans₂        67ms 
+   𝟐×ˡ𝟑.meet₄         38ms 
+   𝟐×ˡ𝟑.join₄         33ms 
+   Product.meet₈      13ms 
+   Product.join₈      12ms 
+== Probes.Control
+== Probes.Spelling
+   𝟐×ˡ𝟑.trans-implicit₄  1,431ms 
+   𝟐×ˡ𝟑.trans-copy₄      1,415ms 
+   Interval.copy₃        1,391ms 
+   𝟐×ˡ𝟑.trans-hand₄      1,178ms 
+   𝟐×ˡ𝟑.copy₆            1,149ms 
+   L₇.trans-implicit₈      702ms 
+   L₇.trans-copy₈          648ms 
+   M-3.copy₆               548ms 
+   L₇.copy₁₀               381ms 
+   L₇.trans-hand₈          314ms 
+   M-3.trans-hand₄         197ms 
+   M-3.trans-implicit₄     158ms 
+   M-3.trans-copy₄         154ms 
+   L₇.copy₈                 88ms 
+   L₇.trans-full₁₂          67ms 
+   𝟐×ˡ𝟑.copy₄               62ms 
+   Interval.trans-full₈     42ms 
+   𝟐×ˡ𝟑.trans-full₈         41ms 
+   M-3.trans-full₈          39ms 
+   L₇.full₁₂                15ms 
+   M-3.copy₄                13ms 
+   Interval.full₈           11ms 
+   𝟐×ˡ𝟑.full₈               10ms 
+== Probes.Tables
+   L₇.join₁₂  1,144ms 
+   𝟐×𝟑.join₁₂   944ms 
+   M₃.join₁₂    849ms 
+   L₇.meet₁₂    556ms 
+   N₅.join₁₂    456ms 
+   M₃.meet₁₂    432ms 
+   𝟐×𝟑.meet₁₂   421ms 
+   N₅.meet₁₂    303ms 
+   L₇.join₁₀    226ms 
+   𝟐×𝟑.join₁₀   225ms 
+   L₇.meet₁₀    138ms 
+   M₃.join₁₀    109ms 
+   N₅.join₁₀    107ms 
+   𝟐×𝟑.meet₁₀   107ms 
+   M₃.meet₁₀     94ms 
+   L₇.join₈      88ms 
+   N₅.meet₁₀     76ms 
+   𝟐×𝟑.meet₈     65ms 
+   𝟐×𝟑.join₈     38ms 
+   L₇.meet₈      35ms 
+   L₇.trans₄     35ms 
+   N₅.join₈      27ms 
+   M₃.join₈      27ms 
+   𝟐×𝟑.trans₄    26ms 
+   M₃.meet₈      22ms 
+   M₃.trans₄     19ms 
+   N₅.trans₄     19ms 
+   N₅.meet₈      18ms 
+   L₇.trans₃     15ms 
+   L₇.join₆      13ms 
+   𝟐×𝟑.trans₃    13ms 
+probes: 5 modules checked
+make probes wall 48.16 s
+
+## make probes run 2 2026-12-23 21:15:28 AC=1 load=1.11 1.45 2.23
+## calibration before 1652 ms, after 1659 ms, attempts 1
+
+target: probes
+bash scripts/check-safety.sh probes
+safety: 5 modules, each with the pragma and no postulate or unsafe pragma
+AGDA="agda" bash scripts/check-probes.sh
+== Probes.Cases
+   M-30.join₇  1,695ms 
+   M-3.meet₇   1,694ms 
+   M-3.join₇   1,684ms 
+   M-30.meet₇  1,679ms 
+   M-3.join₆     285ms 
+   M-3.meet₆     240ms 
+   M-30.join₆    211ms 
+   M-30.meet₆    210ms 
+   M-30.trans₄   163ms 
+   M-3.trans₄    160ms 
+   M-3.trans₃     25ms 
+   M-30.trans₃    24ms 
+== Probes.Constructions
+   𝟐×ˡ𝟑.join₇      2,599ms 
+   𝟐×ˡ𝟑.meet₇      2,342ms 
+   Interval.meet₄  1,776ms 
+   Interval.join₄  1,529ms 
+   Interval.meet₃    679ms 
+   𝟐×ˡ𝟑.meet₆        592ms 
+   Interval.join₃    509ms 
+   𝟐×ˡ𝟑.join₆        502ms 
+   𝟐×ˡ𝟑.trans₂        66ms 
+   𝟐×ˡ𝟑.meet₄         38ms 
+   𝟐×ˡ𝟑.join₄         33ms 
+   Product.meet₈      13ms 
+   Product.join₈      12ms 
+== Probes.Control
+== Probes.Spelling
+   𝟐×ˡ𝟑.trans-implicit₄  1,421ms 
+   𝟐×ˡ𝟑.trans-copy₄      1,407ms 
+   Interval.copy₃        1,400ms 
+   𝟐×ˡ𝟑.trans-hand₄      1,175ms 
+   𝟐×ˡ𝟑.copy₆            1,143ms 
+   L₇.trans-implicit₈      701ms 
+   L₇.trans-copy₈          643ms 
+   M-3.copy₆               546ms 
+   L₇.copy₁₀               376ms 
+   L₇.trans-hand₈          314ms 
+   M-3.trans-hand₄         196ms 
+   M-3.trans-implicit₄     158ms 
+   M-3.trans-copy₄         155ms 
+   L₇.copy₈                 87ms 
+   L₇.trans-full₁₂          66ms 
+   𝟐×ˡ𝟑.copy₄               62ms 
+   Interval.trans-full₈     42ms 
+   𝟐×ˡ𝟑.trans-full₈         40ms 
+   M-3.trans-full₈          38ms 
+   L₇.full₁₂                15ms 
+   M-3.copy₄                13ms 
+   Interval.full₈           11ms 
+   𝟐×ˡ𝟑.full₈               10ms 
+== Probes.Tables
+   L₇.join₁₂  1,149ms 
+   𝟐×𝟑.join₁₂   947ms 
+   M₃.join₁₂    834ms 
+   L₇.meet₁₂    560ms 
+   N₅.join₁₂    456ms 
+   M₃.meet₁₂    430ms 
+   𝟐×𝟑.meet₁₂   423ms 
+   N₅.meet₁₂    304ms 
+   L₇.join₁₀    228ms 
+   𝟐×𝟑.join₁₀   225ms 
+   L₇.meet₁₀    140ms 
+   M₃.join₁₀    109ms 
+   N₅.join₁₀    107ms 
+   𝟐×𝟑.meet₁₀   107ms 
+   M₃.meet₁₀     92ms 
+   L₇.join₈      89ms 
+   N₅.meet₁₀     76ms 
+   𝟐×𝟑.meet₈     65ms 
+   𝟐×𝟑.join₈     38ms 
+   L₇.meet₈      35ms 
+   L₇.trans₄     35ms 
+   N₅.join₈      27ms 
+   M₃.join₈      26ms 
+   𝟐×𝟑.trans₄    26ms 
+   M₃.meet₈      22ms 
+   M₃.trans₄     18ms 
+   N₅.trans₄     18ms 
+   N₅.meet₈      18ms 
+   L₇.trans₃     15ms 
+   𝟐×𝟑.trans₃    13ms 
+   L₇.join₆      12ms 
+probes: 5 modules checked
+make probes wall 48.13 s
+
+## left out of the modules 2026-12-23 21:32:56 AC=1 load=1.68 1.81 2.17
+## calibration before 1712 ms, after 1730 ms, attempts 3
+== LO_M3_meet14 exit 0  wall 4.11s  maxrss 1836924kB
+Miscellaneous        2,130ms 
+LO_M3_meet14.S.probe 1,794ms 
+
+## left out of the modules 2026-12-23 21:25:38 AC=1 load=2.26 2.70 2.57
+## calibration before 1739 ms, after 1719 ms, attempts 2
+== LO_L7_meet14 exit 0  wall 7.97s  maxrss 3681680kB
+Miscellaneous        2,202ms 
+LO_L7_meet14.S.probe 5,063ms 
+
+## left out of the modules 2026-12-23 21:25:50 AC=1 load=1.98 2.62 2.54
+## calibration before 1719 ms, after 1751 ms, attempts 1
+== LO_L7_meet16 exit 251  wall 13.89s  maxrss 4296332kB
+agda: Heap exhausted;
+agda: Current maximum heap size is 4294967296 bytes (4096 MB).
+agda: Use `+RTS -M<size>' to increase it.
+## left out of the modules 2026-12-23 21:26:08 AC=1 load=1.91 2.57 2.53
+## calibration before 1751 ms, after 1696 ms, attempts 1
+== LO_Mn3_meet8 exit 251  wall 21.61s  maxrss 4349140kB
+agda: Heap exhausted;
+agda: Current maximum heap size is 4294967296 bytes (4096 MB).
+agda: Use `+RTS -M<size>' to increase it.
+## left out of the modules 2026-12-23 21:26:33 AC=1 load=1.78 2.49 2.51
+## calibration before 1696 ms, after 1689 ms, attempts 1
+== LO_Mn3_join8 exit 251  wall 21.33s  maxrss 4348872kB
+agda: Heap exhausted;
+agda: Current maximum heap size is 4294967296 bytes (4096 MB).
+agda: Use `+RTS -M<size>' to increase it.
+## left out of the modules 2026-12-23 21:26:59 AC=1 load=1.58 2.39 2.47
+## calibration before 1689 ms, after 1733 ms, attempts 1
+== LO_Mn30_meet8 exit 251  wall 21.58s  maxrss 4349164kB
+agda: Heap exhausted;
+agda: Current maximum heap size is 4294967296 bytes (4096 MB).
+agda: Use `+RTS -M<size>' to increase it.
+## left out of the modules 2026-12-23 21:27:24 AC=1 load=1.65 2.32 2.44
+## calibration before 1733 ms, after 1685 ms, attempts 1
+== LO_Mn30_join8 exit 251  wall 21.80s  maxrss 4349004kB
+agda: Heap exhausted;
+agda: Current maximum heap size is 4294967296 bytes (4096 MB).
+agda: Use `+RTS -M<size>' to increase it.
+## left out of the modules 2026-12-23 21:27:50 AC=1 load=1.56 2.24 2.42
+## calibration before 1685 ms, after 1688 ms, attempts 1
+== LO_L7_join8 exit 0  wall 2.23s  maxrss 827928kB
+Miscellaneous       2,078ms 
+LO_L7_join8.S.probe    76ms 
+
+## shapes 2026-12-23 21:27:56 AC=1 load=1.52 2.22 2.41
+## calibration before 1688 ms, after 1721 ms, attempts 1
+== SH_M3_left12 exit 0  wall 2.53s  maxrss 932408kB
+Miscellaneous        2,101ms 
+SH_M3_left12.S.probe   340ms 
+
+## shapes 2026-12-23 21:28:03 AC=1 load=1.56 2.22 2.41
+## calibration before 1721 ms, after 1736 ms, attempts 1
+== SH_M3_right12 exit 0  wall 2.21s  maxrss 832904kB
+Miscellaneous 2,126ms 
+
+## shapes 2026-12-23 21:28:09 AC=1 load=1.55 2.19 2.39
+## calibration before 1736 ms, after 1702 ms, attempts 1
+== SH_M3_bal12 exit 0  wall 2.27s  maxrss 833180kB
+Miscellaneous 2,185ms 
+
+## shapes 2026-12-23 21:28:16 AC=1 load=1.67 2.21 2.40
+## calibration before 1702 ms, after 1679 ms, attempts 1
+== SH_M3_right24 exit 0  wall 2.23s  maxrss 801520kB
+Miscellaneous         2,139ms 
+SH_M3_right24.S.probe    10ms 
+
+## shapes 2026-12-23 21:33:05 AC=1 load=1.73 1.82 2.17
+## calibration before 1730 ms, after 1669 ms, attempts 2
+== SH_M3_bal24 exit 0  wall 2.26s  maxrss 801532kB
+Miscellaneous       2,172ms 
+SH_M3_bal24.S.probe    13ms 
+
+## shapes 2026-12-23 21:34:22 AC=1 load=1.68 1.79 2.13
+## calibration before 1707 ms, after 1712 ms, attempts 2
+== SH_Mn3_left7 exit 0  wall 4.37s  maxrss 2094536kB
+Miscellaneous        2,126ms 
+SH_Mn3_left7.S.probe 2,033ms 
+
+## shapes 2026-12-23 21:34:31 AC=1 load=1.73 1.79 2.12
+## calibration before 1712 ms, after 1710 ms, attempts 1
+== SH_Mn3_right8 exit 0  wall 2.43s  maxrss 811748kB
+Miscellaneous         2,182ms 
+SH_Mn3_right8.S.probe   159ms 
+
+## shapes 2026-12-23 21:34:37 AC=1 load=1.83 1.81 2.13
+## calibration before 1710 ms, after 1706 ms, attempts 1
+== SH_Mn3_right12 exit 0  wall 14.76s  maxrss 1129860kB
+Miscellaneous           2,155ms 
+SH_Mn3_right12.S.probe 12,487ms 
+
+## shapes 2026-12-23 21:35:36 AC=1 load=1.88 1.86 2.13
+## calibration before 1742 ms, after 1696 ms, attempts 2
+== SH_Mn3_bal16 exit 0  wall 2.35s  maxrss 821416kB
+Miscellaneous        2,131ms 
+SH_Mn3_bal16.S.probe   129ms 
+
+## shapes 2026-12-23 21:35:43 AC=1 load=1.97 1.88 2.13
+## calibration before 1696 ms, after 1728 ms, attempts 1
+== SH_Mn3_bal24 exit 0  wall 2.52s  maxrss 845224kB
+Miscellaneous        2,164ms 
+SH_Mn3_bal24.S.probe   251ms 
+
+## call by name, modules of their own 2026-12-23 21:35:50 AC=1 load=2.05 1.90 2.13
+## calibration before 1728 ms, after 1754 ms, attempts 1
+== CBN_Mn3_meet8 exit 0  wall 2.43s  maxrss 811736kB
+Miscellaneous         2,206ms 
+CBN_Mn3_meet8.S.probe   135ms 
+
+## call by name, modules of their own 2026-12-23 21:35:56 AC=1 load=2.21 1.93 2.14
+## calibration before 1754 ms, after 1745 ms, attempts 1
+== CBN_Mn3_meet9 exit 0  wall 2.71s  maxrss 833028kB
+Miscellaneous         2,206ms 
+CBN_Mn3_meet9.S.probe   408ms 
+
+## call by name, modules of their own 2026-12-23 21:39:30 AC=1 load=1.83 2.04 2.16
+## calibration before 1733 ms, after 1690 ms, attempts 3
+== CBN_Mn3_meet10 exit 0  wall 3.48s  maxrss 833532kB
+Miscellaneous          2,181ms 
+CBN_Mn3_meet10.S.probe 1,204ms 
+
+## call by name, modules of their own 2026-12-23 21:43:57 AC=1 load=2.49 2.27 2.21
+## calibration before 1725 ms, after 1677 ms, attempts 2
+== CBN_Mn3_meet11 exit 0  wall 5.64s  maxrss 792456kB
+Miscellaneous          2,084ms 
+CBN_Mn3_meet11.S.probe 3,462ms 
+
+## call by name, modules of their own 2026-12-23 21:39:52 AC=1 load=1.59 1.97 2.13
+## calibration before 1679 ms, after 1671 ms, attempts 1
+== CBN_Mn3_meet12 exit 0  wall 12.80s  maxrss 1020468kB
+Miscellaneous           2,107ms 
+CBN_Mn3_meet12.S.probe 10,553ms 
+
+## call by name, modules of their own 2026-12-23 21:40:09 AC=1 load=1.62 1.96 2.13
+## calibration before 1671 ms, after 1695 ms, attempts 1
+== CBN_L7_meet20 exit 0  wall 2.17s  maxrss 766316kB
+Miscellaneous         2,075ms 
+CBN_L7_meet20.S.probe    10ms 
+
+## flag copies 2026-12-23 21:40:15 AC=1 load=1.60 1.94 2.12
+## calibration before 1695 ms, after 1709 ms, attempts 1
+== CBN_Tables exit 0  wall 2.91s  maxrss 971136kB
+Miscellaneous 2,620ms 
+
+## flag copies 2026-12-23 21:40:22 AC=1 load=1.64 1.94 2.12
+## calibration before 1709 ms, after 1718 ms, attempts 1
+== CBN_Cases exit 0  wall 1.61s  maxrss 448700kB
+Miscellaneous         1,243ms 
+CBN_Cases.M-30.join₇     45ms 
+CBN_Cases.M-3.meet₇      45ms 
+CBN_Cases.M-3.join₇      45ms 
+CBN_Cases.M-30.meet₇     45ms 
+CBN_Cases.M-30.trans₄    16ms 
+CBN_Cases.M-3.trans₄     16ms 
+CBN_Cases.M-3.meet₆      16ms 
+CBN_Cases.M-30.join₆     16ms 
+CBN_Cases.M-30.meet₆     16ms 
+CBN_Cases.M-3.join₆      15ms 
+
+## flag copies 2026-12-23 21:40:27 AC=1 load=1.67 1.95 2.12
+## calibration before 1718 ms, after 1730 ms, attempts 1
+== LOSSY_Tables exit 0  wall 10.02s  maxrss 2180476kB
+Miscellaneous           2,666ms 
+LOSSY_Tables.L₇.join₁₂  1,215ms 
+LOSSY_Tables.𝟐×𝟑.join₁₂   957ms 
+LOSSY_Tables.M₃.join₁₂    861ms 
+LOSSY_Tables.L₇.meet₁₂    605ms 
+LOSSY_Tables.N₅.join₁₂    495ms 
+LOSSY_Tables.𝟐×𝟑.meet₁₂   453ms 
+LOSSY_Tables.M₃.meet₁₂    448ms 
+LOSSY_Tables.N₅.meet₁₂    326ms 
+LOSSY_Tables.L₇.join₁₀    244ms 
+LOSSY_Tables.𝟐×𝟑.join₁₀   212ms 
+LOSSY_Tables.L₇.meet₁₀    153ms 
+LOSSY_Tables.N₅.join₁₀    116ms 
+LOSSY_Tables.M₃.join₁₀    114ms 
+LOSSY_Tables.𝟐×𝟑.meet₁₀   113ms 
+LOSSY_Tables.L₇.join₈     101ms 
+LOSSY_Tables.M₃.meet₁₀    100ms 
+LOSSY_Tables.N₅.meet₁₀     81ms 
+LOSSY_Tables.𝟐×𝟑.join₈     41ms 
+LOSSY_Tables.L₇.meet₈      37ms 
+LOSSY_Tables.L₇.trans₄     35ms 
+LOSSY_Tables.M₃.join₈      28ms 
+LOSSY_Tables.N₅.join₈      28ms 
+LOSSY_Tables.𝟐×𝟑.meet₈     27ms 
+LOSSY_Tables.N₅.trans₁     26ms 
+LOSSY_Tables.M₃.meet₈      26ms 
+LOSSY_Tables.𝟐×𝟑.trans₄    26ms 
+LOSSY_Tables.N₅.meet₈      21ms 
+LOSSY_Tables.M₃.trans₄     19ms 
+LOSSY_Tables.N₅.trans₄     18ms 
+LOSSY_Tables.L₇.trans₃     16ms 
+LOSSY_Tables.L₇.join₆      15ms 
+LOSSY_Tables.𝟐×𝟑.trans₃    12ms 
+
+## flag copies 2026-12-23 21:40:42 AC=1 load=1.74 1.95 2.11
+## calibration before 1730 ms, after 1734 ms, attempts 1
+== LOSSY_Cases exit 0  wall 10.10s  maxrss 1930688kB
+Miscellaneous           1,222ms 
+LOSSY_Cases.M-3.meet₇   1,937ms 
+LOSSY_Cases.M-3.join₇   1,840ms 
+LOSSY_Cases.M-30.meet₇  1,808ms 
+LOSSY_Cases.M-30.join₇  1,714ms 
+LOSSY_Cases.M-3.meet₆     267ms 
+LOSSY_Cases.M-3.join₆     230ms 
+LOSSY_Cases.M-30.join₆    226ms 
+LOSSY_Cases.M-30.meet₆    221ms 
+LOSSY_Cases.M-3.trans₄    158ms 
+LOSSY_Cases.M-30.trans₄   156ms 
+LOSSY_Cases.M-30.trans₃    25ms 
+LOSSY_Cases.M-3.trans₃     24ms 
+
+## Central 2026-12-23 21:40:56 AC=1 load=1.87 1.97 2.12
+## calibration before 1734 ms, after 1728 ms, attempts 1
+agda: Current maximum heap size is 4294967296 bytes (4096 MB).
+agda: Use `+RTS -M<size>' to increase it.
+Command exited with non-zero status 251
+CentralStd wall 60.84s  maxrss 4301732kB
+## Central 2026-12-23 21:42:01 AC=1 load=2.62 2.18 2.18
+## calibration before 1728 ms, after 1689 ms, attempts 1
+== X1 exit 0  wall 28.91s  maxrss 1491436kB
+Miscellaneous  2,048ms 
+X1.iso        26,634ms 
+
+## Central 2026-12-23 21:42:34 AC=1 load=2.27 2.15 2.17
+## calibration before 1689 ms, after 1692 ms, attempts 1
+== X3 exit 0  wall 2.07s  maxrss 710844kB
+Miscellaneous 1,990ms 
+
+## sealed view, agda-algebras v3.1.0, scratch tree 2026-12-23 21:42:40 AC=1 load=2.30 2.16 2.17
+## calibration before 1692 ms, after 1709 ms, attempts 1
+== SealedBase exit 0  wall 0.54s  maxrss 187148kB
+Miscellaneous 509ms 
+
+## sealed view, agda-algebras v3.1.0, scratch tree 2026-12-23 21:44:07 AC=1 load=2.26 2.22 2.20
+## calibration before 1677 ms, after 1673 ms, attempts 2
+== SealedMn3 exit 0  wall 1.64s  maxrss 594220kB
+Miscellaneous           1,156ms 
+SealedMn3.S.moveOpened6   314ms 
+SealedMn3.S.moveOwn8       31ms 
+SealedMn3.S.moveOwn6       17ms 
+SealedMn3.S.meet32         12ms 
+SealedMn3.S.trans8         11ms 
+SealedMn3.S.moveOpened4    11ms 
+
+## sealed view, agda-algebras v3.1.0, scratch tree 2026-12-23 21:44:12 AC=1 load=2.24 2.22 2.20
+## calibration before 1673 ms, after 1688 ms, attempts 1
+== SealedL7 exit 0  wall 2.23s  maxrss 756608kB
+Miscellaneous          2,030ms 
+SealedL7.S.moveOwn8       29ms 
+SealedL7.S.moveOpened6    20ms 
+SealedL7.S.moveOwn6       15ms 
+SealedL7.S.meet32         11ms 
+SealedL7.S.trans8         10ms 
+
+## sealed view, agda-algebras v3.1.0, scratch tree 2026-12-23 21:44:18 AC=1 load=2.14 2.20 2.19
+## calibration before 1688 ms, after 1676 ms, attempts 1
+== SealedProd exit 0  wall 2.02s  maxrss 771952kB
+Miscellaneous 1,933ms 
+
+## sealed view, agda-algebras v3.1.0, scratch tree 2026-12-23 21:44:25 AC=1 load=2.12 2.19 2.19
+## calibration before 1676 ms, after 1679 ms, attempts 1
+== SealedInt exit 0  wall 1.07s  maxrss 368132kB
+Miscellaneous 1,023ms 
+
+## sealed view, agda-algebras v3.1.0, scratch tree 2026-12-23 21:44:30 AC=1 load=2.03 2.17 2.18
+## calibration before 1679 ms, after 1687 ms, attempts 1
+== UnsealedCentralM2 exit 0  wall 27.96s  maxrss 1402072kB
+Miscellaneous              1,786ms 
+UnsealedCentralM2._.isoM2 25,921ms 
+
+## sealed view, agda-algebras v3.1.0, scratch tree 2026-12-23 21:45:02 AC=1 load=1.87 2.12 2.16
+## calibration before 1687 ms, after 1681 ms, attempts 1
+== SealedCentralM2 exit 0  wall 34.16s  maxrss 1256752kB
+Miscellaneous            1,769ms 
+SealedCentralM2._.isoM2 32,242ms 
+
+## peak memory 2026-12-23 21:45:40 AC=1 load=1.67 2.04 2.13
+Cases wall 9.96s  maxrss 1842472kB
+Constructions wall 13.85s  maxrss 2440024kB
+Control wall 1.10s  maxrss 357048kB
+Spelling wall 15.38s  maxrss 2642212kB
+Tables wall 10.18s  maxrss 2203052kB
+## lemmas with implicit elements 2026-12-23 21:46:30 AC=1 load=13.25 4.62 2.97
+== LowM3 exit 42  wall 1.37s  maxrss 440332kB
+Miscellaneous 1,314ms 
+
+error: [UnsolvedConstraints]
+== LowGivenM3 exit 0  wall 1.18s  maxrss 430868kB
+Miscellaneous 1,135ms 
+
+== ClosedM3 exit 42  wall 1.20s  maxrss 404220kB
+Miscellaneous 1,162ms 
+
+error: [UnsolvedConstraints]
+== ClosedZM3 exit 0  wall 1.19s  maxrss 404432kB
+Miscellaneous 1,147ms 
+
+== LowMn3 exit 42  wall 1.37s  maxrss 441704kB
+Miscellaneous 1,321ms 
+
+error: [UnsolvedConstraints]
+== LowGivenMn3 exit 0  wall 1.22s  maxrss 390204kB
+Miscellaneous 1,179ms 
+
+== ClosedMn3 exit 42  wall 1.24s  maxrss 420044kB
+Miscellaneous 1,194ms 
+
+error: [UnsolvedConstraints]
+== ClosedZMn3 exit 0  wall 1.22s  maxrss 412368kB
+Miscellaneous 1,181ms 
+
+== LowL7 exit 42  wall 2.58s  maxrss 848084kB
+Miscellaneous 2,460ms 
+
+error: [UnsolvedConstraints]
+== LowGivenL7 exit 0  wall 2.22s  maxrss 779776kB
+Miscellaneous 2,132ms 
+
+== ClosedL7 exit 42  wall 2.21s  maxrss 746472kB
+Miscellaneous 2,126ms 
+
+error: [UnsolvedConstraints]
+== ClosedZL7 exit 0  wall 2.25s  maxrss 747140kB
+Miscellaneous 2,173ms 
+
+== LowCtl exit 0  wall 1.03s  maxrss 348072kB
+Miscellaneous 996ms 
+
+== IntCtlT exit 42  wall 1.15s  maxrss 404492kB
+Miscellaneous 1,105ms 
+
+<scratch>/IntCtlT.agda:19.22-29: error: [UnsolvedMetaVariables]
+== SIntPar_transimplicit1 exit 42  wall 2.16s  maxrss 759196kB
+Miscellaneous 2,080ms 
+
+<scratch>/SIntPar_transimplicit1.agda:34.34-41: error: [UnsolvedMetaVariables]
+== SIntPar_transcopy1 exit 42  wall 2.08s  maxrss 758684kB
+Miscellaneous 2,002ms 
+
+<scratch>/SIntPar_transcopy1.agda:34.30-37: error: [UnsolvedMetaVariables]
+## calibration level 1656 ms, tolerance 1.07; stages outside it: []
+## readings [1656, 1652, 1659, 2164, 2351, 2335, 1852, 1720, 1804, 1711, 1794, 1778, 1753, 1780, 1739, 1719, 1751, 1696, 1689, 1733, 1685, 1688, 1721, 1736, 1702, 1679, 2020, 2023, 2001, 2001, 1990, 1985, 1978, 2046, 2043, 2017, 1712, 1730, 1669, 2047, 2026, 2046, 1707, 1712, 1710, 1706, 1810, 1894, 1742, 1696, 1728, 1754, 1745, 2100, 1803, 1854, 1866, 1729, 2082, 2114, 2040, 2063, 1733, 1690, 2022, 1679, 1671, 1695, 1709, 1718, 1730, 1734, 1728, 1689, 1692, 1709, 1814, 1811, 1725, 1677, 1673, 1688, 1676, 1679, 1687, 1681]
+## sitting end 2026-12-23 21:46:56 AC=1 load=9.63 4.45 2.96
+## constructions, modules of their own 2026-12-23 21:50:31 AC=1 load=2.35 3.16 2.74
+## calibration before 1768 ms, after 1750 ms, attempts 2
+== XProd23Meet8 exit 0  wall 14.44s  maxrss 4296996kB
+Miscellaneous         2,051ms 
+XProd23Meet8.S.probe 11,453ms 
+
+## constructions, modules of their own 2026-12-23 21:50:50 AC=1 load=2.20 3.07 2.72
+## calibration before 1750 ms, after 1698 ms, attempts 2
+== XIntParMeet6 exit 0  wall 7.64s  maxrss 1258996kB
+Miscellaneous        2,067ms 
+XIntParMeet6.S.probe 5,405ms 
+
+## constructions, modules of their own 2026-12-23 21:49:30 AC=1 load=2.74 3.41 2.79
+## calibration before 1744 ms, after 1728 ms, attempts 1
+== XIntParMeet8 exit 0  wall 13.14s  maxrss 1291728kB
+Miscellaneous         2,043ms 
+XIntParMeet8.S.probe 10,964ms 
+
+## constructions, modules of their own 2026-12-23 21:51:01 AC=1 load=2.24 3.05 2.72
+## calibration before 1698 ms, after 1680 ms, attempts 2
+== XInt23Meet3 exit 251  wall 34.84s  maxrss 4300856kB
+agda: Heap exhausted;
+agda: Current maximum heap size is 4294967296 bytes (4096 MB).
+agda: Use `+RTS -M<size>' to increase it.
+## readings [2057, 1666, 2061, 1727, 1801, 1744, 1728, 1787, 1768, 1750, 1698, 1680]
+## sitting resumed 2026-12-23 22:51:59 AC=1 load=2.76 3.30 2.90
+Agda version 2.9.0
+tree: the same
+## Central 2026-12-23 22:51:26 AC=1 load=2.95 3.39 2.92
+## calibration before 1770 ms, after 1723 ms, attempts 2
+== X2 exit 0  wall 28.61s  maxrss 1441252kB
+Miscellaneous  2,096ms 
+X2.iso        26,369ms 
+
+## lemmas with implicit elements 2026-12-23 22:51:59 AC=1 load=2.76 3.30 2.90
+== Int23T exit 42  wall 2.06s  maxrss 736376kB
+Miscellaneous 1,990ms 
+
+<scratch>/Int23T.agda:14.15-22: error: [UnsolvedMetaVariables]
+## lemmas with implicit elements, at the sealed view, agda-algebras v3.1.0 2026-12-23 22:52:01 AC=1 load=2.78 3.29 2.90
+== SealedLowM3 exit 0  wall 1.16s  maxrss 407272kB
+Miscellaneous 1,112ms 
+
+== SealedClosedM3 exit 0  wall 1.16s  maxrss 404816kB
+Miscellaneous 1,112ms 
+
+== SealedLowMn3 exit 0  wall 1.20s  maxrss 427176kB
+Miscellaneous 1,162ms 
+
+== SealedClosedMn3 exit 0  wall 1.20s  maxrss 427896kB
+Miscellaneous 1,157ms 
+
+== SealedLowL7 exit 0  wall 2.17s  maxrss 762980kB
+Miscellaneous 2,091ms 
+
+== SealedClosedL7 exit 0  wall 2.26s  maxrss 730356kB
+Miscellaneous 2,184ms 
+
+## readings [1865, 2070, 1755, 1780, 1770, 1723]
+## sitting end 2026-12-23 22:52:10 AC=1 load=2.73 3.27 2.90

@@ -146,7 +146,10 @@ Every figure below comes from one sitting, on 2026-12-23 between 21:14 and
 22:52, with Agda 2.9.0, the standard library 2.4.1, agda-algebras `v3.0.0`
 (its release `v3.1.0` where a figure says so), and this library's modules as
 at `d44e816` (the probes change none of them).  It ran on an Intel i9-12900H
-laptop on mains power, pinned to core 2, a performance core.
+laptop on mains power, pinned to core 2, a performance core.  Its log, with
+machine paths stripped, is [`sitting-2026-12-23.log`](sitting-2026-12-23.log),
+beside this file; the modules that it checked on their own are not in the
+repository.
 
 Other sessions' work on the other cores slows the core that runs a check, and
 a first attempt at this sitting was discarded for that.  So one fixed module,
